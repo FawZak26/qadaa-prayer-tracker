@@ -1,1 +1,7 @@
-{"hosting":{"public":"public","headers":[{"source":"**","headers":[{"key":"Cache-Control","value":"no-cache"}]}]},"firestore":{"rules":"firestore.rules"}}
+{
+  "hosting": [
+    {"site": "qadaa-prayer-tracker", "public": "public", "headers": [{"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}]},
+    {"site": "missed-prayers-5d639", "public": "public", "headers": [{"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}]}
+  ],
+  "firestore": {"rules": "firestore.rules"}
+}
