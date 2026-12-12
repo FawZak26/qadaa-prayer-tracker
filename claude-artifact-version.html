@@ -73,6 +73,14 @@ button:disabled{opacity:.45;cursor:default}
 .row button{flex:1;font-size:14px;padding:8px}
 .edit{display:flex;gap:8px}
 .edit input{width:100%;font:inherit;font-size:20px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.today{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.goal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:48px;background:transparent;font-weight:700}
+.seg button[aria-checked=true]{background:var(--acc);color:var(--accInk)}
+.unit{font-weight:400;color:var(--mute);font-size:14px}
+.goalbtn{width:auto;flex:1 1 260px}
+.allbtn{flex:1 1 220px;font-weight:600}
 .setup{background:var(--panel);border-radius:18px;padding:18px;margin-bottom:16px;display:grid;gap:12px}
 .setup h3{margin:0;font-size:19px}
 .setup p{margin:0;color:var(--mute);font-size:15px;max-width:70ch}
@@ -156,6 +164,11 @@ button:disabled{opacity:.45;cursor:default}
       </form>
     </div>
 
+    <div class="today" id="today">
+      <div class="goal"><span data-t="goalLbl">Daily goal</span><span class="seg" role="radiogroup" data-t-aria="goalLbl"><button type="button" role="radio" data-goal="1">1</button><button type="button" role="radio" data-goal="2">2</button></span><span class="unit" data-t="goalUnit">of each prayer a day</span></div>
+      <button type="button" id="goalBtn" class="pray goalbtn">Mark today's goal</button>
+      <button type="button" id="allBtn" class="allbtn" data-t="allBtn">Prayed one qadaa of all 5</button>
+    </div>
     <div class="grid" id="grid"></div>
 
     <p class="status" id="status" data-t="loading">Loading your saved counts…</p>
@@ -167,6 +180,7 @@ button:disabled{opacity:.45;cursor:default}
   <div class="wrap">
     <details>
       <summary data-t="howH">How it works</summary>
+      <p data-t="how3">Set a daily goal of 1 or 2. When you finish it, press the goal button and every prayer goes down by that number. “Prayed one qadaa of all 5” lowers all five prayers by one.</p>
       <p data-t="how1">Each of the five daily prayers has its own counter. When you pray an extra prayer to make up a missed one, press “Prayed a qadaa” on that prayer and its count goes down by one. If you miss another, press “+1 missed”. Tap any number to type a new value. Use − and + beside “made up so far” to correct that tally.</p>
       <p data-t="how2">Your counts are saved to the account you are signed in with, so they are the same on your phone and computer. Nobody else can see them.</p>
     </details>
@@ -181,15 +195,15 @@ button:disabled{opacity:.45;cursor:default}
 const P=['fajr','dhuhr','asr','maghrib','isha'];
 const SKY={fajr:['#4b4fb8','#f3a6b5',.82],dhuhr:['#2f8fdc','#9fd6f7',.18],asr:['#d98a2b','#f5cf86',.42],maghrib:['#a8323a','#f2884a',.9],isha:['#151843','#3a3e8c',1.2]};
 const T={
-en:{title:'Missed prayers',tag:'Make up what was missed, one prayer at a time.',totalLbl:'prayers left to make up',loading:'Loading your saved counts…',offline:"Saving isn't available here. Open this page signed in to your account to keep your counts on every device.",setupH:'Set your missed prayers',setupP:'Enter a number of days to set all five prayers to it, then adjust any single prayer with Edit. You can also skip this and set each prayer below.',daysPh:'Days missed',setAll:'Set all five',years:'Convert years → days',howH:'How it works',setBtn:'Set counts',close:'Close',mDays:'By days',mTotal:'By total',mEach:'Each prayer',daysLbl:'Days missed',yearsLbl:'or years',daysHint:'Every one of the five prayers is set to this number of days. Choose 365 days a year if you count in Gregorian years, or 354 for Hijri years.',ylLbl:'Year length',ylG:'365 days (Gregorian)',ylH:'354 days (Hijri)',eachTot:'Total (split over the five)',totLbl:'Total prayers left',totHint:'The total is split evenly over the five prayers. Any remainder goes to Fajr first, then Dhuhr, and so on.',saveCounts:'Save counts',how1:'Each of the five daily prayers has its own counter. When you pray an extra prayer to make up a missed one, press “Prayed a qadaa” on that prayer and its count goes down by one. If you miss another, press “+1 missed”. Tap any number to type a new value. Use − and + beside “made up so far” to correct that tally.',how2:'Your counts are saved to the account you are signed in with, so they are the same on your phone and computer. Nobody else can see them.',undo:'Undo',
+en:{title:'Missed prayers',tag:'Make up what was missed, one prayer at a time.',totalLbl:'prayers left to make up',loading:'Loading your saved counts…',offline:"Saving isn't available here. Open this page signed in to your account to keep your counts on every device.",setupH:'Set your missed prayers',setupP:'Enter a number of days to set all five prayers to it, then adjust any single prayer with Edit. You can also skip this and set each prayer below.',daysPh:'Days missed',setAll:'Set all five',years:'Convert years → days',howH:'How it works',setBtn:'Set counts',close:'Close',mDays:'By days',mTotal:'By total',mEach:'Each prayer',daysLbl:'Days missed',yearsLbl:'or years',daysHint:'Every one of the five prayers is set to this number of days. Choose 365 days a year if you count in Gregorian years, or 354 for Hijri years.',ylLbl:'Year length',ylG:'365 days (Gregorian)',ylH:'354 days (Hijri)',eachTot:'Total (split over the five)',totLbl:'Total prayers left',totHint:'The total is split evenly over the five prayers. Any remainder goes to Fajr first, then Dhuhr, and so on.',saveCounts:'Save counts',how1:'Each of the five daily prayers has its own counter. When you pray an extra prayer to make up a missed one, press “Prayed a qadaa” on that prayer and its count goes down by one. If you miss another, press “+1 missed”. Tap any number to type a new value. Use − and + beside “made up so far” to correct that tally.',how3:'Set a daily goal of 1 or 2. When you finish it, press the goal button and every prayer goes down by that number. “Prayed one qadaa of all 5” lowers all five prayers by one.',how2:'Your counts are saved to the account you are signed in with, so they are the same on your phone and computer. Nobody else can see them.',undo:'Undo',
  fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',alt:{fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'},
- pray:'Prayed a qadaa',miss:'+1 missed',edit:'Edit',dPlus:p=>`Add one made-up ${p}`,dMinus:p=>`Remove one made-up ${p}`,dAdded:p=>`${p}: made up +1`,dRemoved:p=>`${p}: made up −1`,resetBtn:'Reset counts',resetQ:'Reset all counts?',resetP:'This sets every prayer\'s “left” and “made up” numbers to 0. You can undo it right after.',resetYes:'Yes, reset',resetDone:'All counts reset to 0',save:'Save',cancel:'Cancel',madeUp:n=>`<b class="hl">${n}</b> made up so far`,left:'left',
+ pray:'Prayed a qadaa',miss:'+1 missed',edit:'Edit',goalLbl:'Daily goal',goalUnit:'of each prayer a day',goalBtn:n=>`Mark today’s goal: ${n} of each prayer`,goalDone:'Today’s goal done ✓',goalMarked:n=>`Today’s goal logged: ${n} of each prayer`,allBtn:'Prayed one qadaa of all 5',allDone:'One qadaa of each prayer logged',goalSet:n=>`Daily goal set to ${n}`,dPlus:p=>`Add one made-up ${p}`,dMinus:p=>`Remove one made-up ${p}`,dAdded:p=>`${p}: made up +1`,dRemoved:p=>`${p}: made up −1`,resetBtn:'Reset counts',resetQ:'Reset all counts?',resetP:'This sets every prayer\'s “left” and “made up” numbers to 0. You can undo it right after.',resetYes:'Yes, reset',resetDone:'All counts reset to 0',save:'Save',cancel:'Cancel',madeUp:n=>`<b class="hl">${n}</b> made up so far`,left:'left',
  meta:(d,w)=>`Made up so far: ${d}. At 5 a day (one of each), about ${w} days to finish.`,metaDone:d=>`All caught up. ${d} prayers made up in total.`,
  saved:'Saved',saving:'Saving…',err:"Couldn't save. Check your connection and try again.",prayed:p=>`${p}: one qadaa logged`,missed:p=>`${p}: one missed added`,set:p=>`${p} updated`,setAllDone:'All five prayers set',
  yearsQ:'Years to convert',lang:'العربية',editLbl:p=>`New count for ${p}`,days:'days'},
-ar:{title:'الصلوات الفائتة',tag:'اقضِ ما فاتك، صلاةً بعد صلاة.',totalLbl:'صلاة متبقية للقضاء',loading:'جارٍ تحميل عددك المحفوظة…',offline:'الحفظ غير متاح هنا. افتح الصفحة وأنت مسجّل الدخول لحفظ عددك على كل أجهزتك.',setupH:'اضبط صلواتك الفائتة',setupP:'أدخل عدد الأيام لضبط الصلوات الخمس عليه، ثم عدّل أي صلاة بزر تعديل. ويمكنك تخطي ذلك وضبط كل صلاة بالأسفل.',daysPh:'عدد الأيام',setAll:'اضبط الخمس',years:'تحويل السنين إلى أيام',howH:'طريقة الاستخدام',setBtn:'ضبط العدد',close:'إغلاق',mDays:'بالأيام',mTotal:'بالإجمالي',mEach:'كل صلاة',daysLbl:'عدد الأيام الفائتة',yearsLbl:'أو بالسنين',daysHint:'تُضبط كل صلاة من الخمس على هذا العدد من الأيام. اختر ٣٦٥ يومًا للسنة الميلادية أو ٣٥٤ يومًا للسنة الهجرية.',ylLbl:'طول السنة',ylG:'٣٦٥ يومًا (ميلادية)',ylH:'٣٥٤ يومًا (هجرية)',eachTot:'الإجمالي (يُقسَّم على الخمس)',totLbl:'إجمالي الصلوات المتبقية',totHint:'يُقسَّم الإجمالي بالتساوي على الصلوات الخمس، والباقي يُضاف للفجر أولًا ثم الظهر وهكذا.',saveCounts:'حفظ العدد',how1:'لكل صلاة من الصلوات الخمس عدّاد مستقل. عندما تصلي صلاة زائدة قضاءً لفائتة، اضغط «صلّيت قضاء» على تلك الصلاة فينقص عددها واحدًا. وإن فاتتك صلاة جديدة اضغط «+١ فائتة». اضغط على أي رقم لكتابة قيمة جديدة. استخدم − و+ بجانب «قضيت حتى الآن» لتصحيح العدد.',how2:'تُحفظ عددك في الحساب الذي سجّلت الدخول به، فتظهر نفسها على هاتفك وحاسوبك. لا يراها أحد غيرك.',undo:'تراجع',
+ar:{title:'الصلوات الفائتة',tag:'اقضِ ما فاتك، صلاةً بعد صلاة.',totalLbl:'صلاة متبقية للقضاء',loading:'جارٍ تحميل عددك المحفوظة…',offline:'الحفظ غير متاح هنا. افتح الصفحة وأنت مسجّل الدخول لحفظ عددك على كل أجهزتك.',setupH:'اضبط صلواتك الفائتة',setupP:'أدخل عدد الأيام لضبط الصلوات الخمس عليه، ثم عدّل أي صلاة بزر تعديل. ويمكنك تخطي ذلك وضبط كل صلاة بالأسفل.',daysPh:'عدد الأيام',setAll:'اضبط الخمس',years:'تحويل السنين إلى أيام',howH:'طريقة الاستخدام',setBtn:'ضبط العدد',close:'إغلاق',mDays:'بالأيام',mTotal:'بالإجمالي',mEach:'كل صلاة',daysLbl:'عدد الأيام الفائتة',yearsLbl:'أو بالسنين',daysHint:'تُضبط كل صلاة من الخمس على هذا العدد من الأيام. اختر ٣٦٥ يومًا للسنة الميلادية أو ٣٥٤ يومًا للسنة الهجرية.',ylLbl:'طول السنة',ylG:'٣٦٥ يومًا (ميلادية)',ylH:'٣٥٤ يومًا (هجرية)',eachTot:'الإجمالي (يُقسَّم على الخمس)',totLbl:'إجمالي الصلوات المتبقية',totHint:'يُقسَّم الإجمالي بالتساوي على الصلوات الخمس، والباقي يُضاف للفجر أولًا ثم الظهر وهكذا.',saveCounts:'حفظ العدد',how1:'لكل صلاة من الصلوات الخمس عدّاد مستقل. عندما تصلي صلاة زائدة قضاءً لفائتة، اضغط «صلّيت قضاء» على تلك الصلاة فينقص عددها واحدًا. وإن فاتتك صلاة جديدة اضغط «+١ فائتة». اضغط على أي رقم لكتابة قيمة جديدة. استخدم − و+ بجانب «قضيت حتى الآن» لتصحيح العدد.',how3:'اختر هدفًا يوميًا ١ أو ٢. عندما تتمّه اضغط زر الهدف فينقص عدد كل صلاة بمقدار الهدف. وزر «صلّيت قضاء الصلوات الخمس» ينقص كل صلاة واحدة.',how2:'تُحفظ عددك في الحساب الذي سجّلت الدخول به، فتظهر نفسها على هاتفك وحاسوبك. لا يراها أحد غيرك.',undo:'تراجع',
  fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء',alt:{fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},
- pray:'صلّيت قضاء',miss:'+١ فائتة',edit:'تعديل',dPlus:p=>`إضافة واحدة لما قُضي من ${p}`,dMinus:p=>`حذف واحدة مما قُضي من ${p}`,dAdded:p=>`${p}: تم القضاء +١`,dRemoved:p=>`${p}: تم القضاء −١`,resetBtn:'تصفير العدد',resetQ:'تصفير كل العدد؟',resetP:'سيتم ضبط «المتبقي» و«ما تم قضاؤه» لكل الصلوات على صفر. يمكنك التراجع مباشرة بعدها.',resetYes:'نعم، صفّر',resetDone:'تم تصفير كل العدد',save:'حفظ',cancel:'إلغاء',madeUp:n=>`قضيت <b class="hl">${n}</b> حتى الآن`,left:'متبقية',
+ pray:'صلّيت قضاء',miss:'+١ فائتة',edit:'تعديل',goalLbl:'الهدف اليومي',goalUnit:'من كل صلاة يوميًا',goalBtn:n=>`أتممت هدف اليوم: ${n} من كل صلاة`,goalDone:'تم هدف اليوم ✓',goalMarked:n=>`سُجّل هدف اليوم: ${n} من كل صلاة`,allBtn:'صلّيت قضاء الصلوات الخمس',allDone:'سُجّلت صلاة قضاء من كل صلاة',goalSet:n=>`الهدف اليومي: ${n}`,dPlus:p=>`إضافة واحدة لما قُضي من ${p}`,dMinus:p=>`حذف واحدة مما قُضي من ${p}`,dAdded:p=>`${p}: تم القضاء +١`,dRemoved:p=>`${p}: تم القضاء −١`,resetBtn:'تصفير العدد',resetQ:'تصفير كل العدد؟',resetP:'سيتم ضبط «المتبقي» و«ما تم قضاؤه» لكل الصلوات على صفر. يمكنك التراجع مباشرة بعدها.',resetYes:'نعم، صفّر',resetDone:'تم تصفير كل العدد',save:'حفظ',cancel:'إلغاء',madeUp:n=>`قضيت <b class="hl">${n}</b> حتى الآن`,left:'متبقية',
  meta:(d,w)=>`قضيت حتى الآن: ${d}. بمعدل ٥ يوميًا (واحدة من كل صلاة) يتبقى نحو ${w} يومًا.`,metaDone:d=>`أتممت القضاء كله. مجموع ما قضيته ${d} صلاة.`,
  saved:'تم الحفظ',saving:'جارٍ الحفظ…',err:'تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.',prayed:p=>`${p}: سُجّلت صلاة قضاء`,missed:p=>`${p}: أُضيفت فائتة`,set:p=>`تم تحديث ${p}`,setAllDone:'تم ضبط الصلوات الخمس',
  yearsQ:'عدد السنين',lang:'English',editLbl:p=>`العدد الجديد لصلاة ${p}`,days:'يوم'}};
@@ -197,6 +211,8 @@ ar:{title:'الصلوات الفائتة',tag:'اقضِ ما فاتك، صلاة
 let lang='en';
 try{lang=localStorage.getItem('qada-lang')||(navigator.language||'').startsWith('ar')&&'ar'||'en'}catch(e){}
 const st={};P.forEach(p=>st[p]={remaining:0,done:0});
+let settings={goal:1,goalDate:''};
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let loaded=false,col=null,editing=null,undoFn=null,toastT=0,setOpen=null,mode='days',eachVals={};
 const q=new Map();
 const $=id=>document.getElementById(id);
@@ -228,6 +244,10 @@ function render(){
   $('total').textContent=loaded?fmt(tot):'–';
   $('strip').innerHTML=P.map(p=>`<i style="width:${tot?st[p].remaining/tot*100:0}%;background:linear-gradient(90deg,${SKY[p][0]},${SKY[p][1]})"></i>`).join('');
   $('legend').innerHTML=P.map(p=>`<span><em style="background:${SKY[p][0]}"></em>${t[p]} <b>${loaded?fmt(st[p].remaining):'–'}</b></span>`).join('');
+  {const ok=loaded&&!!col,g=settings.goal===2?2:1,doneToday=settings.goalDate===todayStr();
+   document.querySelectorAll('.seg button').forEach(b=>{b.setAttribute('aria-checked',+b.dataset.goal===g);b.textContent=fmt(+b.dataset.goal);b.disabled=!ok});
+   $('goalBtn').textContent=doneToday?t.goalDone:t.goalBtn(fmt(g));$('goalBtn').disabled=!ok||doneToday||tot===0;
+   $('allBtn').disabled=!ok||tot===0;}
   $('openSet').disabled=$('total').disabled=$('resetBtn').disabled=!(loaded&&col);
   document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.tAria]));
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===mode));
@@ -259,6 +279,24 @@ function change(p,dRem,dDone,msg){
   save(p);
   toast(msg,()=>{st[p]=before;render();save(p);toast(L().saved)});
 }
+
+function saveSettings(){
+  const data={goal:settings.goal===2?2:1,goalDate:settings.goalDate||'',at:Date.now()};
+  const prev=q.get('settings')||Promise.resolve();
+  const next=prev.then(()=>col.doc('settings').set(data)).catch(e=>{console.warn(e);toast(L().err)});
+  q.set('settings',next);return next;
+}
+function bulk(n,msg,markGoal){
+  if(!col)return;
+  const before={},sb={...settings};
+  P.forEach(p=>{before[p]={...st[p]};const d=Math.min(n,st[p].remaining);if(d>0){st[p]={remaining:st[p].remaining-d,done:st[p].done+d};save(p)}});
+  if(markGoal){settings={...settings,goalDate:todayStr()};saveSettings()}
+  render();
+  toast(msg,()=>{P.forEach(p=>{if(before[p].remaining!==st[p].remaining||before[p].done!==st[p].done){st[p]=before[p];save(p)}});if(markGoal){settings=sb;saveSettings()}render()});
+}
+$('allBtn').addEventListener('click',()=>bulk(1,L().allDone,false));
+$('goalBtn').addEventListener('click',()=>{const g=settings.goal===2?2:1;bulk(g,L().goalMarked(fmt(g)),true)});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-goal]');if(!b||!col)return;const g=+b.dataset.goal;if(g===settings.goal)return;settings={...settings,goal:g};saveSettings();render();toast(L().goalSet(fmt(g)))});
 
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
@@ -338,7 +376,7 @@ render();
     col.onSnapshot(snap=>{
       if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length&&!loaded)return;
       clearTimeout(timer);
-      snap.docs.forEach(d=>{if(P.includes(d.id)&&!q.has(d.id+'busy')){const v=d.data();st[d.id]={remaining:+v.remaining||0,done:+v.done||0}}});
+      snap.docs.forEach(d=>{const v=d.data();if(P.includes(d.id))st[d.id]={remaining:+v.remaining||0,done:+v.done||0};else if(d.id==='settings')settings={goal:+v.goal===2?2:1,goalDate:v.goalDate||''}});
       loaded=true;$('status').hidden=true;if(!editing)render();
     },err=>{clearTimeout(timer);console.warn(err);$('status').textContent=L().err});
   }catch(e){console.warn(e);fail()}
