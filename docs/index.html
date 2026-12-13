@@ -267,7 +267,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13n';
+const BUILD='2026-12-13o';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 {
@@ -367,8 +367,9 @@ function bulk(n,msg,markGoal){
 }
 $('allBtn').addEventListener('click',()=>bulk(1,L().allDone,false));
 $('allUndo').addEventListener('click',()=>{
-  const before={};P.forEach(p=>{before[p]={...st[p]};if(st[p].done>0)st[p]={remaining:st[p].remaining+1,done:st[p].done-1}});
-  save();render();toast(L().allUndone,()=>{P.forEach(p=>st[p]=before[p]);save();render()});
+  const before={},sb={...settings};P.forEach(p=>{before[p]={...st[p]};if(st[p].done>0)st[p]={remaining:st[p].remaining+1,done:st[p].done-1}});
+  if(settings.goalDate===todayStr())settings={...settings,goalDate:'',goalApplied:{}};
+  save();render();toast(L().allUndone,()=>{P.forEach(p=>st[p]=before[p]);settings=sb;save();render()});
 });
 $('goalBtn').addEventListener('click',()=>{const g=settings.goal===2?2:1;if(settings.goalDate===todayStr())undoGoal();else bulk(g,L().goalMarked(fmt(g)),true)});
 function undoGoal(){
