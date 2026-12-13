@@ -305,7 +305,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14c';
+const BUILD='2026-12-14d';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -367,7 +367,7 @@ var render=function(){
   {const ok=loaded&&!!col,g=goalN(),tn=tdy().n,doneToday=tn>=g;
    document.querySelectorAll('.seg button[data-goal]').forEach(b=>{b.setAttribute('aria-checked',+b.dataset.goal===g);b.textContent=fmt(+b.dataset.goal);b.disabled=!ok});
    {const gb=$('goalBtn'),[a,b]=doneToday?[t.goalDone,t.goalUndoHint]:[t.goalBtn(fmt(g)),tn>0?t.goalProgress(fmt(tn),fmt(g),fmt(g-tn)):t.goalHint(fmt(g))];gb.innerHTML=`<span class="gi" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gt"><b>${a}</b><small>${b}</small></span>`;gb.classList.toggle('done',doneToday);gb.setAttribute('aria-pressed',doneToday);gb.disabled=!ok||(!doneToday&&tot===0);}
-   $('allBtn').disabled=!ok||tot===0;$('allUndo').disabled=!ok||P.every(p=>st[p].done<=0);}
+   $('allBtn').disabled=!ok||tot===0;$('calBtn').disabled=!ok||(tot===0&&!Object.keys(settings.days||{}).length);$('allUndo').disabled=!ok||P.every(p=>st[p].done<=0);}
   $('openSet').disabled=$('total').disabled=$('resetBtn').disabled=!(loaded&&col);
   document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.tAria]));
   document.querySelectorAll('#cal button').forEach(b=>b.setAttribute('aria-checked',b.dataset.cal===cal));
