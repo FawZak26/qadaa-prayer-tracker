@@ -345,9 +345,9 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
         <div class="pane" data-pane="days">
           <p class="hint" data-t="daysHint">x</p>
           <div class="ymd">
-            <label><span data-t="yearsLbl">Years</span><input id="yy" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-            <label><span data-t="monthsLbl">Months</span><input id="mm" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-            <label><span data-t="daysLbl">Days</span><input id="dd" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+            <label><span data-t="yearsLbl">Years</span><input id="yy" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+            <label><span data-t="monthsLbl">Months</span><input id="mm" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+            <label><span data-t="daysLbl">Days</span><input id="dd" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
             <div class="calrow"><span data-t="calLbl">Calendar</span><span class="seg" id="cal" role="radiogroup"><button type="button" role="radio" data-cal="g" data-t="calG">Gregorian</button><button type="button" role="radio" data-cal="h" data-t="calH">Hijri</button></span><small class="calnote" id="calNote"></small></div>
           </div>
         </div>
@@ -413,7 +413,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt16';
+const BUILD='2026-12-13pt17';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -442,7 +442,11 @@ let cal='g';try{cal=localStorage.getItem('qadaa-cal')==='h'?'h':'g'}catch(e){}
 let loaded=false,col=null,editing=null,undoFn=null,toastT=0,setOpen=null,mode='days',eachVals={};
 const q=new Map();
 const $=id=>document.getElementById(id);
-const fmt=n=>Number(n||0).toLocaleString(lang==='ar'?'ar-EG':'en-US');
+// Arabic digits in Arabic, with a low comma (,) as the thousands separator instead of the raised Arabic one (٬)
+const fmt=n=>Number(n||0).toLocaleString(lang==='ar'?'ar-EG':'en-US').replace(/٬/g,',');
+const dig=v=>lang==='ar'?String(v).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
+const toLat=v=>String(v??'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/٫/g,'.').replace(/[٬,\s]/g,'');
+const nv=id=>toLat($(id).value);
 const L=()=>T[lang];
 
 function skySvg(p){
@@ -456,7 +460,7 @@ function cardHtml(p){
   const t=L(),s=st[p],dis=!col||!loaded;
   const ed=editing===p;
   const main=ed
-   ?`<form class="edit" data-p="${p}"><input id="in-${p}" type="number" min="0" inputmode="numeric" value="${s.remaining}" aria-label="${t.editLbl(t[p])}"><button type="submit" class="savebtn">${t.save}</button></form>`
+   ?`<form class="edit" data-p="${p}"><input id="in-${p}" type="text" inputmode="numeric" autocomplete="off" value="${dig(s.remaining)}" aria-label="${t.editLbl(t[p])}"><button type="submit" class="savebtn">${t.save}</button></form>`
    :`<button class="num" id="n-${p}" data-act="edit" data-p="${p}" ${dis?'disabled':''} aria-label="${t[p]} ${fmt(s.remaining)} ${t.left}">${loaded?fmt(s.remaining):'–'}</button>`;
   const icon=`<button type="button" class="iconbtn" data-act="${ed?'cancel':'edit'}" data-p="${p}" ${dis?'disabled':''} aria-label="${ed?t.cancel:t.edit+' '+t[p]}" title="${ed?t.cancel:t.edit}">${ed?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3.2a2 2 0 0 1 2.8 2.8l-9.2 9.2-3.7.9.9-3.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'}</button>`;
   return `<article class="card c-${p}"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><small>${t.alt[p]}</small><span class="skt"></span></div><div class="body"><div class="numrow">${main}${icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
@@ -480,7 +484,8 @@ var render=function(){
   document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.tAria]));
   document.querySelectorAll('#cal button').forEach(b=>b.setAttribute('aria-checked',b.dataset.cal===cal));
   $('calNote').textContent=cal==='h'?t.calNoteH:t.calNoteG;
-  {const nz=v=>(v===''||+v===0)?'':v;const ev=P.map(p=>+(eachVals[p]??st[p].remaining)||0);$('eachPane').innerHTML=P.map(p=>`<label><span>${t[p]}</span><input id="e-${p}" type="number" min="0" inputmode="numeric" placeholder="0" value="${nz(eachVals[p]??st[p].remaining)}"></label>`).join('')}
+  {const nz=v=>(v===''||+v===0)?'':dig(v);const ev=P.map(p=>+(eachVals[p]??st[p].remaining)||0);$('eachPane').innerHTML=P.map(p=>`<label><span>${t[p]}</span><input id="e-${p}" type="text" inputmode="numeric" autocomplete="off" placeholder="${dig(0)}" value="${nz(eachVals[p]??st[p].remaining)}"></label>`).join('')}
+  ['yy','mm','dd'].forEach(id=>{const i=$(id);i.placeholder=dig(0);if(i.value)i.value=dig(toLat(i.value))});
   preview();
   $('grid').innerHTML=P.map(cardHtml).join('');
   $('setup').hidden=!setOpen;
@@ -592,7 +597,7 @@ $('grid').addEventListener('click',e=>{
   else if(act==='cancel'){editing=null;render()}
 });
 $('grid').addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target,p=f.dataset.p,v=parseInt($('in-'+p).value,10);
+  e.preventDefault();const f=e.target,p=f.dataset.p,v=parseInt(nv('in-'+p),10);
   editing=null;
   if(!isNaN(v)&&v>=0&&v!==st[p].remaining){const before={...st[p]};st[p]={...before,remaining:v};save(p);render();toast(L().set(L()[p]),()=>{st[p]=before;render();save(p)})}
   else render();
@@ -600,12 +605,12 @@ $('grid').addEventListener('submit',e=>{
 $('grid').addEventListener('keydown',e=>{if(e.key==='Escape'&&editing){editing=null;render()}});
 
 function counts(){
-  const n=id=>{const v=parseInt($(id).value,10);return isNaN(v)||v<0?null:v};
+  const n=id=>{const v=parseInt(nv(id),10);return isNaN(v)||v<0?null:v};
   const o={};
-  {if(P.every(p=>$('e-'+p).value===''))return null;for(const p of P){const v=$('e-'+p).value===''?0:n('e-'+p);if(v===null)return null;o[p]=v}}
+  {if(P.every(p=>nv('e-'+p)===''))return null;for(const p of P){const v=nv('e-'+p)===''?0:n('e-'+p);if(v===null)return null;o[p]=v}}
   return o;
 }
-function spanDays(){const v=id=>{const x=$(id).value;if(x==='')return 0;const n=parseFloat(x);return isNaN(n)||n<0?NaN:n};if(['yy','mm','dd'].every(id=>$(id).value===''))return null;const y=v('yy'),m=v('mm'),d=v('dd');if([y,m,d].some(isNaN))return null;const Y=cal==='h'?354.367:365.2425;return Math.round(y*Y+m*Y/12+d)}
+function spanDays(){const v=id=>{const x=nv(id);if(x==='')return 0;const n=parseFloat(x);return isNaN(n)||n<0?NaN:n};if(['yy','mm','dd'].every(id=>nv(id)===''))return null;const y=v('yy'),m=v('mm'),d=v('dd');if([y,m,d].some(isNaN))return null;const Y=cal==='h'?354.367:365.2425;return Math.round(y*Y+m*Y/12+d)}
 function preview(){
   const o=counts(),t=L();
   if(loaded){const v=p=>setOpen&&o?o[p]:(+st[p].remaining||0),tot=P.reduce((a,p)=>a+v(p),0);
@@ -616,12 +621,12 @@ function preview(){
   if(d!==null&&o&&P.every(p=>o[p]===d)){$('preview').innerHTML=t.daysSum(fmt(d),fmt(d),fmt(d*5));return}
   $('preview').innerHTML=o?t.eachSum(fmt(P.reduce((a,p)=>a+o[p],0))):'';
 }
-function fillFromTime(){const d=spanDays();if(d===null)return;P.forEach(p=>{eachVals[p]=d;$('e-'+p).value=d||''})}
+function fillFromTime(){const d=spanDays();if(d===null)return;P.forEach(p=>{eachVals[p]=d;$('e-'+p).value=d?dig(d):''})}
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-cal]');if(!b)return;cal=b.dataset.cal;try{localStorage.setItem('qadaa-cal',cal)}catch(x){}render();fillFromTime();preview()});
 $('setForm').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>{try{e.target.select()}catch(x){}},0)});
 $('setForm').addEventListener('input',e=>{
   if(['yy','mm','dd'].includes(e.target.id))fillFromTime();
-  else if(e.target.id.startsWith('e-'))eachVals[e.target.id.slice(2)]=e.target.value;
+  else if(e.target.id.startsWith('e-'))eachVals[e.target.id.slice(2)]=toLat(e.target.value);
   preview();
 });
 $('setForm').addEventListener('submit',e=>{
@@ -647,6 +652,8 @@ $('mYes').addEventListener('click',()=>{
 $('total').addEventListener('click',openSet);
 $('closeSet').addEventListener('click',()=>{setOpen=false;render()});
 
+// typed digits follow the page language (Arabic-Indic in Arabic)
+document.addEventListener('input',e=>{const i=e.target;if(!i.matches||!i.matches('input[inputmode=numeric]'))return;const v=dig(i.value);if(v!==i.value){const c=i.selectionStart;i.value=v;try{i.setSelectionRange(c,c)}catch(x){}}},true);
 $('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('on');if(f)f()});
 $('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('qada-lang',lang)}catch(e){}render()});
 
