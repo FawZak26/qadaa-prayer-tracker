@@ -223,15 +223,14 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.total{grid-template-columns:1fr}}
 @media(max-width:520px){.grid{grid-template-columns:1fr;gap:10px}.card{display:grid;grid-template-columns:104px minmax(0,1fr)}.sky{height:auto;min-height:100%;padding:10px}.sky h2{font-size:20px}.body{padding:12px;gap:8px}.num{font-size:40px}}
 /* prayer times, live clock, theme */
-:root{--p1:#2f8fdc;--p2:#9fd6f7}
-:root[data-period=fajr]{--p1:#5b4fd0;--p2:#f3a6b5}
-:root[data-period=sunrise]{--p1:#f0b453;--p2:#9fd6f7}
+:root{--p1:#2f8fdc;--p2:#9fd6f7;--orb:#fff6d6;--stars:linear-gradient(transparent,transparent)}
+/* page sky = the same colours as the prayer cards' skies (SKY in the script) */
+:root[data-period=fajr]{--p1:#4b4fb8;--p2:#f3a6b5}
 :root[data-period=dhuhr]{--p1:#2f8fdc;--p2:#9fd6f7}
 :root[data-period=asr]{--p1:#d98a2b;--p2:#f5cf86}
-:root[data-period=maghrib]{--p1:#c4373e;--p2:#f2884a}
-:root[data-period=isha]{--p1:#232874;--p2:#4a4fa8}
-.card{position:relative}
-html{min-height:100%;background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 32%,var(--bg)) 0%,color-mix(in srgb,var(--p2) 22%,var(--bg)) 55%,color-mix(in srgb,var(--p1) 16%,var(--bg)) 100%) var(--bg)}
+:root[data-period=maghrib]{--p1:#a8323a;--p2:#f2884a}
+:root[data-period=isha]{--p1:#151843;--p2:#3a3e8c;--orb:#f4f1dc;--stars:radial-gradient(1.4px 1.4px at 8% 40px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 17% 120px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1.2px 1.2px at 26% 60px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 34% 190px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 43% 30px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 52% 140px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1.2px 1.2px at 61% 80px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 68% 210px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 75% 35px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1.3px 1.3px at 92% 150px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 97% 60px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 12% 250px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1.1px 1.1px at 48% 260px,rgba(255,255,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 83% 240px,rgba(255,255,255,.85) 50%,transparent 100%)}
+html{min-height:100%;background:var(--stars),radial-gradient(circle at 60% 58px,color-mix(in srgb,var(--orb) 55%,transparent) 0 26px,color-mix(in srgb,var(--orb) 16%,transparent) 27px 58px,transparent 150px),linear-gradient(180deg,color-mix(in srgb,var(--p1) 50%,var(--bg)) 0,color-mix(in srgb,var(--p2) 34%,var(--bg)) 360px,color-mix(in srgb,var(--p1) 10%,var(--bg)) 900px,var(--bg) 1400px) var(--bg)}
 body{background:transparent}
 .actrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .actbtns{display:flex;flex-wrap:wrap;gap:8px}
@@ -303,7 +302,7 @@ body:has(.testbar){padding-bottom:90px}
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
 try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;
-  const h=new Date().getHours()+new Date().getMinutes()/60;document.documentElement.dataset.period=localStorage.getItem('qadaa-loc')?(h>=19.5||h<5?'fajr':h<12?'dhuhr':h<15.3?'asr':h<17.5?'maghrib':'isha'):(h<4.5||h>=19.5?'isha':h<6?'fajr':h<12?'sunrise':h<15.3?'dhuhr':h<17.5?'asr':'maghrib')}catch(e){}
+  const h=new Date().getHours()+new Date().getMinutes()/60;document.documentElement.dataset.period=h<4.5||h>=19?'isha':h<12?'fajr':h<15.3?'dhuhr':h<17.5?'asr':'maghrib'}catch(e){}
 </script>
 </head>
 <body>
@@ -406,7 +405,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt12';
+const BUILD='2026-12-13pt13';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -733,33 +732,33 @@ loadCities().then(j=>{window.__cities=j||{};
 var TEST={on:/^dev\./.test(location.hostname)||location.hostname==='localhost'||location.protocol==='file:',off:0};
 const DEMO={fajr:5*60+10,sunrise:6*60+40,dhuhr:11*60+50,asr:14*60+40,maghrib:16*60+58,isha:18*60+22}; // made-up times when no city is picked
 function simNow(){return new Date(Date.now()+TEST.off*60000)}
-function simTo(p){const n=nowIn(),src=loc&&times?times.days[n.date]:DEMO,t0=src&&src[p];if(t0==null)return;TEST.off+=Math.round(t0-20-n.m);simRedraw()}
+function simTo(p){const n=nowIn(),src=loc&&times?times.days[n.date]:DEMO,t0=src&&src[p];if(t0==null)return;TEST.off+=Math.round(t0+10-n.m);simRedraw()}
 function simRedraw(){lastMin=-1;lastNow='';drawTimes();$('testNow').textContent=TEST.off?`${TEST.off>0?'+':'−'}${Math.floor(Math.abs(TEST.off)/60)}h ${Math.abs(TEST.off)%60}m`:'live'}
 if(TEST.on){const bar=document.createElement('div');bar.className='testbar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Test mode');
-  bar.innerHTML=`<b>Test mode</b><span class="tbh">Jump to 20 min before:</span>${P.map(p=>`<button type="button" data-sim="${p}" class="c-${p}">${PK[p]}</button>`).join('')}<button type="button" data-sim="+60">+1 h</button><button type="button" data-sim="live">Live</button><span class="tbh">Clock: <b id="testNow">live</b></span>`;
+  bar.innerHTML=`<b>Test mode</b><span class="tbh">Jump to 10 min after:</span>${P.map(p=>`<button type="button" data-sim="${p}" class="c-${p}">${PK[p]}</button>`).join('')}<button type="button" data-sim="+60">+1 h</button><button type="button" data-sim="live">Live</button><span class="tbh">Clock: <b id="testNow">live</b></span>`;
   document.body.appendChild(bar);
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;const v=b.dataset.sim;if(v==='live')TEST.off=0;else if(v==='+60')TEST.off+=60;else return simTo(v);simRedraw()});}
 
 // Which prayer time we're in now, and the next one to come.
 function where(){
   if(!loc&&!TEST.on)return null;const n=nowIn(),src=loc?times:{days:{[n.date]:DEMO,[addDay(n.date,1)]:DEMO}},td=src&&src.days[n.date];if(!td)return null;
-  let cur='isha';PT.forEach(p=>{if(td[p]!=null&&td[p]<=n.m)cur=p});
+  let cur='isha';P.forEach(p=>{if(td[p]!=null&&td[p]<=n.m)cur=p}); // current prayer: the last one whose time has come (Isha until Fajr)
   let next=null,left=0;for(const p of PT){if(p!=='sunrise'&&td[p]!=null&&td[p]>n.m){next=p;left=td[p]-n.m;break}}
   if(!next){const tm=src.days[addDay(n.date,1)]||td;next='fajr';left=24*60-n.m+tm.fajr}
   return {td,cur,next,left};
 }
 // Without a city (no prayer times), follow the time of day.
-function heurPeriod(){const h=nowIn().m/60;return h<4.5||h>=19.5?'isha':h<6?'fajr':h<12?'sunrise':h<15.3?'dhuhr':h<17.5?'asr':'maghrib'}
+function heurPeriod(){const h=nowIn().m/60;return h<4.5||h>=19?'isha':h<12?'fajr':h<15.3?'dhuhr':h<17.5?'asr':'maghrib'}
 var lastPeriod='';
 function locName(){const t=L();if(loc.country){const c=((window.__cities||{})[loc.country]||[]).find(c=>c[0]===loc.city)||[loc.city];return `${cityName(c)}${lang==='ar'?'، ':', '}${regName(loc.country)}`}return loc.address||(times&&times.tz?times.tz.split('/').pop().replace(/_/g,' '):t.myLoc)}
 function drawTimes(){
   const t=L(),w=where();
-  const per=w?w.next:heurPeriod();if(per!==lastPeriod){lastPeriod=per;document.documentElement.dataset.period=per}
+  const per=w?w.cur:heurPeriod();if(per!==lastPeriod){lastPeriod=per;document.documentElement.dataset.period=per}
   $('locTxt').textContent=locBusy?t.locating:loc?locName():t.pickCity2;$('locBtn').title=t.locH;
-  P.forEach(p=>{const card=document.querySelector('.card.c-'+p);if(!card)return;const nx=!!w&&w.next===p;
+  P.forEach(p=>{const card=document.querySelector('.card.c-'+p);if(!card)return;const nx=!!w&&w.cur===p; // highlight the current prayer; its banner counts down to the next
     const sk=card.querySelector('.skt'),tv=w&&w.td[p]!=null?hhmm(w.td[p]):!loc&&!locBusy?'\u0000':'';if(sk&&sk.dataset.v!==tv+lang){sk.dataset.v=tv+lang;if(tv==='\u0000')sk.innerHTML=`<button type="button" class="pickcity" data-act="pickcity">${t.pickCity2}</button>`;else sk.textContent=tv}
     card.classList.toggle('isnext',nx);if(nx)card.setAttribute('aria-current','time');else card.removeAttribute('aria-current');
-    let nb=card.querySelector('.nextban');if(nx){if(!nb){nb=document.createElement('div');nb.className='nextban';card.prepend(nb)}nb.innerHTML=t.nextIn(t[p],t.hm(Math.floor(w.left/60),Math.floor(w.left%60)))}else if(nb)nb.remove()});
+    let nb=card.querySelector('.nextban');if(nx){if(!nb){nb=document.createElement('div');nb.className='nextban';card.prepend(nb)}nb.innerHTML=t.nextIn(t[w.next],t.hm(Math.floor(w.left/60),Math.floor(w.left%60)))}else if(nb)nb.remove()});
   $('locMsg').hidden=!locErrK;if(locErrK)$('locMsg').textContent=t[locErrK];
   cbC.btn.disabled=locBusy;cbT.btn.disabled=locBusy||!selC;cbC.label();cbT.label();
   tick();
