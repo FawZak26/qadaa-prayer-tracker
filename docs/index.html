@@ -14,7 +14,7 @@
    COLOUR white / deep night ground, lapis ink accent, five sky gradients dawn to night
    TYPE Reem Kufi for names and numbers, IBM Plex Sans Arabic for text (Latin + Arabic)
    LAYOUT total + strip across the top, five cards in a row on laptop, two or one column on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1022);--ink:light-dark(#16182c,#eceefa);--mute:light-dark(#5d6078,#a3a7c4);--line:light-dark(#e3e4ee,#262a48);--card:light-dark(#ffffff,#15183100);--panel:light-dark(#f4f5fb,#171a34);--acc:light-dark(#2338a8,#97a6ff);--accInk:light-dark(#ffffff,#0e1022);--pri:light-dark(#3047c9,#5b6cf2);--pri2:light-dark(#22359e,#4352d8);--priInk:#fff;--soft:light-dark(#eef0fd,#1b1f45);--softLine:light-dark(#c9cff5,#343b7a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1022);--ink:light-dark(#16182c,#eceefa);--mute:light-dark(#5d6078,#a3a7c4);--line:light-dark(#e3e4ee,#262a48);--card:light-dark(#ffffff,#15183100);--panel:light-dark(#f4f5fb,#171a34);--acc:light-dark(#2338a8,#97a6ff);--accInk:light-dark(#ffffff,#0e1022);--pri:#1f7fe0;--pri2:#1565c0;--priInk:#fff;--soft:light-dark(#eef0fd,#1b1f45);--softLine:light-dark(#c9cff5,#343b7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -96,7 +96,7 @@ button:disabled{opacity:.45;cursor:default}
 .card .missbtn:not(:disabled):hover{color:light-dark(#8c1d18,#ffb3ab);background:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 18%,transparent);border-color:light-dark(#d93025,#ff6b5e)}
 .card .num:hover{color:var(--cText)}
 .card .edit input:focus-visible,.card .savebtn{outline-color:var(--c)}
-.card .savebtn{background:var(--c);border-color:var(--c)}
+.card .savebtn{background:var(--pri);border-color:var(--pri);color:#fff}
 .c-fajr{--c:#5b4fd0;--c2:#4338ad;--cText:light-dark(#4a3fc0,#b3abff)}
 .c-dhuhr{--c:#1f80d2;--c2:#1566ac;--cText:light-dark(#1666ad,#8cc6ff)}
 .c-asr{--c:#c26a0e;--c2:#a3570a;--cText:light-dark(#9e5409,#ffc27a)}
@@ -137,8 +137,8 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .goalbtn.done small{opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .goalbtn.done:hover{filter:brightness(1.06)}
 .allgrp{flex:1 1 260px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.allbtn{flex:1 1 auto;font-weight:600;background:linear-gradient(180deg,#1f7fe0,#1565c0);border:1px solid transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(21,101,192,.3)}
-.allbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px rgba(21,101,192,.42)}
+.allbtn{flex:1 1 auto;font-weight:600;background:linear-gradient(180deg,#22a35a,#178a47);border:1px solid transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(23,138,71,.3)}
+.allbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px rgba(23,138,71,.42)}
 .allundo{flex:none;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;background:transparent;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .allundo:not(:disabled):hover{background:var(--bg);border-color:var(--mute)}
 [dir=rtl] .allundo .ua{transform:scaleX(-1)}
@@ -153,11 +153,14 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .tabs button[aria-selected=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}
 .pane{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .pane label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.pane .hint{flex-basis:100%}
+.pane .hint{flex-basis:100%;order:-1;max-width:none}
+#setForm .preview{flex-basis:100%}
+#setForm .preview:empty{display:none}
+#setForm .acts{flex-basis:100%}
 .each label{flex:1 1 8em}
 .each input{width:100%}
 .preview{font-size:15px;color:var(--ink)!important;font-weight:500}
-.setbtn{margin-top:12px;font-weight:600;background:linear-gradient(180deg,#1f7fe0,#1565c0);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(21,101,192,.3)}
+.setbtn{margin-top:12px;font-weight:600;background:linear-gradient(180deg,var(--pri),var(--pri2));border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(21,101,192,.3)}
 .setbtn:not(:disabled):hover{filter:brightness(1.08)}
 #total{background:none;border:0;padding:0;text-align:start;min-height:0;color:inherit}
 #total:hover{color:var(--acc)}
@@ -218,13 +221,13 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
       </div>
       <form id="setForm" novalidate>
         <div class="pane" data-pane="days">
-          <label><span data-t="daysLbl">Days missed</span><input id="days" type="number" min="0" inputmode="numeric"></label>
-          <label><span data-t="yearsLbl">or years</span><input id="years" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <label><span data-t="daysLbl">Days missed</span><input id="days" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+          <label><span data-t="yearsLbl">or years</span><input id="years" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0"></label>
           <label><span data-t="ylLbl">Year length</span><select id="yl"><option value="365" data-t="ylG">365 days (Gregorian)</option><option value="354" data-t="ylH">354 days (Hijri)</option></select></label>
           <p class="hint" data-t="daysHint">Every one of the five prayers is set to this number of days. Choose 365 days a year if you count in Gregorian years, or 354 for Hijri years.</p>
         </div>
         <div class="pane" data-pane="total">
-          <label><span data-t="totLbl">Total prayers left</span><input id="tot" type="number" min="0" inputmode="numeric"></label>
+          <label><span data-t="totLbl">Total prayers left</span><input id="tot" type="number" min="0" inputmode="numeric" placeholder="0"></label>
           <p class="hint" data-t="totHint">The total is split evenly over the five prayers. Any remainder goes to Fajr first, then Dhuhr, and so on.</p>
         </div>
         <div class="pane each" data-pane="each" id="eachPane"></div>
@@ -263,7 +266,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13j';
+const BUILD='2026-12-13k';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.reload()}}).catch(()=>{})})();
 {
@@ -330,7 +333,7 @@ var render=function(){
   document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.tAria]));
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===mode));
   document.querySelectorAll('.pane').forEach(el=>el.hidden=el.dataset.pane!==mode);
-  {const ev=P.map(p=>+(eachVals[p]??st[p].remaining)||0);$('eachPane').innerHTML=`<label class="tot"><span>${t.eachTot}</span><input id="e-total" type="number" min="0" inputmode="numeric" value="${ev.reduce((a,b)=>a+b,0)}"></label>`+P.map(p=>`<label><span>${t[p]}</span><input id="e-${p}" type="number" min="0" inputmode="numeric" value="${eachVals[p]??st[p].remaining}"></label>`).join('')}
+  {const nz=v=>(v===''||+v===0)?'':v;const ev=P.map(p=>+(eachVals[p]??st[p].remaining)||0);$('eachPane').innerHTML=`<label class="tot"><span>${t.eachTot}</span><input id="e-total" type="number" min="0" inputmode="numeric" placeholder="0" value="${nz(ev.reduce((a,b)=>a+b,0))}"></label>`+P.map(p=>`<label><span>${t[p]}</span><input id="e-${p}" type="number" min="0" inputmode="numeric" placeholder="0" value="${nz(eachVals[p]??st[p].remaining)}"></label>`).join('')}
   preview();
   $('grid').innerHTML=P.map(cardHtml).join('');
   if(loaded&&col&&tot===0&&done===0&&setOpen===null)setOpen=true;
@@ -399,18 +402,19 @@ function counts(){
   const o={};
   if(mode==='days'){const d=n('days');if(d===null)return null;P.forEach(p=>o[p]=d)}
   else if(mode==='total'){const t=n('tot');if(t===null)return null;const b=Math.floor(t/5),rem=t%5;P.forEach((p,i)=>o[p]=b+(i<rem?1:0))}
-  else{for(const p of P){const v=n('e-'+p);if(v===null)return null;o[p]=v}}
+  else{if(P.every(p=>$('e-'+p).value===''))return null;for(const p of P){const v=$('e-'+p).value===''?0:n('e-'+p);if(v===null)return null;o[p]=v}}
   return o;
 }
 function preview(){
   const o=counts(),t=L();
   $('preview').textContent=o?P.map(p=>`${t[p]} ${fmt(o[p])}`).join(' · ')+`  =  ${fmt(P.reduce((a,p)=>a+o[p],0))}`:'';
 }
+$('setForm').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>{try{e.target.select()}catch(x){}},0)});
 $('setForm').addEventListener('change',e=>{if(e.target.id==='yl')$('setForm').dispatchEvent(new Event('input'))});
 $('setForm').addEventListener('input',e=>{
   if(e.target.id==='years'||e.target.id==='yl'){const y=parseFloat($('years').value);if(!isNaN(y))$('days').value=Math.round(y*+$('yl').value)}
   if(e.target.id==='e-total'){const t=parseInt(e.target.value,10);if(!isNaN(t)&&t>=0){const b=Math.floor(t/5),rem=t%5;P.forEach((p,i)=>{const v=b+(i<rem?1:0);$('e-'+p).value=v;eachVals[p]=v})}}
-  else if(e.target.id.startsWith('e-')){eachVals[e.target.id.slice(2)]=e.target.value;$('e-total').value=P.reduce((a,p)=>a+(parseInt($('e-'+p).value,10)||0),0)}
+  else if(e.target.id.startsWith('e-')){eachVals[e.target.id.slice(2)]=e.target.value;$('e-total').value=P.reduce((a,p)=>a+(parseInt($('e-'+p).value,10)||0),0)||''}
   if(e.target.id==='days')$('years').value='';
   preview();
 });
