@@ -34,6 +34,10 @@ button:disabled{opacity:.45;cursor:default}
 .who{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .gate{display:grid;gap:12px;justify-items:start}
 .modal .box.gate{max-width:480px}
+.gate .grow{width:100%;justify-content:flex-end;gap:10px;margin-top:4px}
+.gate .grow button{height:44px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px}
+.gate .gnot{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.gate .gnot:hover{background:var(--panel)}
 .gate h3{margin:0;font-size:22px}
 .gate p{margin:0;color:var(--mute);max-width:60ch}
 .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-weight:600;padding:10px 18px}
@@ -238,10 +242,10 @@ body{background:transparent}
 .nowline{display:inline-flex;align-items:center;gap:11px;margin:0;padding:6px 13px;border-radius:14px;background:color-mix(in srgb,var(--bg) 58%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .nowline:empty{display:none}
 .nowtw{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center}
-.nowtw svg{grid-row:1/3;width:18px;height:18px;color:var(--acc)}
-.nowday{grid-column:2;font-size:12px;font-weight:600;color:var(--mute);line-height:1.2;margin-top:3px}
-.nowt{display:flex;align-items:center;gap:8px;font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:19px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-:lang(ar) .nowt{font-family:"Noto Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:18px}
+.nowtw svg{grid-row:1/3;width:16px;height:16px;color:var(--acc)}
+.nowday{grid-column:2;font-size:12px;font-weight:600;color:var(--mute);line-height:1.35}
+.nowt{display:flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+:lang(ar) .nowt{font-size:13px}
 .nowt svg{width:20px;height:20px;color:var(--acc);flex:none}
 .nowsep{width:1px;align-self:stretch;background:var(--line)}
 .nowd{display:grid;line-height:1.35}
@@ -396,7 +400,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 <div class="modal" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateH"><div class="box gate">
       <h3 id="gateH" data-t="gateH">Keep your counts on all your devices</h3>
       <p id="gateP" data-t="gateP">Right now your counts are saved in this browser only.</p>
-      <div class="grow"><button type="button" class="gbtn" id="signin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg><span data-t="signIn">Sign in with Google</span></button><button type="button" id="gateHide" class="linkbtn" data-t="notNow">Not now</button></div>
+      <div class="grow"><button type="button" class="gbtn" id="signin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg><span data-t="signIn">Sign in with Google</span></button><button type="button" id="gateHide" class="gnot" data-t="notNow">Not now</button></div>
       <p id="gateMsg" class="gmsg" role="alert"></p>
     </div></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
@@ -405,7 +409,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt13';
+const BUILD='2026-12-13pt14';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
