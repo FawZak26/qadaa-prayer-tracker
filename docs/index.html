@@ -90,7 +90,8 @@ button:disabled{opacity:.45;cursor:default}
 .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent);filter:brightness(1.08)}
 .card .pray{background:linear-gradient(180deg,#22a35a,#178a47);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(23,138,71,.35)}
 .card .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 18px rgba(23,138,71,.5)}
-.card .hl{color:var(--cText)}
+.card .hl{color:light-dark(#178a47,#4cd486)}
+input:focus::placeholder{color:transparent}
 .card .mini:not(:disabled):hover,.card .iconbtn:not(:disabled):hover{color:var(--cText);border-color:var(--c)}
 .card .missbtn{color:light-dark(#b3261e,#ff8a80);background:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 9%,transparent);border-color:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 45%,transparent)}
 .card .missbtn:not(:disabled):hover{color:light-dark(#8c1d18,#ffb3ab);background:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 18%,transparent);border-color:light-dark(#d93025,#ff6b5e)}
@@ -266,7 +267,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13l';
+const BUILD='2026-12-13m';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 {
