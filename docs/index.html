@@ -267,7 +267,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13y';
+const BUILD='2026-12-13z';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -409,6 +409,10 @@ function counts(){
 function spanDays(){const v=id=>{const x=$(id).value;if(x==='')return 0;const n=parseFloat(x);return isNaN(n)||n<0?NaN:n};if(['yy','mm','dd'].every(id=>$(id).value===''))return null;const y=v('yy'),m=v('mm'),d=v('dd');if([y,m,d].some(isNaN))return null;const Y=cal==='h'?354.367:365.2425;return Math.round(y*Y+m*Y/12+d)}
 function preview(){
   const o=counts(),t=L();
+  if(loaded){const v=p=>setOpen&&o?o[p]:(+st[p].remaining||0),tot=P.reduce((a,p)=>a+v(p),0);
+    $('total').textContent=fmt(tot);
+    $('strip').innerHTML=P.map(p=>`<i style="width:${tot?v(p)/tot*100:0}%;background:linear-gradient(90deg,${SKY[p][0]},${SKY[p][1]})"></i>`).join('');
+    $('legend').innerHTML=P.map(p=>`<span><em style="background:${SKY[p][0]}"></em>${t[p]} <b>${fmt(v(p))}</b></span>`).join('');}
   const d=spanDays();
   if(d!==null&&o&&P.every(p=>o[p]===d)){$('preview').innerHTML=t.daysSum(fmt(d),fmt(d),fmt(d*5));return}
   $('preview').innerHTML=o?t.eachSum(fmt(P.reduce((a,p)=>a+o[p],0))):'';
