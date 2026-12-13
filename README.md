@@ -7,17 +7,14 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, from the `
 ## Where data lives
 - **No sign-in needed.** Counts are always saved in the browser (localStorage key `qadaa-data`).
 - **Optional Google sign-in** syncs them to a hidden `appDataFolder` file (`qadaa.json`) in the user's own Google Drive (scope `drive.appdata`, plus `email` to show the account). There is no server or database; the site owner never holds anyone's counts.
-- Sign-in uses Google's OAuth 2.0 token flow by redirect (no popups). OAuth client: project `missed-prayers-5d639`, origin `https://lozacode.github.io`, redirect URI `https://qadaa-prayer-tracker.pages.dev/`.
+- Sign-in uses Google's OAuth 2.0 token flow by redirect (no popups). OAuth client: project `missed-prayers-5d639`, origin `https://qadaa-prayer-tracker.pages.dev`, redirect URI `https://qadaa-prayer-tracker.pages.dev/` (the old lozacode.github.io entries are kept).
 - When a device that has its own counts signs in to an account whose Drive already has different counts, the user picks which to keep. After that, the newest change wins.
 
 ## Files
 - `docs/index.html` – the whole app (HTML, CSS, JS)
 - `docs/privacy.html` – privacy policy (EN + AR), linked from the Google consent screen
-- `public/`, `firebase.json` – the old Firebase addresses (qadaa-prayer-tracker.web.app, missed-prayers-5d639.web.app), which now 301-redirect to Cloudflare Pages
+- `public/`, `firebase.json` – the old Firebase addresses (qadaa-prayer-tracker.web.app, missed-prayers-5d639.web.app), unused
 - `claude-artifact-version.html` – an older copy that runs as a claude.ai artifact
 
 ## Deploy
-Push to `main`; Cloudflare Pages publishes `docs/`. The Firebase redirect only needs deploying once:
-```
-firebase deploy --only hosting --project missed-prayers-5d639
-```
+Push to `main`; Cloudflare Pages publishes `docs/` within about a minute. `docs/_headers` turns off long browser caching. The old address lozacode.github.io forwards visitors (and their browser-saved counts, via the URL fragment) to the new site.
