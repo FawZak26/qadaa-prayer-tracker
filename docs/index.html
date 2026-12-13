@@ -310,6 +310,13 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
 
 <script>
+// The site moved to qadaa-prayer-tracker.pages.dev. On the old address, send visitors there and bring their saved counts along in the URL fragment (never sent to any server).
+(()=>{if(location.hostname!=='lozacode.github.io')return;let h='';
+  try{const g=k=>localStorage.getItem(k);const p={data:JSON.parse(g('qadaa-data')||'null'),lang:g('qada-lang'),cal:g('qadaa-cal'),hide:g('qadaa-hide-card')};
+    if(p.data)h='#import='+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){}
+  document.documentElement.style.visibility='hidden';location.replace('https://qadaa-prayer-tracker.pages.dev/'+h)})();
+</script>
+<script>
 // Carry data over from the old address (lozacode.github.io), passed in the URL fragment, which is never sent to any server.
 (()=>{const h=location.hash;if(!h.startsWith('#import='))return;
   try{const j=JSON.parse(decodeURIComponent(escape(atob(h.slice(8).replace(/-/g,'+').replace(/_/g,'/')))));
@@ -319,7 +326,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
   }catch(e){}
   history.replaceState(null,'',location.pathname+location.search)})();
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14k';
+const BUILD='2026-12-14l';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
