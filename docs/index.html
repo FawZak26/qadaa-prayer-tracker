@@ -88,6 +88,19 @@ button:disabled{opacity:.45;cursor:default}
 .danger{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:600}
 .pray{background:linear-gradient(180deg,var(--pri),var(--pri2));color:var(--priInk);border-color:transparent;font-weight:600;width:100%;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 10px color-mix(in srgb,var(--pri) 35%,transparent)}
 .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent);filter:brightness(1.08)}
+.card .pray{background:linear-gradient(180deg,var(--c),var(--c2));box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px color-mix(in srgb,var(--c) 40%,transparent)}
+.card .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.card .hl{color:var(--cText)}
+.card .mini:not(:disabled):hover,.card .iconbtn:not(:disabled):hover{color:var(--cText);border-color:var(--c)}
+.card .missbtn:not(:disabled):hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.card .num:hover{color:var(--cText)}
+.card .edit input:focus-visible,.card .savebtn{outline-color:var(--c)}
+.card .savebtn{background:var(--c);border-color:var(--c)}
+.c-fajr{--c:#5b4fd0;--c2:#4338ad;--cText:light-dark(#4a3fc0,#b3abff)}
+.c-dhuhr{--c:#1f80d2;--c2:#1566ac;--cText:light-dark(#1666ad,#8cc6ff)}
+.c-asr{--c:#c26a0e;--c2:#a3570a;--cText:light-dark(#9e5409,#ffc27a)}
+.c-maghrib{--c:#c4373e;--c2:#a02a31;--cText:light-dark(#a3282f,#ff9a9f)}
+.c-isha{--c:light-dark(#2c3279,#4048b0);--c2:light-dark(#1d2257,#2f3590);--cText:light-dark(#2c3279,#a9b0ff)}
 .pray:disabled{background:var(--panel);color:var(--mute);box-shadow:none;border-color:var(--line)}
 button{transition:background .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s,color .15s}
 button:not(:disabled):active{transform:translateY(1px) scale(.985)}
@@ -249,7 +262,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13f';
+const BUILD='2026-12-13g';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.reload()}}).catch(()=>{})})();
 {
@@ -295,7 +308,7 @@ function cardHtml(p){
    ?`<form class="edit" data-p="${p}"><input id="in-${p}" type="number" min="0" inputmode="numeric" value="${s.remaining}" aria-label="${t.editLbl(t[p])}"><button type="submit" class="savebtn">${t.save}</button></form>`
    :`<button class="num" id="n-${p}" data-act="edit" data-p="${p}" ${dis?'disabled':''} aria-label="${t[p]} ${fmt(s.remaining)} ${t.left}">${loaded?fmt(s.remaining):'–'}</button>`;
   const icon=`<button type="button" class="iconbtn" data-act="${ed?'cancel':'edit'}" data-p="${p}" ${dis?'disabled':''} aria-label="${ed?t.cancel:t.edit+' '+t[p]}" title="${ed?t.cancel:t.edit}">${ed?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3.2a2 2 0 0 1 2.8 2.8l-9.2 9.2-3.7.9.9-3.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'}</button>`;
-  return `<article class="card"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><small>${t.alt[p]}</small></div><div class="body"><div class="numrow">${main}${icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
+  return `<article class="card c-${p}"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><small>${t.alt[p]}</small></div><div class="body"><div class="numrow">${main}${icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
 }
 
 var render=function(){
