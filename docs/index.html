@@ -52,7 +52,9 @@ button:disabled{opacity:.45;cursor:default}
 .total .lbl{color:var(--mute);font-size:15px}
 .strip{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--panel)}
 .strip i{display:block;height:100%;transition:width .4s}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend>span{flex:1 1 0;min-width:max-content}
+.legend .li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin-inline-end:14px}
 .legend b{color:var(--ink);font-weight:600}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .legend em{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -308,7 +310,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14g';
+const BUILD='2026-12-14h';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -366,7 +368,7 @@ var render=function(){
   const tot=P.reduce((a,p)=>a+(+st[p].remaining||0),0),done=P.reduce((a,p)=>a+(+st[p].done||0),0);
   $('total').textContent=loaded?fmt(tot):'–';
   $('strip').innerHTML=P.map(p=>`<i style="width:${tot?st[p].remaining/tot*100:0}%;background:linear-gradient(90deg,${SKY[p][0]},${SKY[p][1]})"></i>`).join('');
-  $('legend').innerHTML=P.map(p=>`<span><em style="background:${SKY[p][0]}"></em>${t[p]} <b>${loaded?fmt(st[p].remaining):'–'}</b></span>`).join('');
+  $('legend').innerHTML=P.map(p=>`<span style="flex-grow:${tot?(+st[p].remaining||0):1}"><span class="li"><em style="background:${SKY[p][0]}"></em>${t[p]} <b>${loaded?fmt(st[p].remaining):'–'}</b></span></span>`).join('');
   {const ok=loaded&&!!col,g=goalN(),tn=tdy().n,doneToday=tn>=g;
    document.querySelectorAll('.seg button[data-goal]').forEach(b=>{b.setAttribute('aria-checked',+b.dataset.goal===g);b.textContent=fmt(+b.dataset.goal);b.disabled=!ok});
    {const gb=$('goalBtn'),[a,b]=doneToday?[t.goalDone,t.goalUndoHint]:[t.goalBtn(fmt(g)),tn>0?t.goalProgress(fmt(tn),fmt(g),fmt(g-tn)):t.goalHint(fmt(g))];gb.innerHTML=`<span class="gi" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gt"><b>${a}</b><small>${b}</small></span>`;gb.classList.toggle('done',doneToday);gb.setAttribute('aria-pressed',doneToday);gb.disabled=!ok||(!doneToday&&tot===0);}
@@ -503,7 +505,7 @@ function preview(){
   if(loaded){const v=p=>setOpen&&o?o[p]:(+st[p].remaining||0),tot=P.reduce((a,p)=>a+v(p),0);
     $('total').textContent=fmt(tot);
     $('strip').innerHTML=P.map(p=>`<i style="width:${tot?v(p)/tot*100:0}%;background:linear-gradient(90deg,${SKY[p][0]},${SKY[p][1]})"></i>`).join('');
-    $('legend').innerHTML=P.map(p=>`<span><em style="background:${SKY[p][0]}"></em>${t[p]} <b>${fmt(v(p))}</b></span>`).join('');}
+    $('legend').innerHTML=P.map(p=>`<span style="flex-grow:${tot?v(p):1}"><span class="li"><em style="background:${SKY[p][0]}"></em>${t[p]} <b>${fmt(v(p))}</b></span></span>`).join('');}
   const d=spanDays();
   if(d!==null&&o&&P.every(p=>o[p]===d)){$('preview').innerHTML=t.daysSum(fmt(d),fmt(d),fmt(d*5));return}
   $('preview').innerHTML=o?t.eachSum(fmt(P.reduce((a,p)=>a+o[p],0))):'';
