@@ -229,30 +229,25 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 :root[data-period=asr]{--p1:#d98a2b;--p2:#f5cf86}
 :root[data-period=maghrib]{--p1:#c4373e;--p2:#f2884a}
 :root[data-period=isha]{--p1:#232874;--p2:#4a4fa8}
-body{background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 34%,var(--bg)) 0,color-mix(in srgb,var(--p2) 20%,var(--bg)) 300px,var(--bg) 720px) no-repeat,var(--bg)}
-.ptimes{display:grid;grid-template-columns:minmax(200px,auto) minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:center;margin-top:18px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:18px;padding:14px 18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.ctime{font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-:lang(ar) .ctime{font-family:"Noto Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
-.cdate{font-size:15px;font-weight:600;margin-top:8px}.chijri{font-size:14px;color:var(--mute)}
-.pthead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:8px}
-.nextl{font-weight:600}.nextl b{color:var(--acc)}
-.ptrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-top:8px}
-.pti{border-radius:12px;padding:8px 10px;background:var(--panel);display:grid;gap:1px;border:1px solid transparent}
-.pti span{font-size:13px;color:var(--mute)}.pti b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pti.sr b{font-weight:500;color:var(--mute)}
-.pti{position:relative}
-.pti.next{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;transform:translateY(-3px);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),0 8px 22px color-mix(in srgb,var(--c) 50%,transparent);animation:nextglow 2.4s ease-in-out infinite}
-.pti.next span{color:#fff;opacity:.95}
-.pti.next b{font-size:19px}
-.pti .tag{font-style:normal;position:absolute;top:-9px;inset-inline-end:8px;background:#fff;color:var(--c2);font-size:11px;font-weight:700;letter-spacing:.02em;padding:1px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2);opacity:1}
-.pti .in{font-size:12px;font-weight:600;opacity:.95}
-@keyframes nextglow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 18%,transparent),0 8px 22px color-mix(in srgb,var(--c) 50%,transparent)}}
-@media(prefers-reduced-motion:reduce){.pti.next{animation:none}}
-.pti.cur{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
-.locbtn{padding:4px 6px;min-height:32px;font-size:14px}
-.locf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.locf input{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 12em}
-.locf .go{background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}
+.card{position:relative}
+html{min-height:100%;background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 32%,var(--bg)) 0%,color-mix(in srgb,var(--p2) 22%,var(--bg)) 55%,color-mix(in srgb,var(--p1) 16%,var(--bg)) 100%) var(--bg)}
+body{background:transparent}
+.nowline{margin:6px 0 0;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.nowline b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.locbtn2{font-weight:600;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skt{position:absolute;top:10px;inset-inline-start:12px;z-index:1;padding:2px 10px;border-radius:999px;background:rgba(8,10,30,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35)}
+.skt:empty{display:none}
+.nextban{position:absolute;bottom:calc(100% + 8px);inset-inline:-2px;z-index:3;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;background:linear-gradient(90deg,var(--c2),var(--c));color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.card{overflow:visible}.sky{overflow:hidden;border-start-start-radius:16px;border-start-end-radius:16px}
+.grid{padding-top:24px}
+.nextban b{font-weight:800}
+.nextban::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:nbdot 1.8s infinite}
+@keyframes nbdot{70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.card.isnext{border:2px solid var(--c);transform:translateY(-4px);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 16px 36px color-mix(in srgb,var(--c) 38%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.card{transition:transform .3s,box-shadow .3s}
+@media(prefers-reduced-motion:reduce){.nextban::before{animation:none}.card{transition:none}}
+.locbox{max-width:460px}
+.locrow{display:flex;flex-wrap:wrap;gap:10px}
 .lochint{margin:0;color:var(--mute);font-size:15px;flex-basis:100%}
 .locf{align-items:flex-end}
 .cbx{position:relative;display:grid;gap:4px;flex:1 1 13em}
@@ -269,17 +264,14 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 34%,var(--bg)
 .cbpop li[aria-selected=true]{font-weight:700;color:var(--acc)}
 .cbpop li.act{background:var(--soft)}
 .cbpop li.none{color:var(--mute);cursor:default}
-.locacts{display:flex;gap:8px;flex-wrap:wrap}
-.geobtn{display:inline-flex;align-items:center;gap:6px}
-.locmsg{margin:4px 0 0;font-size:14px;color:light-dark(#a3271b,#ff9c8f)}
-.ptsrc{font-size:12px;color:var(--mute);margin-top:6px}
+.locmsg{margin:0;font-size:14px;color:light-dark(#a3271b,#ff9c8f)}
 .themebtn{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .themebtn svg{width:18px;height:18px}
-@media(max-width:820px){.ptimes{grid-template-columns:1fr}.ptrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.sky{border-start-end-radius:0;border-end-start-radius:16px}.card.isnext:not(:first-child){margin-top:30px}.skt{position:relative;top:auto;inset-inline-start:auto;align-self:flex-start;font-size:14px;padding:1px 8px;margin-top:6px}}
 </style>
 <script>
-// Before first paint: saved light/dark choice, and a background for the upcoming prayer (refined once prayer times load).
-try{const t=localStorage.getItem('qadaa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+// Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
+try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;
   const h=new Date().getHours()+new Date().getMinutes()/60;document.documentElement.dataset.period=h>=19.5||h<5?'fajr':h<12?'dhuhr':h<15.3?'asr':h<17.5?'maghrib':'isha'}catch(e){}
 </script>
 </head>
@@ -289,25 +281,11 @@ try{const t=localStorage.getItem('qadaa-theme');if(t==='light'||t==='dark')docum
     <div>
       <h1 data-t="title">Missed prayers</h1>
       <p class="sub" data-t="tag">Make up what was missed, one prayer at a time.</p>
+      <p class="nowline" id="nowLine" aria-live="off"></p>
     </div>
-    <div class="acct"><span id="sync" class="sync" hidden></span><span id="who" class="who"></span><button type="button" id="hdrIn" class="mini2" data-t="signInShort">Sign in</button><button type="button" id="signout" class="mini2" hidden data-t="signOut">Sign out</button><button type="button" id="themeBtn" class="mini2 themebtn"></button><button class="lang" id="lang" type="button">العربية</button></div>
+    <div class="acct"><button type="button" id="locBtn" class="mini2 locbtn2" aria-haspopup="dialog"></button><span id="sync" class="sync" hidden></span><span id="who" class="who"></span><button type="button" id="hdrIn" class="mini2" data-t="signInShort">Sign in</button><button type="button" id="signout" class="mini2" hidden data-t="signOut">Sign out</button><button type="button" id="themeBtn" class="mini2 themebtn"></button><button class="lang" id="lang" type="button">العربية</button></div>
   </header>
 
-  <section class="wrap ptimes" id="ptimes" aria-label="Prayer times">
-    <div><div class="ctime" id="ctime" aria-live="off">–</div><div class="cdate" id="cdate"></div><div class="chijri" id="chijri"></div></div>
-    <div>
-      <div class="pthead"><span class="nextl" id="nextLbl"></span><button type="button" id="locBtn" class="linkbtn locbtn" hidden></button></div>
-      <div class="ptrow" id="ptrow" hidden></div>
-      <form class="locf" id="locForm" hidden novalidate>
-        <p class="lochint" data-t="locHint">x</p>
-        <div class="cbx" id="cbCountry"><span class="cblbl" data-t="countryLbl">Country</span><button type="button" class="cbbtn" aria-haspopup="listbox" aria-expanded="false"><span class="cbv"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cbpop" hidden><input type="search" autocomplete="off" spellcheck="false" data-ph="searchPh"><ul role="listbox"></ul></div></div>
-        <div class="cbx" id="cbCity"><span class="cblbl" data-t="cityLbl">City</span><button type="button" class="cbbtn" aria-haspopup="listbox" aria-expanded="false"><span class="cbv"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cbpop" hidden><input type="search" autocomplete="off" spellcheck="false" data-ph="searchPh"><ul role="listbox"></ul></div></div>
-        <div class="locacts"><button type="button" id="geoBtn" class="geobtn" data-t="useLoc">Use my location</button><button type="button" id="locCancel" data-t="cancel" hidden>Cancel</button></div>
-      </form>
-      <p class="locmsg" id="locMsg" role="alert" hidden></p>
-      <p class="ptsrc" id="ptSrc" hidden></p>
-    </div>
-  </section>
 
   <section class="wrap total" aria-live="polite">
     <div>
@@ -383,13 +361,22 @@ try{const t=localStorage.getItem('qadaa-theme');if(t==='light'||t==='dark')docum
   <div class="calfoot"><button type="button" id="calReset" class="calreset" data-t="calReset">Clear all days</button><button type="button" id="calClose" data-t="close">Close</button></div>
 </div></div>
 <div class="modal" id="crModal" hidden role="dialog" aria-modal="true" aria-labelledby="crH"><div class="box"><h3 id="crH" data-t="calResetQ">Clear all days?</h3><p data-t="calResetP">x</p><div class="acts2"><button type="button" id="crNo" data-t="cancel">Cancel</button><button type="button" id="crYes" class="danger" data-t="calResetYes">Yes, clear</button></div></div></div>
+<div class="modal" id="locModal" hidden role="dialog" aria-modal="true" aria-labelledby="locH"><div class="box locbox">
+  <h3 id="locH" data-t="locH">Prayer times location</h3><p data-t="locHint">x</p>
+  <div class="locrow">
+    <div class="cbx" id="cbCountry"><span class="cblbl" data-t="countryLbl">Country</span><button type="button" class="cbbtn" aria-haspopup="listbox" aria-expanded="false"><span class="cbv"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cbpop" hidden><input type="search" autocomplete="off" spellcheck="false" data-ph="searchPh"><ul role="listbox"></ul></div></div>
+    <div class="cbx" id="cbCity"><span class="cblbl" data-t="cityLbl">City</span><button type="button" class="cbbtn" aria-haspopup="listbox" aria-expanded="false"><span class="cbv"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cbpop" hidden><input type="search" autocomplete="off" spellcheck="false" data-ph="searchPh"><ul role="listbox"></ul></div></div>
+  </div>
+  <p class="locmsg" id="locMsg" role="alert" hidden></p>
+  <div class="acts2"><button type="button" id="locClose" data-t="close">Close</button></div>
+</div></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
 
 <script>
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt3';
+const BUILD='2026-12-13pt4';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -400,13 +387,13 @@ en:{title:'Qadaa Prayer Tracker',tag:'Make up what was missed, one prayer at a t
  pray:'Prayed a qadaa',miss:'+1 missed',edit:'Edit',goalLbl:'Daily qadaa goal',goalUnit:'of each prayer a day',goalNote:'Extra make-up prayers, on top of today’s 5 regular prayers.',goalBtn:n=>`Tap when today’s qadaa goal is done`,goalHint:n=>`Marks it done and takes ${n} off each prayer`,goalProgress:(x,y)=>`${x} of ${y} qadaa prayed today · tap to finish the rest`,goalDone:'Today’s qadaa goal is done',allUndo:'Undo one of all 5',allUndoAria:'Undo one qadaa of all 5',allUndone:'Undone: one qadaa of each prayer added back',goalUndoHint:'Tap again to undo',goalUndone:'Today’s goal unmarked. Counts restored.',goalMarked:n=>`Today’s goal logged: ${n} of each prayer`,allBtn:'Prayed one qadaa of all 5',allDone:'One qadaa of each prayer logged',goalSet:n=>`Daily goal set to ${n}`,dPlus:p=>`Add one made-up ${p}`,dMinus:p=>`Remove one made-up ${p}`,dAdded:p=>`${p}: made up +1`,dRemoved:p=>`${p}: made up −1`,resetBtn:'Reset counts',resetQ:'Reset all counts?',resetP:'This sets every prayer\'s “left” and “made up” numbers to 0 and clears the marked days in the calendar.',resetYes:'Yes, reset',resetDone:'All counts reset to 0',save:'Save',cancel:'Cancel',madeUp:n=>`<b class="hl">${n}</b> made up so far`,left:'left',
  meta:(d,w)=>`Made up so far: ${d}. At 5 a day (one of each), about ${w} days to finish.`,metaDone:d=>`All caught up. ${d} prayers made up in total.`,
  saved:'Saved',saving:'Saving…',err:"Couldn't save. Check your connection and try again.",prayed:p=>`${p}: one qadaa logged`,missed:p=>`${p}: one missed added`,set:p=>`${p} updated`,setAllDone:'All five prayers set',
- yearsQ:'Years to convert',lang:'العربية',ptH:'Prayer times',sunrise:'Sunrise',nextIn:(p,d)=>`Next: <b>${p}</b> in ${d}`,hm:(h,m)=>h?`${fmt(h)} h ${fmt(m)} min`:`${fmt(m)} min`,locHint:'Choose your country and city to see today’s prayer times.',useLoc:'📍 Use my location',countryLbl:'Country',cityLbl:'City',searchPh:'Search…',pickCountry:'Choose a country',pickCity:'Choose a city',noMatch:'No matches',useTyped:q=>`Use “${q}”`,nextTag:'Next',locErr:'Couldn’t get your location. Type your city instead.',cityErr:'Couldn’t find that place. Try “City, Country”.',timesErr:'Couldn’t load prayer times. Check your connection.',locating:'Finding prayer times…',locChange:n=>`📍 ${n} · Change`,myLoc:'My location',ptSrc:m=>`Calculation: ${m} · from aladhan.com`,thAuto:'Auto',thLight:'Light',thDark:'Dark',thAria:n=>`Theme: ${n}. Tap to change`,editLbl:p=>`New count for ${p}`,days:'days'},
+ yearsQ:'Years to convert',lang:'العربية',ptH:'Prayer times',sunrise:'Sunrise',nextIn:(p,d)=>`Next: <b>${p}</b> in ${d}`,hm:(h,m)=>h?`${fmt(h)} h ${fmt(m)} min`:`${fmt(m)} min`,locH:'Prayer times location',locHint:'Choose your country and city. Each prayer card shows its time for that place.',countryLbl:'Country',cityLbl:'City',searchPh:'Search…',pickCountry:'Choose a country',pickCity:'Choose a city',noMatch:'No matches',useTyped:q=>`Use “${q}”`,nextTag:'Next',locErr:'Couldn’t get your location. Type your city instead.',cityErr:'Couldn’t find that place. Try “City, Country”.',timesErr:'Couldn’t load prayer times. Check your connection.',locating:'Finding prayer times…',locChange:n=>`📍 ${n} · Change`,myLoc:'My location',ptSrc:m=>`Calculation: ${m} · from aladhan.com`,thAuto:'Auto',thLight:'Light',thDark:'Dark',thAria:n=>`Theme: ${n}. Tap to change`,editLbl:p=>`New count for ${p}`,days:'days'},
 ar:{title:'متابعة قضاء الصلوات',tag:'اقضِ ما فاتك، صلاةً بعد صلاة.',totalLbl:'صلاة متبقية للقضاء',loading:'جارٍ تحميل عددك المحفوظة…',offline:'تعذّر الاتصال بقاعدة البيانات. تحقق من الاتصال وأعد تحميل الصفحة.',gateH:'احتفظ بعددك على كل أجهزتك',gateP:'عددك محفوظ الآن في هذا المتصفح فقط. سجّل الدخول بحساب Google لحفظه أيضًا في Google Drive الخاص بك، فيظهر نفسه على أي هاتف أو حاسوب. هذا اختياري. لا يرى الموقع من Drive إلا ملفه المخفي الخاص به.',reH:'أعد ربط Google Drive',reP:'انتهت صلاحية تسجيل الدخول. عددك محفوظ على هذا الجهاز. سجّل الدخول مرة أخرى للمزامنة.',notNow:'ليس الآن',signInShort:'تسجيل الدخول',synced:'محفوظ في Google Drive',syncing:'جارٍ المزامنة…',syncErr:'لم تتم المزامنة. ستُعاد المحاولة.',signedOutMsg:'تم تسجيل الخروج. يبقى عددك على هذا الجهاز.',chooseH:'أي عدد نحتفظ به؟',chooseP:'العدد في Google Drive يختلف عن العدد على هذا الجهاز. اختر واحدًا وسيُستبدل الآخر.',useDrive:n=>`استخدم العدد المحفوظ في Google Drive`,useLocal:n=>`استخدم العدد على هذا الجهاز`,totalOf:n=>`${n} صلاة متبقية إجمالًا`,privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',or:'أو استخدم بريدًا إلكترونيًا وكلمة مرور',emailLbl:'البريد الإلكتروني',pwLbl:'كلمة المرور (٦ أحرف على الأقل)',signInBtn:'تسجيل الدخول',signUpBtn:'إنشاء حساب',forgot:'نسيت كلمة المرور؟',eNeed:'أدخل بريدك الإلكتروني وكلمة مرور من ٦ أحرف على الأقل.',eNeedEmail:'أدخل بريدك الإلكتروني أولًا ثم اضغط نسيت كلمة المرور.',eBad:'البريد أو كلمة المرور غير صحيحة. جديد هنا؟ اضغط إنشاء حساب.',eUsed:'هذا البريد له حساب بالفعل. اضغط تسجيل الدخول.',eWeak:'كلمة المرور يجب أن تكون ٦ أحرف على الأقل.',eInvalid:'عنوان البريد غير صحيح.',eMany:'محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.',eReset:'إن كان لهذا البريد حساب فسيصلك رابط لإعادة تعيين كلمة المرور. راجع البريد الوارد والمزعج.',eOther:'حدث خطأ. حاول مرة أخرى.',signIn:'تسجيل الدخول بحساب Google',signOut:'تسجيل الخروج',signErr:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.',setupH:'اضبط صلواتك الفائتة',setupP:'أدخل عدد الأيام لضبط الصلوات الخمس عليه، ثم عدّل أي صلاة بزر تعديل. ويمكنك تخطي ذلك وضبط كل صلاة بالأسفل.',daysPh:'عدد الأيام',setAll:'اضبط الخمس',years:'تحويل السنين إلى أيام',howH:'طريقة الاستخدام',setBtn:'ضبط العدد',close:'إغلاق',mDays:'بالمدة',mTotal:'بالإجمالي',mEach:'كل صلاة',daysLbl:'أيام',monthsLbl:'شهور',calLbl:'التقويم',calBtn:'التقويم: سجّل أيامًا سابقة',calPrev:'الشهر السابق',calNext:'الشهر التالي',calHint:'اضغط على يوم لتسجيل الهدف المختار أعلاه لذلك اليوم. اضغط على اليوم الأخضر مرة أخرى للتراجع.',todayWord:'اليوم',dayQ:'كم صلاة قضاء صلّيت من كل صلاة؟',daySet:(d,n)=>`${d}: سُجّلت ${n} من كل صلاة`,calReset:'مسح كل الأيام',calResetQ:'مسح كل الأيام؟',calResetP:'سيُزال كل يوم مُسجّل من التقويم، وتُعاد صلوات القضاء تلك إلى عددك.',calResetYes:'نعم، امسح',calCleared:'مُسحت كل الأيام وعاد العدد كما كان.',calSum:n=>`أُنجز الهدف في <b>${n}</b> يومًا هذا الشهر`,dayMarked:(d,n)=>`سُجّل ${d}: قُضيت ${n} من كل صلاة`,dayUnmarked:d=>`أُلغي تسجيل ${d} وعاد العدد كما كان.`,calNoteG:'السنة الشمسية: ٣٦٥ يومًا',calNoteH:'السنة القمرية (الهجرية): ٣٥٤ يومًا',calG:'ميلادي',calH:'هجري',daysSum:(d,e,t)=>`${d} يومًا = <b>${e}</b> من كل صلاة · <b>${t}</b> صلاة إجمالًا`,yearsLbl:'سنوات',daysHint:'كم المدة التي فاتتك فيها الصلوات؟ املأ ما تعرفه من الخانات، والفارغة تُحسب صفرًا. وتُملأ الصلوات الخمس بالأسفل تلقائيًا.',ylLbl:'طول السنة',ylG:'٣٦٥ يومًا (ميلادية)',ylH:'٣٥٤ يومًا (هجرية)',eachHint:'الصلوات المتبقية لكل صلاة، ويمكنك تعديل أيٍّ منها.',eachSum:n=>`<b>${n}</b> صلاة إجمالًا`,totLbl:'إجمالي الصلوات المتبقية',totHint:'يُقسَّم الإجمالي بالتساوي على الصلوات الخمس، والباقي يُضاف للفجر أولًا ثم الظهر وهكذا.',saveCounts:'حفظ العدد',how1:'لكل صلاة من الصلوات الخمس عدّاد مستقل. عندما تصلي صلاة زائدة قضاءً لفائتة، اضغط «صلّيت قضاء» على تلك الصلاة فينقص عددها واحدًا. وإن فاتتك صلاة جديدة اضغط «+١ فائتة». اضغط على أي رقم لكتابة قيمة جديدة. استخدم − و+ بجانب «قضيت حتى الآن» لتصحيح العدد.',how3:'اختر هدفًا يوميًا ١ أو ٢. عندما تتمّه اضغط زر الهدف فينقص عدد كل صلاة بمقدار الهدف. وزر «صلّيت قضاء الصلوات الخمس» ينقص كل صلاة واحدة. وكل ضغطة على «صلّيت قضاء» في صلاة واحدة تُحسب من هدف اليوم، والتراجع عنها يُنقصها.',how2:'يُحفظ عددك دائمًا في هذا المتصفح. وإذا سجّلت الدخول بحساب Google يُحفظ أيضًا في مجلد تطبيق مخفي داخل Google Drive الخاص بك، فيتطابق على هاتفك وحاسوبك. لا نحفظه عندنا أبدًا.',undo:'تراجع',
  fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء',alt:{fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},
  pray:'صلّيت قضاء',miss:'+١ فائتة',edit:'تعديل',goalLbl:'هدف القضاء اليومي',goalUnit:'من كل صلاة يوميًا',goalNote:'صلوات قضاء إضافية، غير صلوات اليوم الخمس المعتادة.',goalBtn:n=>`اضغط عند إتمام هدف القضاء اليوم`,goalHint:n=>`يُسجَّل كمُنجز ويَنقص ${n} من كل صلاة`,goalProgress:(x,y)=>`صلّيت ${x} من ${y} قضاء اليوم · اضغط لإكمال الباقي`,goalDone:'تم هدف القضاء اليوم',allUndo:'تراجع عن واحدة من الخمس',allUndoAria:'التراجع عن صلاة قضاء من كل صلاة',allUndone:'تم التراجع: أُعيدت صلاة قضاء لكل صلاة',goalUndoHint:'اضغط مرة أخرى للتراجع',goalUndone:'أُلغي تسجيل هدف اليوم وعاد العدد كما كان.',goalMarked:n=>`سُجّل هدف اليوم: ${n} من كل صلاة`,allBtn:'صلّيت قضاء الصلوات الخمس',allDone:'سُجّلت صلاة قضاء من كل صلاة',goalSet:n=>`الهدف اليومي: ${n}`,dPlus:p=>`إضافة واحدة لما قُضي من ${p}`,dMinus:p=>`حذف واحدة مما قُضي من ${p}`,dAdded:p=>`${p}: تم القضاء +١`,dRemoved:p=>`${p}: تم القضاء −١`,resetBtn:'تصفير العدد',resetQ:'تصفير كل العدد؟',resetP:'سيتم ضبط «المتبقي» و«ما تم قضاؤه» لكل الصلوات على صفر ومسح الأيام المُسجّلة في التقويم.',resetYes:'نعم، صفّر',resetDone:'تم تصفير كل العدد',save:'حفظ',cancel:'إلغاء',madeUp:n=>`قضيت <b class="hl">${n}</b> حتى الآن`,left:'متبقية',
  meta:(d,w)=>`قضيت حتى الآن: ${d}. بمعدل ٥ يوميًا (واحدة من كل صلاة) يتبقى نحو ${w} يومًا.`,metaDone:d=>`أتممت القضاء كله. مجموع ما قضيته ${d} صلاة.`,
  saved:'تم الحفظ',saving:'جارٍ الحفظ…',err:'تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.',prayed:p=>`${p}: سُجّلت صلاة قضاء`,missed:p=>`${p}: أُضيفت فائتة`,set:p=>`تم تحديث ${p}`,setAllDone:'تم ضبط الصلوات الخمس',
- yearsQ:'عدد السنين',lang:'English',ptH:'مواقيت الصلاة',sunrise:'الشروق',nextIn:(p,d)=>`الصلاة القادمة: <b>${p}</b> بعد ${d}`,hm:(h,m)=>h?`${fmt(h)} س ${fmt(m)} د`:`${fmt(m)} د`,locHint:'اختر الدولة والمدينة لعرض مواقيت الصلاة اليوم.',useLoc:'📍 استخدم موقعي',countryLbl:'الدولة',cityLbl:'المدينة',searchPh:'ابحث…',pickCountry:'اختر الدولة',pickCity:'اختر المدينة',noMatch:'لا نتائج',useTyped:q=>`استخدم «${q}»`,nextTag:'القادمة',locErr:'تعذّر تحديد موقعك. اكتب اسم مدينتك بدلًا من ذلك.',cityErr:'لم نجد هذا المكان. جرّب «المدينة، الدولة».',timesErr:'تعذّر تحميل مواقيت الصلاة. تحقق من الاتصال.',locating:'جارٍ جلب مواقيت الصلاة…',locChange:n=>`📍 ${n} · تغيير`,myLoc:'موقعي',ptSrc:m=>`طريقة الحساب: ${m} · من aladhan.com`,thAuto:'تلقائي',thLight:'فاتح',thDark:'داكن',thAria:n=>`المظهر: ${n}. اضغط للتغيير`,editLbl:p=>`العدد الجديد لصلاة ${p}`,days:'يوم'}};
+ yearsQ:'عدد السنين',lang:'English',ptH:'مواقيت الصلاة',sunrise:'الشروق',nextIn:(p,d)=>`الصلاة القادمة: <b>${p}</b> بعد ${d}`,hm:(h,m)=>h?`${fmt(h)} س ${fmt(m)} د`:`${fmt(m)} د`,locH:'موقع مواقيت الصلاة',locHint:'اختر الدولة والمدينة، وستظهر مواقيت الصلاة لذلك المكان على بطاقة كل صلاة.',countryLbl:'الدولة',cityLbl:'المدينة',searchPh:'ابحث…',pickCountry:'اختر الدولة',pickCity:'اختر المدينة',noMatch:'لا نتائج',useTyped:q=>`استخدم «${q}»`,nextTag:'القادمة',locErr:'تعذّر تحديد موقعك. اكتب اسم مدينتك بدلًا من ذلك.',cityErr:'لم نجد هذا المكان. جرّب «المدينة، الدولة».',timesErr:'تعذّر تحميل مواقيت الصلاة. تحقق من الاتصال.',locating:'جارٍ جلب مواقيت الصلاة…',locChange:n=>`📍 ${n} · تغيير`,myLoc:'موقعي',ptSrc:m=>`طريقة الحساب: ${m} · من aladhan.com`,thAuto:'تلقائي',thLight:'فاتح',thDark:'داكن',thAria:n=>`المظهر: ${n}. اضغط للتغيير`,editLbl:p=>`العدد الجديد لصلاة ${p}`,days:'يوم'}};
 
 let lang='en';
 try{lang=localStorage.getItem('qada-lang')||(navigator.language||'').startsWith('ar')&&'ar'||'en'}catch(e){}
@@ -603,10 +590,10 @@ $('setForm').addEventListener('input',e=>{
 $('setForm').addEventListener('submit',e=>{
   e.preventDefault();const o=counts();if(!o||!col)return;
   const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:o[p],done:st[p].done};save(p)});
-  setOpen=false;eachVals={};render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setOpen=false;eachVals={};render();
   toast(L().setAllDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()});
 });
-const openSet=()=>{setOpen=true;eachVals={};render()};
+const openSet=()=>{setOpen=!setOpen;eachVals={};render()}; // Set counts and the total both open and close the panel
 $('openSet').addEventListener('click',openSet);
 const closeModal=()=>{$('modal').hidden=true;$('resetBtn').focus()};
 $('resetBtn').addEventListener('click',()=>{$('modal').hidden=false;$('mNo').focus()});
@@ -630,6 +617,7 @@ $('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStor
 var PT=['fajr','sunrise','dhuhr','asr','maghrib','isha'],PK={fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
 var loc=null,times=null,locBusy=false,locOpen=false,locErrK='';
 try{loc=JSON.parse(localStorage.getItem('qadaa-loc')||'null')}catch(e){}
+const DEFLOC={country:'EG',city:'Cairo'};if(!loc)loc=DEFLOC; // Egypt by default until the visitor picks a place
 try{times=JSON.parse(localStorage.getItem('qadaa-times')||'null')}catch(e){}
 const tz=()=>times&&times.tz||undefined;
 // Date and minutes-since-midnight now, in the location's time zone.
@@ -657,21 +645,20 @@ async function loadTimes(force){
     const t2=nowIn().date;if(!times.days[t2]&&!force){locBusy=false;return loadTimes(true)}
     Object.keys(times.days).forEach(k=>{if(k<addDay(t2,-1))delete times.days[k]});
     try{localStorage.setItem('qadaa-times',JSON.stringify(times))}catch(e){}
-    locErrK='';locOpen=false;
-  }catch(e){console.warn(e);const named=loc.address||loc.country;locErrK=e.bad&&named?'cityErr':'timesErr';if(e.bad&&named&&!Object.keys(times.days).length){loc=null;locOpen=true}}
+    locErrK='';
+  }catch(e){console.warn(e);const named=loc.address||loc.country,bad=e.bad&&named&&!Object.keys(times.days).length;locErrK=bad?'cityErr':'';if(bad){loc=DEFLOC;try{localStorage.removeItem('qadaa-loc')}catch(x){}locBusy=false;openLoc();loadTimes();return}toast(L().timesErr)}
   locBusy=false;drawTimes();
 }
 function setLoc(l){loc=l;times=null;try{localStorage.setItem('qadaa-loc',JSON.stringify(l));localStorage.removeItem('qadaa-times')}catch(e){}loadTimes()}
-$('geoBtn').addEventListener('click',()=>{
-  if(!navigator.geolocation){locErrK='locErr';drawTimes();return}
-  locBusy=true;locErrK='';drawTimes();
-  navigator.geolocation.getCurrentPosition(p=>{locBusy=false;setLoc({lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4)})},()=>{locBusy=false;locErrK='locErr';drawTimes();cbC.btn.focus()},{timeout:15000,maximumAge:6*3600e3});
-});
-$('locForm').addEventListener('submit',e=>e.preventDefault());
-$('locBtn').addEventListener('click',()=>{locOpen=true;locErrK='';if(loc&&loc.country){selC=loc.country;selCity=loc.city}drawTimes();cbC.btn.focus()});
+function openLoc(){locOpen=true;if(loc&&loc.country){selC=loc.country;selCity=loc.city}$('locModal').hidden=false;drawTimes();cbC.btn.focus()}
+function closeLoc(){locOpen=false;locErrK='';$('locModal').hidden=true;drawTimes();$('locBtn').focus()}
+$('locBtn').addEventListener('click',openLoc);
+$('locClose').addEventListener('click',closeLoc);
+$('locModal').addEventListener('click',e=>{if(e.target.id==='locModal')closeLoc()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('locModal').hidden)closeLoc()});
 
 /* searchable dropdowns: country, then city (cities.json; any other city can be typed) */
-var CITIES=null,selC='',selCity='';
+var CITIES=null,selC='EG',selCity='';
 const regName=c=>{if(c==='PS')return lang==='ar'?'فلسطين':'Palestine';try{return new Intl.DisplayNames([lang],{type:'region'}).of(c)}catch(e){return c}};
 const cityName=c=>lang==='ar'&&c[1]?c[1]:c[0];
 const norm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/['’`-]/g,'').replace(/\s+/g,' ').trim();
@@ -705,12 +692,10 @@ const enReg=c=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c)}c
 const cbT=combo('cbCity',{
   items:()=>((window.__cities||{})[selC]||[]).map(c=>({v:c[0],label:cityName(c),sub:lang==='ar'&&c[1]?c[0]:'',s:norm(c.join(' '))})),
   sel:()=>selCity,ph:()=>L().pickCity,free:true,
-  pick:v=>{selCity=v;cbT.label();locErrK='';setLoc({country:selC,city:v})}});
+  pick:v=>{selCity=v;cbT.label();locErrK='';setLoc({country:selC,city:v});closeLoc()}});
 loadCities().then(j=>{window.__cities=j||{};
-  if(!selC){const r=((navigator.language||'').split('-')[1]||'').toUpperCase();if(window.__cities[r])selC=r}
   if(loc&&loc.country){selC=loc.country;selCity=loc.city}
   drawTimes()});
-$('locCancel').addEventListener('click',()=>{locOpen=false;locErrK='';drawTimes()});
 // Which prayer time we're in now, and the next one to come.
 function where(){
   const n=nowIn(),td=times&&times.days[n.date];if(!td)return null;
@@ -722,36 +707,40 @@ function where(){
 // Without prayer times yet, guess the upcoming prayer from the clock.
 function heurPeriod(){const h=nowIn().m/60;return h>=19.5||h<5?'fajr':h<12?'dhuhr':h<15.3?'asr':h<17.5?'maghrib':'isha'}
 var lastPeriod='';
+function locName(){const t=L();if(loc.country){const c=((window.__cities||{})[loc.country]||[]).find(c=>c[0]===loc.city)||[loc.city];return `${cityName(c)}${lang==='ar'?'، ':', '}${regName(loc.country)}`}return loc.address||(times&&times.tz?times.tz.split('/').pop().replace(/_/g,' '):t.myLoc)}
 function drawTimes(){
-  const t=L(),w=where(),hasLoc=!!loc,showForm=!hasLoc||locOpen;
+  const t=L(),w=where();
   const per=w?w.next:heurPeriod();if(per!==lastPeriod){lastPeriod=per;document.documentElement.dataset.period=per}
-  $('ptrow').hidden=!w;$('locForm').hidden=!showForm;$('locCancel').hidden=!hasLoc;
-  $('locBtn').hidden=!hasLoc||showForm;
-  if(hasLoc)$('locBtn').textContent=t.locChange(loc.country?`${cityName(((window.__cities||{})[loc.country]||[]).find(c=>c[0]===loc.city)||[loc.city])}${lang==='ar'?'، ':', '}${regName(loc.country)}`:loc.address||(times&&times.tz?times.tz.split('/').pop().replace(/_/g,' '):t.myLoc));
-  $('nextLbl').innerHTML=locBusy?t.locating:w?t.nextIn(t[w.next],t.hm(Math.floor(w.left/60),Math.floor(w.left%60))):'';
-  if(w)$('ptrow').innerHTML=PT.map(p=>{const nx=p===w.next,left=t.hm(Math.floor(w.left/60),Math.floor(w.left%60));return `<div class="pti c-${p}${p==='sunrise'?' sr':''}${nx?' next':''}"${nx?' aria-current="time"':''}>${nx?`<i class="tag">${t.nextTag}</i>`:''}<span>${t[p]}</span><b>${w.td[p]!=null?hhmm(w.td[p]):'–'}</b>${nx?`<span class="in">${left}</span>`:''}</div>`}).join('');
-  $('ptSrc').hidden=!w||!times.method;if(w&&times.method)$('ptSrc').textContent=t.ptSrc(times.method);
+  $('locBtn').textContent='📍 '+(locBusy?t.locating:locName());$('locBtn').title=t.locH;
+  P.forEach(p=>{const card=document.querySelector('.card.c-'+p);if(!card)return;const nx=!!w&&w.next===p;
+    let sk=card.querySelector('.skt');if(!sk){sk=document.createElement('span');sk.className='skt';card.querySelector('.sky').appendChild(sk)}
+    sk.textContent=w&&w.td[p]!=null?hhmm(w.td[p]):'';
+    card.classList.toggle('isnext',nx);if(nx)card.setAttribute('aria-current','time');else card.removeAttribute('aria-current');
+    let nb=card.querySelector('.nextban');if(nx){if(!nb){nb=document.createElement('div');nb.className='nextban';card.prepend(nb)}nb.innerHTML=t.nextIn(t[p],t.hm(Math.floor(w.left/60),Math.floor(w.left%60)))}else if(nb)nb.remove()});
   $('locMsg').hidden=!locErrK;if(locErrK)$('locMsg').textContent=t[locErrK];
-  $('geoBtn').disabled=locBusy;cbC.btn.disabled=locBusy;cbT.btn.disabled=locBusy||!selC;cbC.label();cbT.label();
-  $('ptimes').setAttribute('aria-label',t.ptH||'Prayer times');
+  cbC.btn.disabled=locBusy;cbT.btn.disabled=locBusy||!selC;cbC.label();cbT.label();
   tick();
 }
+var lastNow='';
 function tick(){
   const loc0=lang==='ar'?'ar-EG':'en-US',d=new Date(),z=tz();let o={timeZone:z};try{new Intl.DateTimeFormat('en',o)}catch(e){o={}}
-  $('ctime').textContent=new Intl.DateTimeFormat(loc0,{...o,hour:'numeric',minute:'2-digit',second:'2-digit'}).format(d);
-  $('cdate').textContent=new Intl.DateTimeFormat(loc0,{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
-  try{$('chijri').textContent=new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-u-ca-islamic-umalqura',{...o,day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){$('chijri').textContent=''}
+  let hj='';try{hj=new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-u-ca-islamic-umalqura',{...o,day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){}
+  const h=`<b>${new Intl.DateTimeFormat(loc0,{...o,hour:'numeric',minute:'2-digit'}).format(d)}</b><span>${new Intl.DateTimeFormat(loc0,{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}</span>${hj?`<span>· ${hj}</span>`:''}`;
+  if(h!==lastNow){lastNow=h;$('nowLine').innerHTML=h}
 }
 var lastMin=-1;
 setInterval(()=>{tick();const n=nowIn(),m=Math.floor(n.m);if(m!==lastMin){lastMin=m;if(loc&&times&&!times.days[addDay(n.date,1)])loadTimes();else drawTimes()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){lastMin=-1;if(loc)loadTimes()}});
 
-const THEMES=['auto','light','dark'];
-var theme='auto';try{theme=localStorage.getItem('qadaa-theme')||'auto'}catch(e){}if(!THEMES.includes(theme))theme='auto';
-const TICON={auto:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',dark:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'};
-function drawTheme(){const t=L(),n=t['th'+theme[0].toUpperCase()+theme.slice(1)];if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;const b=$('themeBtn');b.innerHTML=TICON[theme]+`<span>${n}</span>`;b.setAttribute('aria-label',t.thAria(n));b.title=t.thAria(n)}
-$('themeBtn').addEventListener('click',()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];try{localStorage.setItem('qadaa-theme',theme)}catch(e){}drawTheme()});
-{const _r0=render;render=function(){_r0();drawTimes();drawTheme()}}
+// Light/dark: follows the browser's setting until the visitor picks one with the button.
+const darkMQ=matchMedia('(prefers-color-scheme: dark)');
+var theme=null;try{theme=localStorage.getItem('qadaa-theme')}catch(e){}if(theme!=='light'&&theme!=='dark')theme=null;
+const curTheme=()=>theme||(darkMQ.matches?'dark':'light');
+const TICON={light:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',dark:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'};
+function drawTheme(){const t=L(),c=curTheme(),n=c==='dark'?t.thDark:t.thLight;document.documentElement.dataset.theme=c;const b=$('themeBtn');b.innerHTML=TICON[c]+`<span>${n}</span>`;b.setAttribute('aria-label',t.thAria(n));b.title=t.thAria(n)}
+$('themeBtn').addEventListener('click',()=>{theme=curTheme()==='dark'?'light':'dark';try{localStorage.setItem('qadaa-theme',theme)}catch(e){}drawTheme()});
+darkMQ.addEventListener('change',()=>{if(!theme)drawTheme()});
+{const _r0=render;render=function(){_r0();drawTimes();drawTheme();$('openSet').setAttribute('aria-expanded',!!setOpen);$('total').setAttribute('aria-expanded',!!setOpen)}}
 loadTimes();
 
 /* ---------- storage: this browser always; Google Drive app folder when signed in ---------- */
