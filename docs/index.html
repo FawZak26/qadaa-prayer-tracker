@@ -224,7 +224,6 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
       <div class="sethead"><h3 data-t="setupH">Set your missed prayers</h3><button type="button" id="closeSet" data-t="close">Close</button></div>
       <div class="tabs" role="tablist">
         <button type="button" role="tab" data-mode="days" data-t="mDays">By days</button>
-        <button type="button" role="tab" data-mode="total" data-t="mTotal">By total</button>
         <button type="button" role="tab" data-mode="each" data-t="mEach">Each prayer</button>
       </div>
       <form id="setForm" novalidate>
@@ -236,10 +235,6 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
             <label><span data-t="daysLbl">Days</span><input id="dd" type="number" min="0" inputmode="numeric" placeholder="0"></label>
           </div>
           <div class="calrow"><span data-t="calLbl">Calendar</span><span class="seg" id="cal" role="radiogroup"><button type="button" role="radio" data-cal="g" data-t="calG">Gregorian</button><button type="button" role="radio" data-cal="h" data-t="calH">Hijri</button></span></div>
-        </div>
-        <div class="pane" data-pane="total">
-          <label><span data-t="totLbl">Total prayers left</span><input id="tot" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-          <p class="hint" data-t="totHint">The total is split evenly over the five prayers. Any remainder goes to Fajr first, then Dhuhr, and so on.</p>
         </div>
         <div class="pane each" data-pane="each" id="eachPane"></div>
         <p class="preview" id="preview"></p>
@@ -277,7 +272,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13r';
+const BUILD='2026-12-13s';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 {
@@ -416,7 +411,6 @@ function counts(){
   const n=id=>{const v=parseInt($(id).value,10);return isNaN(v)||v<0?null:v};
   const o={};
   if(mode==='days'){const d=spanDays();if(d===null)return null;P.forEach(p=>o[p]=d)}
-  else if(mode==='total'){const t=n('tot');if(t===null)return null;const b=Math.floor(t/5),rem=t%5;P.forEach((p,i)=>o[p]=b+(i<rem?1:0))}
   else{if(P.every(p=>$('e-'+p).value===''))return null;for(const p of P){const v=$('e-'+p).value===''?0:n('e-'+p);if(v===null)return null;o[p]=v}}
   return o;
 }
@@ -440,7 +434,7 @@ $('setForm').addEventListener('submit',e=>{
   toast(L().setAllDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()});
 });
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;render()});
-const openSet=()=>{setOpen=true;eachVals={};render();$('setup').scrollIntoView({behavior:'smooth',block:'start'})};
+const openSet=()=>{setOpen=true;eachVals={};render()};
 $('openSet').addEventListener('click',openSet);
 const closeModal=()=>{$('modal').hidden=true;$('resetBtn').focus()};
 $('resetBtn').addEventListener('click',()=>{$('modal').hidden=false;$('mNo').focus()});
