@@ -137,8 +137,8 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .goalbtn.done small{opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .goalbtn.done:hover{filter:brightness(1.06)}
 .allgrp{flex:1 1 260px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.allbtn{flex:1 1 auto;font-weight:600;background:var(--soft);border:1px solid var(--softLine);color:light-dark(#22359e,#dfe3ff)}
-.allbtn:not(:disabled):hover{background:color-mix(in srgb,var(--pri) 22%,var(--soft));border-color:var(--pri)}
+.allbtn{flex:1 1 auto;font-weight:600;background:linear-gradient(180deg,#1f7fe0,#1565c0);border:1px solid transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(21,101,192,.3)}
+.allbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px rgba(21,101,192,.42)}
 .allundo{flex:none;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;background:transparent;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .allundo:not(:disabled):hover{background:var(--bg);border-color:var(--mute)}
 [dir=rtl] .allundo .ua{transform:scaleX(-1)}
@@ -157,8 +157,8 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .each label{flex:1 1 8em}
 .each input{width:100%}
 .preview{font-size:15px;color:var(--ink)!important;font-weight:500}
-.setbtn{margin-top:12px;font-weight:600;background:var(--soft);border-color:var(--softLine);color:light-dark(#22359e,#dfe3ff)}
-.setbtn:not(:disabled):hover{border-color:var(--pri)}
+.setbtn{margin-top:12px;font-weight:600;background:linear-gradient(180deg,#1f7fe0,#1565c0);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(21,101,192,.3)}
+.setbtn:not(:disabled):hover{filter:brightness(1.08)}
 #total{background:none;border:0;padding:0;text-align:start;min-height:0;color:inherit}
 #total:hover{color:var(--acc)}
 .setup .go{background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}
@@ -263,7 +263,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13i';
+const BUILD='2026-12-13j';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.reload()}}).catch(()=>{})})();
 {
