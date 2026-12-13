@@ -278,9 +278,9 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 34%,var(--bg)
 @media(max-width:820px){.ptimes{grid-template-columns:1fr}.ptrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>
-// Before first paint: saved light/dark choice, and a background for the time of day (refined once prayer times load).
+// Before first paint: saved light/dark choice, and a background for the upcoming prayer (refined once prayer times load).
 try{const t=localStorage.getItem('qadaa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
-  const h=new Date().getHours()+new Date().getMinutes()/60;document.documentElement.dataset.period=h<4.5||h>=19.5?'isha':h<6?'fajr':h<12?'sunrise':h<15.3?'dhuhr':h<17.5?'asr':'maghrib'}catch(e){}
+  const h=new Date().getHours()+new Date().getMinutes()/60;document.documentElement.dataset.period=h>=19.5||h<5?'fajr':h<12?'dhuhr':h<15.3?'asr':h<17.5?'maghrib':'isha'}catch(e){}
 </script>
 </head>
 <body>
@@ -389,7 +389,7 @@ try{const t=localStorage.getItem('qadaa-theme');if(t==='light'||t==='dark')docum
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt2';
+const BUILD='2026-12-13pt3';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -719,11 +719,12 @@ function where(){
   if(!next){const tm=times.days[addDay(n.date,1)]||td;next='fajr';left=24*60-n.m+tm.fajr}
   return {td,cur,next,left,today:!!times.days[n.date]};
 }
-function heurPeriod(){const h=nowIn().m/60;return h<4.5||h>=19.5?'isha':h<6?'fajr':h<12?'sunrise':h<15.3?'dhuhr':h<17.5?'asr':'maghrib'}
+// Without prayer times yet, guess the upcoming prayer from the clock.
+function heurPeriod(){const h=nowIn().m/60;return h>=19.5||h<5?'fajr':h<12?'dhuhr':h<15.3?'asr':h<17.5?'maghrib':'isha'}
 var lastPeriod='';
 function drawTimes(){
   const t=L(),w=where(),hasLoc=!!loc,showForm=!hasLoc||locOpen;
-  const per=w?w.cur:heurPeriod();if(per!==lastPeriod){lastPeriod=per;document.documentElement.dataset.period=per}
+  const per=w?w.next:heurPeriod();if(per!==lastPeriod){lastPeriod=per;document.documentElement.dataset.period=per}
   $('ptrow').hidden=!w;$('locForm').hidden=!showForm;$('locCancel').hidden=!hasLoc;
   $('locBtn').hidden=!hasLoc||showForm;
   if(hasLoc)$('locBtn').textContent=t.locChange(loc.country?`${cityName(((window.__cities||{})[loc.country]||[]).find(c=>c[0]===loc.city)||[loc.city])}${lang==='ar'?'، ':', '}${regName(loc.country)}`:loc.address||(times&&times.tz?times.tz.split('/').pop().replace(/_/g,' '):t.myLoc));
