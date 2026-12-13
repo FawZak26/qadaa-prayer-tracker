@@ -7,7 +7,7 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, from the `
 ## Where data lives
 - **No sign-in needed.** Counts are always saved in the browser (localStorage key `qadaa-data`).
 - **Optional Google sign-in** syncs them to a hidden `appDataFolder` file (`qadaa.json`) in the user's own Google Drive (scope `drive.appdata`, plus `email` to show the account). There is no server or database; the site owner never holds anyone's counts.
-- Sign-in uses Google's OAuth 2.0 token flow by redirect (no popups). OAuth client: project `missed-prayers-5d639`, origin `https://qadaa-prayer-tracker.pages.dev`, redirect URI `https://qadaa-prayer-tracker.pages.dev/` (the old lozacode.github.io entries are kept).
+- Sign-in uses Google's OAuth 2.0 token flow by redirect (no popups). OAuth client: project `missed-prayers-5d639`, origin `https://qadaa-prayer-tracker.pages.dev`, redirect URI `https://qadaa-prayer-tracker.pages.dev/`.
 - When a device that has its own counts signs in to an account whose Drive already has different counts, the user picks which to keep. After that, the newest change wins.
 
 ## Files
@@ -17,4 +17,4 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, from the `
 - `claude-artifact-version.html` – an older copy that runs as a claude.ai artifact
 
 ## Deploy
-Push to `main`; Cloudflare Pages publishes `docs/` within about a minute. `docs/_headers` turns off long browser caching. The old address lozacode.github.io forwards visitors (and their browser-saved counts, via the URL fragment) to the new site.
+Push to `main`; Cloudflare Pages publishes `docs/` within about a minute. `docs/_headers` turns off long browser caching.
