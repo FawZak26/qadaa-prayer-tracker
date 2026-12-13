@@ -115,8 +115,8 @@ button:disabled{opacity:.45;cursor:default}
 .danger{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:600}
 .pray{background:linear-gradient(180deg,var(--pri),var(--pri2));color:var(--priInk);border-color:transparent;font-weight:600;width:100%;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 10px color-mix(in srgb,var(--pri) 35%,transparent)}
 .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent);filter:brightness(1.08)}
-.card .pray{background:linear-gradient(180deg,#22a35a,#178a47);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(23,138,71,.35)}
-.card .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 18px rgba(23,138,71,.5)}
+.card .pray{background:linear-gradient(180deg,var(--pri),var(--pri2));box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(21,101,192,.35)}
+.card .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 18px rgba(21,101,192,.5)}
 .card .hl{color:light-dark(#178a47,#4cd486)}
 input:focus::placeholder{color:transparent}
 .card .mini:not(:disabled):hover,.card .iconbtn:not(:disabled):hover{color:var(--cText);border-color:var(--c)}
@@ -171,8 +171,8 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .goalbtn.done small{opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .goalbtn.done:hover{filter:brightness(1.06)}
 
-.allbtn{flex:1 1 auto;font-weight:600;background:linear-gradient(180deg,#22a35a,#178a47);border:1px solid transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(23,138,71,.3)}
-.allbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px rgba(23,138,71,.42)}
+.allbtn{flex:1 1 auto;font-weight:600;background:linear-gradient(180deg,var(--pri),var(--pri2));border:1px solid transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(21,101,192,.3)}
+.allbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px rgba(21,101,192,.42)}
 .allundo{flex:none;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;background:transparent;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .allundo:not(:disabled):hover{background:var(--bg);border-color:var(--mute)}
 [dir=rtl] .allundo .ua{transform:scaleX(-1)}
@@ -308,7 +308,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14f';
+const BUILD='2026-12-14g';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
