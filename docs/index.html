@@ -14,7 +14,7 @@
    COLOUR white / deep night ground, lapis ink accent, five sky gradients dawn to night
    TYPE Reem Kufi for names and numbers, IBM Plex Sans Arabic for text (Latin + Arabic)
    LAYOUT total + strip across the top, five cards in a row on laptop, two or one column on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1022);--ink:light-dark(#16182c,#eceefa);--mute:light-dark(#5d6078,#a3a7c4);--line:light-dark(#e3e4ee,#262a48);--card:light-dark(#ffffff,#15183100);--panel:light-dark(#f4f5fb,#171a34);--acc:light-dark(#2338a8,#97a6ff);--accInk:light-dark(#ffffff,#0e1022)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1022);--ink:light-dark(#16182c,#eceefa);--mute:light-dark(#5d6078,#a3a7c4);--line:light-dark(#e3e4ee,#262a48);--card:light-dark(#ffffff,#15183100);--panel:light-dark(#f4f5fb,#171a34);--acc:light-dark(#2338a8,#97a6ff);--accInk:light-dark(#ffffff,#0e1022);--pri:light-dark(#3047c9,#5b6cf2);--pri2:light-dark(#22359e,#4352d8);--priInk:#fff;--soft:light-dark(#eef0fd,#1b1f45);--softLine:light-dark(#c9cff5,#343b7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -78,25 +78,28 @@ button:disabled{opacity:.45;cursor:default}
 .done{font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .adj{display:inline-flex;gap:4px}
 .mini{min-height:32px;min-width:32px;padding:0 8px;border-radius:8px;font-size:18px;line-height:1;font-weight:600}
-.resetbtn{margin-top:12px;margin-inline-start:8px;color:#c0392b;border-color:color-mix(in srgb,#c0392b 40%,var(--line))}
+.resetbtn{margin-top:12px;margin-inline-start:8px;background:transparent;color:light-dark(#b3261e,#ff8a80);border-color:color-mix(in srgb,light-dark(#b3261e,#ff8a80) 45%,transparent)}
+.resetbtn:not(:disabled):hover{background:color-mix(in srgb,light-dark(#b3261e,#ff8a80) 12%,transparent);border-color:light-dark(#b3261e,#ff8a80)}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;padding:16px;z-index:10}
 .modal .box{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .modal h3{margin:0;font-size:20px}
 .modal p{margin:0;color:var(--mute)}
 .modal .acts2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .danger{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:600}
-.pray{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc));color:var(--accInk);border-color:transparent;font-weight:600;width:100%;box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 30%,transparent)}
-.pray:not(:disabled):hover{box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 40%,transparent);filter:brightness(1.05)}
+.pray{background:linear-gradient(180deg,var(--pri),var(--pri2));color:var(--priInk);border-color:transparent;font-weight:600;width:100%;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 10px color-mix(in srgb,var(--pri) 35%,transparent)}
+.pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent);filter:brightness(1.08)}
+.pray:disabled{background:var(--panel);color:var(--mute);box-shadow:none;border-color:var(--line)}
 button{transition:background .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s,color .15s}
 button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):active{transform:none}}
-.missbtn{width:100%;font-size:14px;font-weight:600;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.missbtn{width:100%;font-size:14px;font-weight:600;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.missbtn:not(:disabled):hover{color:var(--ink)}
 .missbtn:not(:disabled):hover{background:var(--panel);border-color:var(--mute)}
 .numrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px}
 .iconbtn{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--mute)}
 .iconbtn svg{width:18px;height:18px}
 .iconbtn:not(:disabled):hover{color:var(--acc);border-color:var(--acc);background:var(--panel)}
-.savebtn{flex:none;padding:8px 12px;background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:600}
+.savebtn{flex:none;padding:8px 12px;background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}
 .mini{background:transparent}
 .mini:not(:disabled):hover{background:var(--panel);border-color:var(--acc);color:var(--acc)}
 .edit{display:flex;gap:8px;flex:1}
@@ -105,7 +108,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .goal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-width:48px;background:transparent;font-weight:700}
-.seg button[aria-checked=true]{background:var(--acc);color:var(--accInk)}
+.seg button[aria-checked=true]{background:var(--pri);color:var(--priInk)}
 .unit{font-weight:400;color:var(--mute);font-size:14px}
 .goalbtn{width:auto;flex:1 1 280px;display:flex;justify-content:flex-start;align-items:center;gap:12px;text-align:start;line-height:1.3;padding:10px 16px;border-radius:14px;transition:background .2s,box-shadow .2s}
 .goalbtn .gi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;opacity:.9}
@@ -113,15 +116,15 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .goalbtn .gt{display:grid;gap:1px;flex:1;justify-items:start;text-align:start}
 .goalbtn b{font-size:16px}
 .goalbtn small{font-weight:400;opacity:.85;font-size:13px}
-.goalbtn:not(:disabled):not(.done):hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}
+.goalbtn:not(:disabled):not(.done):hover{box-shadow:0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent)}
 .goalbtn.done{background:linear-gradient(135deg,light-dark(#1f8a4c,#1c7a45),light-dark(#2fb36a,#2a9d5c));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(31,138,76,.28)}
 .goalbtn.done .gi{background:#fff;border-color:#fff;color:#1f8a4c;opacity:1}
 .goalbtn.done .gi svg{opacity:1}
 .goalbtn.done small{opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .goalbtn.done:hover{filter:brightness(1.06)}
 .allgrp{flex:1 1 260px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.allbtn{flex:1 1 auto;font-weight:600;background:color-mix(in srgb,var(--acc) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--ink)}
-.allbtn:not(:disabled):hover{background:color-mix(in srgb,var(--acc) 24%,var(--bg));border-color:var(--acc)}
+.allbtn{flex:1 1 auto;font-weight:600;background:var(--soft);border:1px solid var(--softLine);color:light-dark(#22359e,#dfe3ff)}
+.allbtn:not(:disabled):hover{background:color-mix(in srgb,var(--pri) 22%,var(--soft));border-color:var(--pri)}
 .allundo{flex:none;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;background:transparent;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .allundo:not(:disabled):hover{background:var(--bg);border-color:var(--mute)}
 [dir=rtl] .allundo .ua{transform:scaleX(-1)}
@@ -133,17 +136,18 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .setup input{font:inherit;font-size:18px;width:9em;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .sethead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button[aria-selected=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}
 .pane{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .pane label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .pane .hint{flex-basis:100%}
 .each label{flex:1 1 8em}
 .each input{width:100%}
 .preview{font-size:15px;color:var(--ink)!important;font-weight:500}
-.setbtn{margin-top:12px;font-weight:600}
+.setbtn{margin-top:12px;font-weight:600;background:var(--soft);border-color:var(--softLine);color:light-dark(#22359e,#dfe3ff)}
+.setbtn:not(:disabled):hover{border-color:var(--pri)}
 #total{background:none;border:0;padding:0;text-align:start;min-height:0;color:inherit}
 #total:hover{color:var(--acc)}
-.setup .go{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:600}
+.setup .go{background:var(--pri);color:var(--priInk);border-color:var(--pri);font-weight:600}
 .status{font-size:14px;color:var(--mute);margin-top:14px}
 .notice{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:14px}
 .toast{position:fixed;inset-inline:0;bottom:16px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .25s}
@@ -245,7 +249,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13e';
+const BUILD='2026-12-13f';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.reload()}}).catch(()=>{})})();
 {
