@@ -78,8 +78,8 @@ button:disabled{opacity:.45;cursor:default}
 .done{font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .adj{display:inline-flex;gap:4px}
 .mini{min-height:32px;min-width:32px;padding:0 8px;border-radius:8px;font-size:18px;line-height:1;font-weight:600}
-.resetbtn{margin-top:12px;margin-inline-start:8px;background:transparent;color:light-dark(#b3261e,#ff8a80);border-color:color-mix(in srgb,light-dark(#b3261e,#ff8a80) 45%,transparent)}
-.resetbtn:not(:disabled):hover{background:color-mix(in srgb,light-dark(#b3261e,#ff8a80) 12%,transparent);border-color:light-dark(#b3261e,#ff8a80)}
+.resetbtn{margin-top:12px;margin-inline-start:8px;background:linear-gradient(180deg,#d93a2e,#b8281f);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 3px 10px rgba(185,40,31,.3)}
+.resetbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 6px 16px rgba(185,40,31,.4)}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;padding:16px;z-index:10}
 .modal .box{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .modal h3{margin:0;font-size:20px}
@@ -88,11 +88,12 @@ button:disabled{opacity:.45;cursor:default}
 .danger{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:600}
 .pray{background:linear-gradient(180deg,var(--pri),var(--pri2));color:var(--priInk);border-color:transparent;font-weight:600;width:100%;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 10px color-mix(in srgb,var(--pri) 35%,transparent)}
 .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent);filter:brightness(1.08)}
-.card .pray{background:linear-gradient(180deg,var(--c),var(--c2));box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px color-mix(in srgb,var(--c) 40%,transparent)}
-.card .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.card .pray{background:linear-gradient(180deg,#22a35a,#178a47);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(23,138,71,.35)}
+.card .pray:not(:disabled):hover{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 18px rgba(23,138,71,.5)}
 .card .hl{color:var(--cText)}
 .card .mini:not(:disabled):hover,.card .iconbtn:not(:disabled):hover{color:var(--cText);border-color:var(--c)}
-.card .missbtn:not(:disabled):hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.card .missbtn{color:light-dark(#b3261e,#ff8a80);background:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 9%,transparent);border-color:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 45%,transparent)}
+.card .missbtn:not(:disabled):hover{color:light-dark(#8c1d18,#ffb3ab);background:color-mix(in srgb,light-dark(#d93025,#ff6b5e) 18%,transparent);border-color:light-dark(#d93025,#ff6b5e)}
 .card .num:hover{color:var(--cText)}
 .card .edit input:focus-visible,.card .savebtn{outline-color:var(--c)}
 .card .savebtn{background:var(--c);border-color:var(--c)}
@@ -262,7 +263,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13h';
+const BUILD='2026-12-13i';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.reload()}}).catch(()=>{})})();
 {
