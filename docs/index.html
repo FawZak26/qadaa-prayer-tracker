@@ -108,9 +108,10 @@ button:disabled{opacity:.45;cursor:default}
 .goalbtn.done .gi svg{opacity:1}
 .goalbtn.done small{opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .goalbtn.done:hover{filter:brightness(1.06)}
-.allgrp{flex:1 1 260px;display:flex;gap:8px}
+.allgrp{flex:1 1 260px;display:flex;flex-direction:column;gap:4px;align-items:stretch}
 .allbtn{flex:1 1 auto;font-weight:600}
-.allundo{flex:none;font-size:14px;color:var(--mute)}
+.allundo{flex:none;font-size:13px;color:var(--mute);min-height:32px;padding:4px 12px;background:transparent;border-color:transparent;align-self:center}
+.allundo:not(:disabled):hover{color:var(--ink);border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){.goalbtn{transition:none}}
 .setup{background:var(--panel);border-radius:18px;padding:18px;margin-bottom:16px;display:grid;gap:12px}
 .setup h3{margin:0;font-size:19px}
@@ -231,7 +232,7 @@ button:disabled{opacity:.45;cursor:default}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13c';
+const BUILD='2026-12-13d';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.reload()}}).catch(()=>{})})();
 {
