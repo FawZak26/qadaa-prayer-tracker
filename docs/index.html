@@ -250,9 +250,9 @@ body{background:transparent}
 .nowd span+span{font-size:12px;color:var(--mute)}
 /* header buttons: one height, padding and weight */
 .who:empty{display:none}
-.acct button{height:40px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;line-height:1;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.acct button{height:40px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;line-height:1;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .acct .themebtn svg{width:16px;height:16px}
-.locbtn2{font-weight:600;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.locbtn2{font-weight:700;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .skt{position:relative;z-index:1;display:block;margin-top:2px;font-size:17px;font-weight:700;line-height:1.25;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35);animation:skin .5s ease-out}
 .pickcity{min-height:0;padding:2px 10px;margin-top:2px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);border:1px dashed rgba(255,255,255,.6);text-shadow:none}
 .pickcity:hover{background:rgba(255,255,255,.28);border-color:#fff}
@@ -399,7 +399,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt9';
+const BUILD='2026-12-13pt10';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
