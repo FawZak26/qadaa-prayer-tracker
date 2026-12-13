@@ -1,18 +1,23 @@
-# Qadaa prayer tracker
+# Qadaa Prayer Tracker
 
-Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total. Sign in with Google; each person's counts are private and sync across devices. English and Arabic.
+Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic.
 
-Live site: https://qadaa-prayer-tracker.web.app (the old missed-prayers-5d639.web.app address redirects here; it must stay deployed because it serves the Google sign-in handler)
+Live site: https://fawzak26.github.io/qadaa-prayer-tracker/ (GitHub Pages, from the `docs/` folder of `main`).
+
+## Where data lives
+- **No sign-in needed.** Counts are always saved in the browser (localStorage key `qadaa-data`).
+- **Optional Google sign-in** syncs them to a hidden `appDataFolder` file (`qadaa.json`) in the user's own Google Drive (scope `drive.appdata`, plus `email` to show the account). There is no server or database; the site owner never holds anyone's counts.
+- Sign-in uses Google's OAuth 2.0 token flow by redirect (no popups). OAuth client: project `missed-prayers-5d639`, origin `https://fawzak26.github.io`, redirect URI `https://fawzak26.github.io/qadaa-prayer-tracker/`.
+- When a device that has its own counts signs in to an account whose Drive already has different counts, the user picks which to keep. After that, the newest change wins.
 
 ## Files
-- `public/index.html` – the whole app (HTML, CSS, JS)
-- `public/firebase-config.js` – Firebase web config (public by design)
-- `firestore.rules` – each signed-in user can read/write only `users/{their uid}/...`
-- `firebase.json`, `.firebaserc` – Firebase Hosting / Firestore setup for project `missed-prayers-5d639`
-- `claude-artifact-version.html` – the same app as a claude.ai artifact (saves to the claude.ai account instead of Firebase)
+- `docs/index.html` – the whole app (HTML, CSS, JS)
+- `docs/privacy.html` – privacy policy (EN + AR), linked from the Google consent screen
+- `public/`, `firebase.json` – the old Firebase addresses (qadaa-prayer-tracker.web.app, missed-prayers-5d639.web.app), which now 301-redirect to GitHub Pages
+- `claude-artifact-version.html` – an older copy that runs as a claude.ai artifact
 
 ## Deploy
+Push to `main`; GitHub Pages publishes `docs/`. The Firebase redirect only needs deploying once:
 ```
-npm i -g firebase-tools   # already installed in Google Cloud Shell
-firebase deploy --only hosting,firestore:rules --project missed-prayers-5d639
+firebase deploy --only hosting --project missed-prayers-5d639
 ```
