@@ -157,10 +157,10 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .pane label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .pane .hint{flex-basis:100%;order:-1;max-width:none}
 #setForm .preview{flex-basis:100%}
-.ymd{display:flex;gap:12px;flex-wrap:wrap}
+.ymd{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .ymd input{width:7em}
-.calrow{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);flex-basis:100%}
-.calrow .seg button{min-height:38px;padding:6px 14px;font-weight:600;min-width:0}
+.calrow{display:grid;gap:4px;font-size:14px;color:var(--mute)}.calrow .seg{min-height:44px}
+.calrow .seg button{min-height:44px;padding:6px 14px;font-weight:600;min-width:0}
 .preview b{color:light-dark(#178a47,#4cd486)}
 #setForm .preview:empty{display:none}
 #setForm .acts{flex-basis:100%}
@@ -228,8 +228,8 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
             <label><span data-t="yearsLbl">Years</span><input id="yy" type="number" min="0" inputmode="numeric" placeholder="0"></label>
             <label><span data-t="monthsLbl">Months</span><input id="mm" type="number" min="0" inputmode="numeric" placeholder="0"></label>
             <label><span data-t="daysLbl">Days</span><input id="dd" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+            <div class="calrow"><span data-t="calLbl">Calendar</span><span class="seg" id="cal" role="radiogroup"><button type="button" role="radio" data-cal="g" data-t="calG">Gregorian</button><button type="button" role="radio" data-cal="h" data-t="calH">Hijri</button></span></div>
           </div>
-          <div class="calrow"><span data-t="calLbl">Calendar</span><span class="seg" id="cal" role="radiogroup"><button type="button" role="radio" data-cal="g" data-t="calG">Gregorian</button><button type="button" role="radio" data-cal="h" data-t="calH">Hijri</button></span></div>
         </div>
         <div class="pane each" id="eachPane"></div>
         <p class="preview" id="preview"></p>
@@ -267,7 +267,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13w';
+const BUILD='2026-12-13x';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
