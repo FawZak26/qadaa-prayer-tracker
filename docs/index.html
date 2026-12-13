@@ -248,6 +248,12 @@ body{background:transparent}
 .nowd{display:grid;line-height:1.35}
 .nowd span:first-child{font-weight:600;font-size:13px}
 .nowd span+span{font-size:12px;color:var(--mute)}
+.testbar{position:fixed;inset-inline:12px;bottom:12px;z-index:40;margin:0 auto;max-width:max-content;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-radius:14px;background:#111325;color:#fff;border:2px dashed #f5b400;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px}
+.testbar button{min-height:32px;padding:0 10px;font-size:13px;font-weight:700;border-radius:9px;background:#23264a;color:#fff;border:1px solid #3a3e70}
+.testbar button[class^=c-]{background:var(--c);border-color:transparent}
+.testbar .tbh{opacity:.75}
+.testbar b{color:#f5b400}
+body:has(.testbar){padding-bottom:90px}
 /* header buttons: one height, padding and weight */
 .who:empty{display:none}
 .acct button{height:40px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;line-height:1;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -400,7 +406,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt11';
+const BUILD='2026-12-13pt12';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -646,7 +652,7 @@ try{times=JSON.parse(localStorage.getItem('qadaa-times')||'null')}catch(e){}
 const tz=()=>times&&times.tz||undefined;
 // Date and minutes-since-midnight now, in the location's time zone.
 function nowIn(){const o={hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'};let f;try{f=new Intl.DateTimeFormat('en-CA',{...o,timeZone:tz()})}catch(e){f=new Intl.DateTimeFormat('en-CA',o)}
-  const p={};f.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return {date:`${p.year}-${p.month}-${p.day}`,m:(+p.hour%24)*60+ +p.minute+(+p.second)/60}}
+  const p={};f.formatToParts(simNow()).forEach(x=>p[x.type]=x.value);return {date:`${p.year}-${p.month}-${p.day}`,m:(+p.hour%24)*60+ +p.minute+(+p.second)/60}}
 const addDay=(k,n)=>{const d=new Date(k+'T12:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const dmy=k=>k.split('-').reverse().join('-');
 const toM=v=>{const m=/(\d+):(\d+)/.exec(v||'');return m?+m[1]*60+ +m[2]:null};
@@ -722,13 +728,24 @@ const cbT=combo('cbCity',{
 loadCities().then(j=>{window.__cities=j||{};
   if(loc&&loc.country){selC=loc.country;selCity=loc.city}
   drawTimes()});
+/* ---------- test mode: open the site with ?test=1 to jump the clock to any prayer. Only the clock is simulated; counts are untouched. ---------- */
+var TEST={on:new URLSearchParams(location.search).has('test'),off:0};
+const DEMO={fajr:5*60+10,sunrise:6*60+40,dhuhr:11*60+50,asr:14*60+40,maghrib:16*60+58,isha:18*60+22}; // made-up times when no city is picked
+function simNow(){return new Date(Date.now()+TEST.off*60000)}
+function simTo(p){const n=nowIn(),src=loc&&times?times.days[n.date]:DEMO,t0=src&&src[p];if(t0==null)return;TEST.off+=Math.round(t0-20-n.m);simRedraw()}
+function simRedraw(){lastMin=-1;lastNow='';drawTimes();$('testNow').textContent=TEST.off?`${TEST.off>0?'+':'−'}${Math.floor(Math.abs(TEST.off)/60)}h ${Math.abs(TEST.off)%60}m`:'live'}
+if(TEST.on){const bar=document.createElement('div');bar.className='testbar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Test mode');
+  bar.innerHTML=`<b>Test mode</b><span class="tbh">Jump to 20 min before:</span>${P.map(p=>`<button type="button" data-sim="${p}" class="c-${p}">${PK[p]}</button>`).join('')}<button type="button" data-sim="+60">+1 h</button><button type="button" data-sim="live">Live</button><span class="tbh">Clock: <b id="testNow">live</b></span>`;
+  document.body.appendChild(bar);
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;const v=b.dataset.sim;if(v==='live')TEST.off=0;else if(v==='+60')TEST.off+=60;else return simTo(v);simRedraw()});}
+
 // Which prayer time we're in now, and the next one to come.
 function where(){
-  if(!loc)return null;const n=nowIn(),td=times&&times.days[n.date];if(!td)return null;
+  if(!loc&&!TEST.on)return null;const n=nowIn(),src=loc?times:{days:{[n.date]:DEMO,[addDay(n.date,1)]:DEMO}},td=src&&src.days[n.date];if(!td)return null;
   let cur='isha';PT.forEach(p=>{if(td[p]!=null&&td[p]<=n.m)cur=p});
   let next=null,left=0;for(const p of PT){if(p!=='sunrise'&&td[p]!=null&&td[p]>n.m){next=p;left=td[p]-n.m;break}}
-  if(!next){const tm=times.days[addDay(n.date,1)]||td;next='fajr';left=24*60-n.m+tm.fajr}
-  return {td,cur,next,left,today:!!times.days[n.date]};
+  if(!next){const tm=src.days[addDay(n.date,1)]||td;next='fajr';left=24*60-n.m+tm.fajr}
+  return {td,cur,next,left};
 }
 // Without a city (no prayer times), follow the time of day.
 function heurPeriod(){const h=nowIn().m/60;return h<4.5||h>=19.5?'isha':h<6?'fajr':h<12?'sunrise':h<15.3?'dhuhr':h<17.5?'asr':'maghrib'}
@@ -748,7 +765,7 @@ function drawTimes(){
 }
 var lastNow='';
 function tick(){
-  const loc0=lang==='ar'?'ar-EG':'en-US',d=new Date(),z=tz();let o={timeZone:z};try{new Intl.DateTimeFormat('en',o)}catch(e){o={}}
+  const loc0=lang==='ar'?'ar-EG':'en-US',d=simNow(),z=tz();let o={timeZone:z};try{new Intl.DateTimeFormat('en',o)}catch(e){o={}}
   let hj='';try{hj=new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-u-ca-islamic-umalqura',{...o,day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){}
   const h=`<span class="nowtw"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nowt">${new Intl.DateTimeFormat(loc0,{...o,hour:'numeric',minute:'2-digit'}).format(d)}</span><span class="nowday">${new Intl.DateTimeFormat(loc0,{...o,weekday:'long'}).format(d)}</span></span><span class="nowsep" aria-hidden="true"></span><span class="nowd"><span>${new Intl.DateTimeFormat(loc0,{...o,day:'numeric',month:'long',year:'numeric'}).format(d)}</span>${hj?`<span>${hj}</span>`:''}</span>`;
   if(h!==lastNow){lastNow=h;$('nowLine').innerHTML=h}
