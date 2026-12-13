@@ -267,7 +267,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 
 <script>
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13m';
+const BUILD='2026-12-13n';
 (()=>{try{if(sessionStorage.getItem('qadaa-upd')===BUILD)return}catch(e){}
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('qadaa-upd')===m[1])return;sessionStorage.setItem('qadaa-upd',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 {
@@ -337,7 +337,6 @@ var render=function(){
   {const nz=v=>(v===''||+v===0)?'':v;const ev=P.map(p=>+(eachVals[p]??st[p].remaining)||0);$('eachPane').innerHTML=`<label class="tot"><span>${t.eachTot}</span><input id="e-total" type="number" min="0" inputmode="numeric" placeholder="0" value="${nz(ev.reduce((a,b)=>a+b,0))}"></label>`+P.map(p=>`<label><span>${t[p]}</span><input id="e-${p}" type="number" min="0" inputmode="numeric" placeholder="0" value="${nz(eachVals[p]??st[p].remaining)}"></label>`).join('')}
   preview();
   $('grid').innerHTML=P.map(cardHtml).join('');
-  if(loaded&&col&&tot===0&&done===0&&setOpen===null)setOpen=true;
   $('setup').hidden=!setOpen;
   if(editing){const i=$('in-'+editing);if(i){i.focus();i.select()}}
 }
