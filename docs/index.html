@@ -232,19 +232,31 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .card{position:relative}
 html{min-height:100%;background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 32%,var(--bg)) 0%,color-mix(in srgb,var(--p2) 22%,var(--bg)) 55%,color-mix(in srgb,var(--p1) 16%,var(--bg)) 100%) var(--bg)}
 body{background:transparent}
-.nowline{margin:6px 0 0;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
-.nowline b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.hside{display:grid;justify-items:end;gap:10px}
+.nowline{display:inline-flex;align-items:center;gap:14px;margin:0;padding:8px 16px;border-radius:16px;background:color-mix(in srgb,var(--bg) 58%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.nowline:empty{display:none}
+.nowt{display:flex;align-items:center;gap:8px;font-family:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+:lang(ar) .nowt{font-family:"Noto Sans Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:22px}
+.nowt svg{width:20px;height:20px;color:var(--acc);flex:none}
+.nowsep{width:1px;align-self:stretch;background:var(--line)}
+.nowd{display:grid;line-height:1.35}
+.nowd span:first-child{font-weight:600;font-size:14px}
+.nowd span+span{font-size:13px;color:var(--mute)}
+@media(max-width:720px){.hside{justify-items:start}}
 .locbtn2{font-weight:600;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.skt{position:absolute;top:10px;inset-inline-start:12px;z-index:1;padding:2px 10px;border-radius:999px;background:rgba(8,10,30,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35)}
+.skt{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;margin:3px 0 1px;font-size:16px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35);animation:skin .5s ease-out}
+.sky .skt svg{position:static;inset:auto;width:15px;height:15px;flex:none;opacity:.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+@keyframes skin{from{opacity:0;transform:translateY(3px)}}
 .skt:empty{display:none}
-.nextban{position:absolute;bottom:calc(100% + 8px);inset-inline:-2px;z-index:3;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;background:linear-gradient(90deg,var(--c2),var(--c));color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.nextban{position:absolute;bottom:100%;inset-inline:-2px;z-index:3;height:34px;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;background:linear-gradient(90deg,var(--c2),var(--c));color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:skin .4s ease-out}
 .card{overflow:visible}.sky{overflow:hidden;border-start-start-radius:16px;border-start-end-radius:16px}
-.grid{padding-top:24px}
+.grid{padding-top:30px}
 .nextban b{font-weight:800}
 .nextban::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:nbdot 1.8s infinite}
 @keyframes nbdot{70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.card.isnext{border:2px solid var(--c);transform:translateY(-4px);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 16px 36px color-mix(in srgb,var(--c) 38%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--bg))}
-.card{transition:transform .3s,box-shadow .3s}
+.card.isnext{border:2px solid var(--c);border-start-start-radius:0;border-start-end-radius:0;background:color-mix(in srgb,var(--c) 7%,var(--bg));filter:drop-shadow(0 0 1px var(--c)) drop-shadow(0 10px 22px color-mix(in srgb,var(--c) 45%,transparent))}
+.card.isnext .sky{border-start-start-radius:0;border-start-end-radius:0}
+.card{transition:filter .3s}
 @media(prefers-reduced-motion:reduce){.nextban::before{animation:none}.card{transition:none}}
 .locbox{max-width:460px}
 .locrow{display:flex;flex-wrap:wrap;gap:10px}
@@ -267,7 +279,7 @@ body{background:transparent}
 .locmsg{margin:0;font-size:14px;color:light-dark(#a3271b,#ff9c8f)}
 .themebtn{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .themebtn svg{width:18px;height:18px}
-@media(max-width:520px){.sky{border-start-end-radius:0;border-end-start-radius:16px}.card.isnext:not(:first-child){margin-top:30px}.skt{position:relative;top:auto;inset-inline-start:auto;align-self:flex-start;font-size:14px;padding:1px 8px;margin-top:6px}}
+@media(max-width:520px){.sky{border-start-end-radius:0;border-end-start-radius:16px}.card.isnext{margin-top:34px}.card.isnext:first-child{margin-top:0}.card.isnext .sky{border-end-start-radius:16px}.skt{font-size:14px}.sky .skt svg{width:13px;height:13px}}
 </style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
@@ -281,9 +293,8 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
     <div>
       <h1 data-t="title">Missed prayers</h1>
       <p class="sub" data-t="tag">Make up what was missed, one prayer at a time.</p>
-      <p class="nowline" id="nowLine" aria-live="off"></p>
     </div>
-    <div class="acct"><button type="button" id="locBtn" class="mini2 locbtn2" aria-haspopup="dialog"></button><span id="sync" class="sync" hidden></span><span id="who" class="who"></span><button type="button" id="hdrIn" class="mini2" data-t="signInShort">Sign in</button><button type="button" id="signout" class="mini2" hidden data-t="signOut">Sign out</button><button type="button" id="themeBtn" class="mini2 themebtn"></button><button class="lang" id="lang" type="button">العربية</button></div>
+    <div class="hside"><div class="acct"><button type="button" id="locBtn" class="mini2 locbtn2" aria-haspopup="dialog"></button><span id="sync" class="sync" hidden></span><span id="who" class="who"></span><button type="button" id="hdrIn" class="mini2" data-t="signInShort">Sign in</button><button type="button" id="signout" class="mini2" hidden data-t="signOut">Sign out</button><button type="button" id="themeBtn" class="mini2 themebtn"></button><button class="lang" id="lang" type="button">العربية</button></div><p class="nowline" id="nowLine" aria-live="off"></p></div>
   </header>
 
 
@@ -376,7 +387,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-13pt4';
+const BUILD='2026-12-13pt5';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -422,7 +433,7 @@ function cardHtml(p){
    ?`<form class="edit" data-p="${p}"><input id="in-${p}" type="number" min="0" inputmode="numeric" value="${s.remaining}" aria-label="${t.editLbl(t[p])}"><button type="submit" class="savebtn">${t.save}</button></form>`
    :`<button class="num" id="n-${p}" data-act="edit" data-p="${p}" ${dis?'disabled':''} aria-label="${t[p]} ${fmt(s.remaining)} ${t.left}">${loaded?fmt(s.remaining):'–'}</button>`;
   const icon=`<button type="button" class="iconbtn" data-act="${ed?'cancel':'edit'}" data-p="${p}" ${dis?'disabled':''} aria-label="${ed?t.cancel:t.edit+' '+t[p]}" title="${ed?t.cancel:t.edit}">${ed?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3.2a2 2 0 0 1 2.8 2.8l-9.2 9.2-3.7.9.9-3.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'}</button>`;
-  return `<article class="card c-${p}"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><small>${t.alt[p]}</small></div><div class="body"><div class="numrow">${main}${icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
+  return `<article class="card c-${p}"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><span class="skt"></span><small>${t.alt[p]}</small></div><div class="body"><div class="numrow">${main}${icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
 }
 
 var render=function(){
@@ -713,8 +724,7 @@ function drawTimes(){
   const per=w?w.next:heurPeriod();if(per!==lastPeriod){lastPeriod=per;document.documentElement.dataset.period=per}
   $('locBtn').textContent='📍 '+(locBusy?t.locating:locName());$('locBtn').title=t.locH;
   P.forEach(p=>{const card=document.querySelector('.card.c-'+p);if(!card)return;const nx=!!w&&w.next===p;
-    let sk=card.querySelector('.skt');if(!sk){sk=document.createElement('span');sk.className='skt';card.querySelector('.sky').appendChild(sk)}
-    sk.textContent=w&&w.td[p]!=null?hhmm(w.td[p]):'';
+    const sk=card.querySelector('.skt'),tv=w&&w.td[p]!=null?hhmm(w.td[p]):'';if(sk&&sk.dataset.v!==tv){sk.dataset.v=tv;sk.innerHTML=tv?`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>${tv}`:''}
     card.classList.toggle('isnext',nx);if(nx)card.setAttribute('aria-current','time');else card.removeAttribute('aria-current');
     let nb=card.querySelector('.nextban');if(nx){if(!nb){nb=document.createElement('div');nb.className='nextban';card.prepend(nb)}nb.innerHTML=t.nextIn(t[p],t.hm(Math.floor(w.left/60),Math.floor(w.left%60)))}else if(nb)nb.remove()});
   $('locMsg').hidden=!locErrK;if(locErrK)$('locMsg').textContent=t[locErrK];
@@ -725,7 +735,7 @@ var lastNow='';
 function tick(){
   const loc0=lang==='ar'?'ar-EG':'en-US',d=new Date(),z=tz();let o={timeZone:z};try{new Intl.DateTimeFormat('en',o)}catch(e){o={}}
   let hj='';try{hj=new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-u-ca-islamic-umalqura',{...o,day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){}
-  const h=`<b>${new Intl.DateTimeFormat(loc0,{...o,hour:'numeric',minute:'2-digit'}).format(d)}</b><span>${new Intl.DateTimeFormat(loc0,{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}</span>${hj?`<span>· ${hj}</span>`:''}`;
+  const h=`<span class="nowt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${new Intl.DateTimeFormat(loc0,{...o,hour:'numeric',minute:'2-digit'}).format(d)}</span><span class="nowsep" aria-hidden="true"></span><span class="nowd"><span>${new Intl.DateTimeFormat(loc0,{...o,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}</span>${hj?`<span>${hj}</span>`:''}</span>`;
   if(h!==lastNow){lastNow=h;$('nowLine').innerHTML=h}
 }
 var lastMin=-1;
