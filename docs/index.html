@@ -246,6 +246,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .rng .rd b{font-size:16px}
 .rng .ovn{font-size:12.5px;font-weight:600;color:light-dark(#a15c00,#f5b54a)}
 .rnum{flex:none;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pri);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.calcal{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mute)}.calcal .seg button{min-height:38px;padding:4px 14px;font-weight:600;min-width:0}
 .calc>p{max-width:none;margin-top:-8px!important}
 @media(max-width:620px){.rng:has(.rm):not(:has(.rnum)){padding-top:48px}}
 .calcres{display:grid;gap:3px}
@@ -411,6 +412,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
     <div class="setup calc" id="calc" hidden>
       <div class="sethead"><h3 data-t="calcH">Calculate your missed prayers</h3><button type="button" id="closeCalc" data-t="close">Close</button></div>
       <p data-t="calcHint">x</p>
+      <div class="calcal"><span data-t="calLbl">Calendar</span><span class="seg" id="calcCal" role="radiogroup"><button type="button" role="radio" data-cal="g" data-t="calG">Gregorian</button><button type="button" role="radio" data-cal="h" data-t="calH">Hijri</button></span></div>
       <div class="ranges" id="ranges"></div>
       <button type="button" class="addrng" id="addRng" data-t="addRange">+ Add another period</button>
       <div class="calcres" id="calcRes"></div>
@@ -473,7 +475,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14pt24';
+const BUILD='2026-12-14pt26';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -542,7 +544,7 @@ var render=function(){
    $('allBtn').disabled=!ok||tot===0;$('calBtn').disabled=!ok||(tot===0&&done===0);$('allUndo').disabled=!ok||P.every(p=>st[p].done<=0);}
   $('openSet').disabled=$('total').disabled=$('resetBtn').disabled=!(loaded&&col);
   document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.tAria]));
-  document.querySelectorAll('#cal button').forEach(b=>b.setAttribute('aria-checked',b.dataset.cal===cal));
+  document.querySelectorAll('#cal button,#calcCal button').forEach(b=>b.setAttribute('aria-checked',b.dataset.cal===cal));
   $('calNote').textContent=cal==='h'?t.calNoteH:t.calNoteG;
   {const nz=v=>(v===''||+v===0)?'':dig(v);const ev=P.map(p=>+(eachVals[p]??st[p].remaining)||0);$('eachPane').innerHTML=P.map(p=>`<label><span>${t[p]}</span><input id="e-${p}" type="text" inputmode="numeric" autocomplete="off" placeholder="${dig(0)}" value="${nz(eachVals[p]??st[p].remaining)}"></label>`).join('')}
   ['yy','mm','dd'].forEach(id=>{const i=$(id);i.placeholder=dig(0);if(i.value)i.value=dig(toLat(i.value))});
@@ -685,12 +687,15 @@ function preview(){
   if(d!==null&&o&&P.every(p=>o[p]===d)){$('preview').innerHTML=t.daysSum(fmt(d),fmt(d),fmt(d*5));return}
   $('preview').innerHTML=o?t.eachSum(fmt(P.reduce((a,p)=>a+o[p],0))):'';
 }
+// same number on all five prayers -> show it as years / months / days too
+function toYmd(D){const Y=cal==='h'?354.367:365.2425;let y=Math.floor(D/Y),m=Math.floor((D-y*Y)/(Y/12));if(m>11){m=0;y++}let d=Math.round(D-y*Y-m*Y/12);if(d<0){if(m>0){m--}else{y--;m=11}d=Math.round(D-y*Y-m*Y/12)}while(Math.round(y*Y+m*Y/12+d)>D)d--;while(Math.round(y*Y+m*Y/12+d)<D)d++;return[y,m,d]}
+function syncYmd(){const v=P.map(p=>parseInt(toLat($('e-'+p).value),10)||0),same=v.every(x=>x===v[0])&&v[0]>0;const [y,m,d]=same?toYmd(v[0]):['','',''];[['yy',y],['mm',m],['dd',d]].forEach(([id,x])=>$(id).value=same&&x?dig(x):'')}
 function fillFromTime(){const d=spanDays();if(d===null)return;P.forEach(p=>{eachVals[p]=d;$('e-'+p).value=d?dig(d):''})}
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-cal]');if(!b)return;cal=b.dataset.cal;try{localStorage.setItem('qadaa-cal',cal)}catch(x){}render();fillFromTime();preview()});
 $('setForm').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>{try{e.target.select()}catch(x){}},0)});
 $('setForm').addEventListener('input',e=>{
   if(['yy','mm','dd'].includes(e.target.id))fillFromTime();
-  else if(e.target.id.startsWith('e-'))eachVals[e.target.id.slice(2)]=toLat(e.target.value);
+  else if(e.target.id.startsWith('e-')){eachVals[e.target.id.slice(2)]=toLat(e.target.value);syncYmd()}
   preview();
 });
 $('setForm').addEventListener('submit',e=>{
@@ -699,7 +704,7 @@ $('setForm').addEventListener('submit',e=>{
   setOpen=false;eachVals={};render();
   toast(L().setAllDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()});
 });
-const openSet=()=>{setOpen=!setOpen;eachVals={};render()}; // Set counts and the total both open and close the panel
+const openSet=()=>{setOpen=!setOpen;eachVals={};render();if(setOpen){syncYmd();preview()}}; // Set counts and the total both open and close the panel
 $('openSet').addEventListener('click',openSet);
 const closeModal=()=>{$('modal').hidden=true;$('resetBtn').focus()};
 $('resetBtn').addEventListener('click',()=>{$('modal').hidden=false;$('mNo').focus()});
@@ -729,26 +734,37 @@ function drawRanges(){const t=L(),today=todayStr();
   calcResult()}
 const CALI='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const dLoc=()=>lang==='ar'?'ar-EG':'en-GB';
-const dFmt=k=>{const[y,m,d]=k.split('-').map(Number);return new Intl.DateTimeFormat(dLoc(),{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(Date.UTC(y,m-1,d))};
+const kMs=k=>{const[y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const msK=ms=>new Date(ms).toISOString().slice(0,10);
+const isH=()=>cal==='h';
+const HL=()=>(lang==='ar'?'ar-EG':'en-GB')+'-u-ca-islamic-umalqura';
+const dFmt=k=>new Intl.DateTimeFormat(isH()?HL():dLoc(),{day:'numeric',month:isH()?'long':'short',year:'numeric',timeZone:'UTC'}).format(kMs(k));
+// Hijri (Umm al-Qura) helpers built on Intl: Gregorian key -> [year, month 0-11, day], and the Gregorian days of a Hijri month
+const hPF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+const hOf=k=>{const o={};hPF.formatToParts(kMs(k)).forEach(p=>o[p.type]=p.value);return[parseInt(o.year,10),+o.month-1,+o.day]};
+const hMc={};
+function hMonth(y,m){const id=y+'-'+m;if(hMc[id])return hMc[id];const est=Date.UTC(622,6,16)+((y-1)*354.36667+m*29.5306)*864e5,out=[];for(let i=-25;i<60;i++){const k=msK(est+i*864e5),[a,b]=hOf(k);if(a===y&&b===m)out.push(k);else if(out.length)break}return hMc[id]=out}
+const ymOf=k=>{if(isH()){const[y,m]=hOf(k);return[y,m]}const[y,m]=k.split('-').map(Number);return[y,m-1]};
+const monthDays=(y,m)=>isH()?hMonth(y,m):[...Array(new Date(y,m+1,0).getDate())].map((_,i)=>kOf(y,m,i+1));
 const kOf=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 // date picker popover: month and year dropdowns for jumping years back, then a day grid
 let dp=null;
 function dpClose(back){const el=$('dpop');if(el)el.remove();if(dp&&dp.btn){dp.btn.setAttribute('aria-expanded','false');if(back)dp.btn.focus({preventScroll:true})}dp=null;removeEventListener('scroll',dpPlace,true);removeEventListener('resize',dpPlace)}
 function dpPlace(){if(!dp)return;const el=$('dpop'),b=dp.btn.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,vw=innerWidth,vh=innerHeight;let top=b.bottom+6;if(top+h>vh-8&&b.top-h-6>8)top=b.top-h-6;let left=lang==='ar'?b.right-w:b.left;left=Math.max(12,Math.min(left,vw-w-12));el.style.top=top+'px';el.style.left=left+'px'}
 function dpOpen(btn){const row=btn.closest('.rng'),i=+row.dataset.i,k=btn.dataset.k,r=ranges[i];if(dp&&dp.btn===btn){dpClose(true);return}dpClose();
-  const cur=k==='f'?r.f:rEnd(r),other=k==='f'?rEnd(r):r.f,base=cur||other||todayStr(),[y,m]=base.split('-').map(Number);
-  dp={btn,i,k,y,m:m-1,min:k==='t'&&r.f?r.f:'',max:k==='f'&&rEnd(r)&&rEnd(r)<todayStr()?rEnd(r):todayStr()};
+  const cur=k==='f'?r.f:rEnd(r),other=k==='f'?rEnd(r):r.f,base=cur||other||todayStr(),[y,m]=ymOf(base);
+  dp={btn,i,k,y,m,min:k==='t'&&r.f?r.f:'',max:k==='f'&&rEnd(r)&&rEnd(r)<todayStr()?rEnd(r):todayStr()};
   const el=document.createElement('div');el.id='dpop';el.className='dpop';el.setAttribute('role','dialog');el.setAttribute('aria-label',k==='f'?L().fromLbl:L().toLbl);document.body.appendChild(el);
   btn.setAttribute('aria-expanded','true');dpDraw();dpPlace();addEventListener('scroll',dpPlace,true);addEventListener('resize',dpPlace);
   (el.querySelector('.dg [aria-pressed=true]')||el.querySelector('.dg .td')||el.querySelector('select')).focus({preventScroll:true})}
 function dpDraw(){const t=L(),el=$('dpop'),r=ranges[dp.i],sel=dp.k==='f'?r.f:rEnd(r),oth=dp.k==='f'?rEnd(r):r.f,today=todayStr(),loc=dLoc();
-  const ty=+today.slice(0,4),y0=Math.min(1950,dp.y),start=lang==='ar'?6:0,first=(new Date(dp.y,dp.m,1).getDay()-start+7)%7,n=new Date(dp.y,dp.m+1,0).getDate();
-  const mn=[...Array(12)].map((_,i)=>new Intl.DateTimeFormat(loc,{month:'long',timeZone:'UTC'}).format(Date.UTC(2020,i,15)));
+  const days=monthDays(dp.y,dp.m),n=days.length,ty=ymOf(today)[0],y0=Math.min(isH()?1370:1950,dp.y),start=lang==='ar'?6:0,first=(new Date(kMs(days[0])).getUTCDay()-start+7)%7;
+  const mn=isH()?[...Array(12)].map((_,i)=>new Intl.DateTimeFormat(HL(),{month:'long',timeZone:'UTC'}).format(kMs(hMonth(1445,i)[14]))):[...Array(12)].map((_,i)=>new Intl.DateTimeFormat(loc,{month:'long',timeZone:'UTC'}).format(Date.UTC(2020,i,15)));
   const wd=[...Array(7)].map((_,i)=>new Intl.DateTimeFormat(loc,{weekday:'narrow'}).format(new Date(2024,0,7+start+i)));
   const lo=[sel,oth].filter(Boolean).sort()[0],hi=[sel,oth].filter(Boolean).sort()[1];
-  const pm=kOf(dp.y,dp.m,1)<=(dp.min||'0000')||(dp.y<=y0&&dp.m===0),nm=kOf(dp.y,dp.m,n)>=dp.max;
+  const pm=days[0]<=(dp.min||'0000')||(dp.y<=y0&&dp.m===0),nm=days[n-1]>=dp.max;
   let g='';for(let i=0;i<first;i++)g+='<span></span>';
-  for(let d=1;d<=n;d++){const k=kOf(dp.y,dp.m,d),off=k>dp.max||(dp.min&&k<dp.min),inr=lo&&hi&&k>lo&&k<hi;g+=`<button type="button" data-d="${k}" class="${k===today?'td':''}${inr?' in':''}" aria-pressed="${k===sel}" ${off?'disabled':''} aria-label="${dFmt(k)}">${dig(d)}</button>`}
+  for(let d=1;d<=n;d++){const k=days[d-1],off=k>dp.max||(dp.min&&k<dp.min),inr=lo&&hi&&k>lo&&k<hi;g+=`<button type="button" data-d="${k}" class="${k===today?'td':''}${inr?' in':''}" aria-pressed="${k===sel}" ${off?'disabled':''} aria-label="${dFmt(k)}">${dig(d)}</button>`}
   const nav=(d,lbl,dis)=>`<button type="button" class="nav" data-nav="${d}" aria-label="${lbl}" ${dis?'disabled':''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d<0?'M10 3L5 8l5 5':'M6 3l5 5-5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   el.innerHTML=`<div class="dh">${nav(-1,t.prevM,pm)}<select data-sel="m" aria-label="${t.monthLbl}">${mn.map((x,i)=>`<option value="${i}" ${i===dp.m?'selected':''}>${x}</option>`).join('')}</select><select data-sel="y" aria-label="${t.yearLbl}">${[...Array(ty-y0+1)].map((_,i)=>ty-i).map(y=>`<option value="${y}" ${y===dp.y?'selected':''}>${dig(y)}</option>`).join('')}</select>${nav(1,t.nextM,nm)}</div><div class="dw">${wd.map(x=>`<span>${x}</span>`).join('')}</div><div class="dg">${g}</div><div class="df"><small>${sel?dFmt(sel):''}</small>${today<=dp.max&&!(dp.min&&today<dp.min)?`<button type="button" data-d="${today}">${t.todayWord}</button>`:''}</div>`}
 document.addEventListener('click',e=>{if(!dp)return;const el=$('dpop');if(el.contains(e.target)){const nb=e.target.closest('[data-nav]'),db=e.target.closest('[data-d]');
@@ -756,7 +772,7 @@ document.addEventListener('click',e=>{if(!dp)return;const el=$('dpop');if(el.con
     else if(db&&!db.disabled){const r=ranges[dp.i],i=dp.i,k=dp.k;r[k]=db.dataset.d;if(k==='t')r.now=false;keepRanges();dpClose();drawRanges();$('ranges').querySelector(`.rng[data-i="${i}"] .dbtn[data-k="${k}"]`)?.focus({preventScroll:true})}
     return}
   if(!e.target.closest('.dbtn'))dpClose()},true);
-document.addEventListener('change',e=>{if(!dp||!e.target.closest('#dpop'))return;const s=e.target.dataset.sel;if(s==='m')dp.m=+e.target.value;else dp.y=+e.target.value;const mx=dp.max.split('-').map(Number);if(kOf(dp.y,dp.m,1)>dp.max){dp.y=mx[0];dp.m=mx[1]-1}dpDraw();$('dpop').querySelector(`[data-sel="${s}"]`).focus()});
+document.addEventListener('change',e=>{if(!dp||!e.target.closest('#dpop'))return;const s=e.target.dataset.sel;if(s==='m')dp.m=+e.target.value;else dp.y=+e.target.value;if(monthDays(dp.y,dp.m)[0]>dp.max){[dp.y,dp.m]=ymOf(dp.max)}dpDraw();$('dpop').querySelector(`[data-sel="${s}"]`).focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dp){e.stopPropagation();dpClose(true)}},true);
 const rIv=r=>{const a=dnum(r.f),b=dnum(rEnd(r));return a!==null&&b!==null&&b>=a?[a,b]:null};
 function rInfo(r,i){const t=L(),v=rIv(r);if(!r.f&&!rEnd(r))return '';if(!v)return `<em class="bad">${dnum(r.f)===null||dnum(rEnd(r))===null?t.calcBad:t.calcBack}</em>`;
@@ -775,6 +791,7 @@ $('ranges').addEventListener('click',e=>{const d=e.target.closest('.dbtn');if(d)
 $('addRng').addEventListener('click',()=>{ranges.push({f:'',t:'',now:false});keepRanges();drawRanges();$('ranges').querySelector('.rng:last-child .dbtn')?.focus()});
 const toggleCalc=v=>{calcOpen=v===undefined?!calcOpen:v;dpClose();if(calcOpen)setOpen=false;render()};
 $('openCalc').addEventListener('click',()=>toggleCalc());
+$('calcCal').addEventListener('click',e=>{const b=e.target.closest('button[data-cal]');if(!b||b.dataset.cal===cal)return;dpClose();cal=b.dataset.cal;try{localStorage.setItem('qadaa-cal',cal)}catch(x){}render()});
 $('closeCalc').addEventListener('click',()=>{toggleCalc(false);$('openCalc').focus({preventScroll:true})});
 $('calcUse').addEventListener('click',()=>{const d=calcDays();if(!d||!col)return;dpClose();const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:d,done:st[p].done};save(p)});const sy=scrollY;calcOpen=false;render();scrollTo(scrollX,sy);$('openCalc').focus({preventScroll:true});toast(L().calcSaved(fmt(d)),()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()})});
 {const _r1=render;render=function(){_r1();$('calc').hidden=!calcOpen;$('openCalc').setAttribute('aria-expanded',calcOpen);if(setOpen)calcOpen=false,$('calc').hidden=true;if(calcOpen)drawRanges()}}
