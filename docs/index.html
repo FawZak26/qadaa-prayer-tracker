@@ -603,7 +603,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14pt33';
+const BUILD='2026-12-14pt33b';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1077,7 +1077,7 @@ loadCities().then(j=>{window.__cities=j||{};
   drawTimes()});
 /* ---------- test mode (dev copy only): jump the clock to any prayer. Only the clock is simulated; counts are untouched. ---------- */
 // on in the dev copy (dev.qadaa-prayer-tracker.pages.dev) and when testing locally; never on the live site
-var TEST={on:/^dev\./.test(location.hostname)||location.hostname==='localhost'||location.protocol==='file:',off:0};
+var TEST={on:/^dev\d*\./.test(location.hostname)||location.hostname==='localhost'||location.protocol==='file:',off:0};
 const DEMO={fajr:5*60+10,sunrise:6*60+40,dhuhr:11*60+50,asr:14*60+40,maghrib:16*60+58,isha:18*60+22}; // made-up times when no city is picked
 function simNow(){return new Date(Date.now()+TEST.off*60000)}
 function simTo(p){const n=nowIn(),src=loc&&times?times.days[n.date]:DEMO,t0=src&&src[p];if(t0==null)return;TEST.off+=Math.round(t0+10-n.m);simRedraw()}
