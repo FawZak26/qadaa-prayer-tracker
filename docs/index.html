@@ -377,7 +377,30 @@ body:has(.testbar){padding-bottom:90px}
 .locmsg{margin:0;font-size:14px;color:light-dark(#a3271b,#ff9c8f)}
 .themebtn{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .themebtn svg{width:18px;height:18px}
-@media(max-width:520px){.sky{border-start-end-radius:0;border-end-start-radius:16px}.card.isnext{margin-top:36px}.card.isnext:first-child{margin-top:0}.card.isnext .sky{border-end-start-radius:16px}.skt{font-size:15px}</style>
+@media(max-width:520px){.sky{border-start-end-radius:0;border-end-start-radius:16px}.card.isnext{margin-top:36px}.card.isnext:first-child{margin-top:0}.card.isnext .sky{border-end-start-radius:16px}.skt{font-size:15px}
+/* phones */
+@media(max-width:520px){
+ header.wrap{gap:10px}
+ .acct{flex-wrap:nowrap;width:100%;gap:6px}
+ #locBtn{flex:1 1 auto;min-width:0;justify-content:flex-start}
+ #locTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ #themeBtn span,#lang span{display:none}
+ #themeBtn,#lang{width:40px;padding:0;flex:none}
+ #hdrIn,#signout{flex:none;padding:0 12px}
+ .actrow{gap:10px}
+ .actrow .actbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+ .actrow .actbtns button{padding:0 6px;font-size:14px;min-height:44px;justify-content:center;white-space:nowrap}
+ .calcbtn svg{display:none}
+ .nowline{width:100%;justify-content:space-between;padding:8px 14px}
+ .card .body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-content:start;gap:8px;padding:12px}
+ .card .body>.numrow,.card .body>.done{grid-column:1/-1}
+ .card .body .pray,.card .body .missbtn{min-height:42px;padding:0 6px}
+ .grid{padding-top:0}
+ .card.isnext:first-child{margin-top:36px}
+ .today{margin-bottom:12px}
+}
+@media(max-width:380px){#hdrIn span{display:none}#hdrIn{width:40px;padding:0}}
+</style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
 try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;
@@ -495,7 +518,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-14pt29';
+const BUILD='2026-12-14pt30';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -554,7 +577,7 @@ var render=function(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t[el.dataset.ph]);
-  $('langTxt').textContent=t.lang;
+  $('langTxt').textContent=t.lang;$('lang').setAttribute('aria-label',t.lang);$('hdrIn').setAttribute('aria-label',t.signInShort);
   const tot=P.reduce((a,p)=>a+(+st[p].remaining||0),0),done=P.reduce((a,p)=>a+(+st[p].done||0),0);
   $('total').textContent=loaded?fmt(tot):'–';
   $('strip').innerHTML=P.map(p=>`<i style="width:${tot?st[p].remaining/tot*100:0}%;background:linear-gradient(90deg,${SKY[p][0]},${SKY[p][1]})"></i>`).join('');
