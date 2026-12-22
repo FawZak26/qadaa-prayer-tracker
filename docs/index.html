@@ -685,6 +685,21 @@ html{scrollbar-gutter:stable}
 .modal .box{animation:phbox .28s cubic-bezier(.2,.9,.3,1.1)}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal,.modal .box{animation:none!important}}
+
+/* desktop: the undo message gets the phone's look and 2-second timer line, rising from the bottom */
+@media(min-width:621px){
+.toast{bottom:22px;z-index:45;min-height:42px;padding:4px 5px 4px 12px;gap:9px;overflow:hidden;border-radius:13px;font-size:13.5px;font-weight:600;line-height:1.3;background:light-dark(#1b1f3d,#2b3161);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;transform:translateY(70px) scale(.94);transition:transform .22s ease-in,opacity .2s,visibility 0s .22s}
+[dir=rtl] .toast{padding:4px 12px 4px 5px}
+.toast.on{opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.35,.4,1),opacity .18s}
+.toast:has(#undo:not([hidden]))::before{content:"";flex:none;width:19px;height:19px;border-radius:50%;background:#43c98d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308251a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+.toast.on:has(#undo:not([hidden]))::before{animation:phpop .45s .1s backwards}
+.toast::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:#5fe0a6;transform-origin:left}
+[dir=rtl] .toast::after{transform-origin:right}
+.toast.on::after{animation:phtime 2s linear forwards}
+.toast button{min-height:32px;padding:0 12px;border:0;border-radius:9px;font-size:13.5px;background:rgba(255,255,255,.15);color:#fff;font-weight:700}
+.toast button:hover{background:rgba(255,255,255,.24)}
+}
+@media(min-width:621px) and (prefers-reduced-motion:reduce){.toast,.toast::before,.toast::after{animation:none!important;transition:none!important}}
 </style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
@@ -812,7 +827,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22p8';
+const BUILD='2026-12-22w7';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -906,8 +921,8 @@ const histUi=()=>{$('phUndo').disabled=!hist.length&&!goalProg().done}; // after
 function toast(msg,undo){
   if(undo){hist.push(undo);if(hist.length>50)hist.shift()}histUi();
   $('toastMsg').textContent=msg;undoFn=undo||null;$('undo').hidden=!undo;
-  if(mqP.matches){$('toast').classList.remove('on');void $('toast').offsetWidth} // phones: replay the entrance for a new message
-  $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),mqP.matches?2000:6000);
+  {$('toast').classList.remove('on');void $('toast').offsetWidth} // phones: replay the entrance for a new message
+  $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),2000);
 }
 
 // A day's record: applied[p] = qadaa of prayer p made up that day; n = full rounds (one of each of the 5).
