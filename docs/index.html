@@ -602,10 +602,9 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  header.wrap>div:first-child,.menubtn{transition:opacity .2s}
  html.menu-open header.wrap>div:first-child,html.menu-open .menubtn{opacity:.18}
  .dpop{box-shadow:0 0 0 200vmax rgba(3,4,12,.78)}
- /* undo message: slides down from under the header, with a line that shows the time left */
- .toast{top:calc(var(--hdrH,66px) + 8px);bottom:auto;z-index:45;max-width:calc(100% - 24px);min-height:54px;padding:6px 7px 6px 14px;gap:10px;overflow:hidden;border-radius:17px;font-size:15px;font-weight:600;line-height:1.3;background:light-dark(#1b1f3d,#2b3161);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;transform:translateY(-22px) scale(.94);transition:transform .22s ease-in,opacity .2s,visibility 0s .22s}
+ /* undo message: slides down from the top edge, over the header, with a line that shows the time left */
+ .toast{top:calc(env(safe-area-inset-top) + 5px);bottom:auto;z-index:45;max-width:calc(100% - 24px);min-height:54px;padding:6px 7px 6px 14px;gap:10px;overflow:hidden;border-radius:17px;font-size:15px;font-weight:600;line-height:1.3;background:light-dark(#1b1f3d,#2b3161);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;transform:translateY(-70px) scale(.94);transition:transform .22s ease-in,opacity .2s,visibility 0s .22s}
  [dir=rtl] .toast{padding:6px 14px 6px 7px}
- html.lock .toast{top:calc(env(safe-area-inset-top) + 10px)}
  .toast.on{opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.35,.4,1),opacity .18s}
  .toast:has(#undo:not([hidden]))::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#43c98d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308251a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
  .toast.on:has(#undo:not([hidden]))::before{animation:phpop .45s .1s backwards}
@@ -792,7 +791,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22p6';
+const BUILD='2026-12-22p7';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
