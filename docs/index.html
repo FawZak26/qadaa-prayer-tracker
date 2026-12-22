@@ -470,7 +470,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  body:has(.testbar:not(.min)){padding-bottom:calc(var(--botH,72px) + 90px)}
  .testbar{bottom:calc(var(--botH,72px) + 8px)}
  .toast{bottom:calc(var(--botH,72px) + 10px);z-index:26}
- .modal{z-index:40}
+ .modal{z-index:40}#crModal,#qModal{z-index:42}
  .goal{flex-wrap:wrap;gap:6px 8px;max-width:none}
  .goal>span:first-child,.goal .unit{white-space:nowrap}
  .goal{gap:6px 6px!important}
@@ -836,7 +836,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22p10';
+const BUILD='2026-12-23p1';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -927,8 +927,11 @@ var render=function(){
 // Undo steps of this visit, newest last (the phone Home screen has its own Undo button).
 const hist=[];
 const histUi=()=>{$('phUndo').disabled=!hist.length&&!goalProg().done}; // after a reload, Undo can still take back today's goal
-function toast(msg,undo){
+// big: true for changes to all counts at once, false for small confirmations, left out for notices such as a failed sync.
+// Only the big ones and the notices show; every change still goes into hist, for the Undo button on the phone Home screen.
+function toast(msg,undo,big){
   if(undo){hist.push(undo);if(hist.length>50)hist.shift()}histUi();
+  if(!big&&(undo||big===false)){undoFn=null;$('toast').classList.remove('on');return}
   $('toastMsg').textContent=msg;undoFn=undo||null;$('undo').hidden=!undo;
   {$('toast').classList.remove('on');void $('toast').offsetWidth} // phones: replay the entrance for a new message
   $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),2000);
@@ -947,7 +950,7 @@ function change(p,dRem,dDone,msg,tdD){
   st[p]={remaining:Math.max(0,before.remaining+dRem),done:Math.max(0,before.done+dDone)};
   if(tdD){const td=tdy();td.applied[p]=Math.max(0,(+td.applied[p]||0)+tdD);settings={...settings,today:td}}
   save();render();const n=$('n-'+p);if(n)n.classList.add('pop');
-  toast(msg,()=>{st[p]=before;settings=sb;save();render();toast(L().saved)});
+  toast(msg,()=>{st[p]=before;settings=sb;save();render();toast(L().saved,null,false)});
 }
 
 function saveSettings(){save()}
@@ -970,7 +973,7 @@ $('allUndo').addEventListener('click',()=>{
   save();render();toast(L().allUndone,()=>{P.forEach(p=>st[p]=before[p]);settings=sb;save();render()});
 });
 $('goalBtn').addEventListener('click',()=>{const g=goalN();if(goalProg().done)setDay(todayStr(),0,{msg:L().goalUndone});else setDay(todayStr(),g,{up:true,msg:L().goalMarked(fmt(g))})});
-document.querySelectorAll('.seg[data-t-aria=goalLbl]').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button[data-goal]');if(!b||!col)return;const g=+b.dataset.goal,g0=goalN();if(g===g0)return;hist.push(()=>{settings={...settings,goal:g0};saveSettings();render()});settings={...settings,goal:g};saveSettings();render();toast(L().goalSet(fmt(g)))}));
+document.querySelectorAll('.seg[data-t-aria=goalLbl]').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button[data-goal]');if(!b||!col)return;const g=+b.dataset.goal,g0=goalN();if(g===g0)return;hist.push(()=>{settings={...settings,goal:g0};saveSettings();render()});settings={...settings,goal:g};saveSettings();render();toast(L().goalSet(fmt(g)),null,false)}));
 
 let calM=null,calSel=null;
 const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1006,7 +1009,7 @@ function clearDays(){
   Object.keys(days).forEach(k=>{const a=k===td.date?td.applied:(days[k].applied||{});P.forEach(p=>tot[p]=(tot[p]||0)+(+a[p]||0))});
   P.forEach(p=>{before[p]={...st[p]};const d=Math.min(tot[p]||0,st[p].done);if(d>0)st[p]={remaining:st[p].remaining+d,done:st[p].done-d}});
   settings={...settings,days:{},today:{date:todayStr(),n:0,applied:{}}};save();render();
-  toast(L().calCleared,()=>{P.forEach(p=>st[p]=before[p]);settings=sb;save();render()});
+  toast(L().calCleared,()=>{P.forEach(p=>st[p]=before[p]);settings=sb;save();render()},true);
 }
 function openCal(){const n=new Date();calM=new Date(n.getFullYear(),n.getMonth(),1);calSel=todayStr();$('calModal').hidden=false;drawCal();$('calClose').focus()}
 const closeCal=()=>{$('calModal').hidden=true;$('calBtn').focus()};
@@ -1084,7 +1087,7 @@ $('qNo').addEventListener('click',qClose);
 $('qModal').addEventListener('click',e=>{if(e.target.id==='qModal')qClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('qModal').hidden)qClose()});
 $('qYes').addEventListener('click',()=>{const f=qFn;qClose();if(f)f()});
-$('setClr').addEventListener('click',e=>ask('clrSetQ','clrSetP','clrYes',()=>{if(!col)return;const sy=scrollY,before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:0,done:st[p].done};save(p)});['yy','mm','dd'].forEach(id=>$(id).value='');eachVals={};P.forEach(p=>eachVals[p]='');render();toTop(sy);toast(L().clrSetDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});eachVals={};render();syncYmd();preview()})},e.currentTarget));
+$('setClr').addEventListener('click',e=>ask('clrSetQ','clrSetP','clrYes',()=>{if(!col)return;const sy=scrollY,before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:0,done:st[p].done};save(p)});['yy','mm','dd'].forEach(id=>$(id).value='');eachVals={};P.forEach(p=>eachVals[p]='');render();toTop(sy);toast(L().clrSetDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});eachVals={};render();syncYmd();preview()},true)},e.currentTarget));
 $('calcClr').addEventListener('click',e=>ask('clrCalcQ','clrCalcP','clrYes',()=>{dpClose();ranges=[{f:'',t:'',now:false}];keepRanges();drawRanges()},e.currentTarget));
 // no scrolling the page behind any pop-up or the menu
 function syncLock(){document.documentElement.classList.toggle('lock',[...document.querySelectorAll('.modal')].some(m=>!m.hidden)||document.documentElement.classList.contains('menu-open'))}
@@ -1111,7 +1114,7 @@ $('setForm').addEventListener('submit',e=>{
   e.preventDefault();const o=counts();if(!o||!col)return;
   const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:o[p],done:st[p].done};save(p)});
   const sy=scrollY;setOpen=false;eachVals={};render();toTop(sy);
-  toast(L().setAllDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()});
+  toast(L().setAllDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()},true);
 });
 const toPanel=id=>{const el=$(id),r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.55)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 const openSet=()=>{setOpen=!setOpen;eachVals={};render();if(setOpen){syncYmd();preview();toPanel('setup')}}; // Set counts and the total both open and close the panel
@@ -1126,7 +1129,7 @@ $('mYes').addEventListener('click',()=>{
   const before={},sb={...settings};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:0,done:0}});
   settings={...settings,days:{},today:{date:todayStr(),n:0,applied:{}}};save();
   const sy=scrollY;setOpen=false;render();toTop(sy);
-  toast(L().resetDone,()=>{P.forEach(p=>{st[p]=before[p]});settings=sb;save();render()});
+  toast(L().resetDone,()=>{P.forEach(p=>{st[p]=before[p]});settings=sb;save();render()},true);
 });
 $('total').addEventListener('click',openSet);
 $('closeSet').addEventListener('click',()=>{setOpen=false;render()});
@@ -1203,7 +1206,7 @@ const toggleCalc=v=>{calcOpen=v===undefined?!calcOpen:v;dpClose();if(calcOpen)se
 $('openCalc').addEventListener('click',()=>toggleCalc());
 $('calcCal').addEventListener('click',e=>{const b=e.target.closest('button[data-cal]');if(!b||b.dataset.cal===cal)return;dpClose();cal=b.dataset.cal;try{localStorage.setItem('qadaa-cal',cal)}catch(x){}render()});
 $('closeCalc').addEventListener('click',()=>{toggleCalc(false);$('openCalc').focus({preventScroll:true})});
-$('calcUse').addEventListener('click',()=>{const d=calcDays();if(!d||!col)return;dpClose();const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:d,done:st[p].done};save(p)});const sy=scrollY;calcOpen=false;render();$('openCalc').focus({preventScroll:true});toTop(sy);toast(L().calcSaved(fmt(d)),()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()})});
+$('calcUse').addEventListener('click',()=>{const d=calcDays();if(!d||!col)return;dpClose();const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:d,done:st[p].done};save(p)});const sy=scrollY;calcOpen=false;render();$('openCalc').focus({preventScroll:true});toTop(sy);toast(L().calcSaved(fmt(d)),()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()},true)});
 {const _r1=render;render=function(){_r1();$('calc').hidden=!calcOpen;$('openCalc').setAttribute('aria-expanded',calcOpen);if(setOpen)calcOpen=false,$('calc').hidden=true;if(calcOpen)drawRanges()}}
 
 // typed digits follow the page language (Arabic-Indic in Arabic)
