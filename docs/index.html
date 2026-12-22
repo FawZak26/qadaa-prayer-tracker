@@ -491,6 +491,8 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 .phonly{display:none!important}
 @media(max-width:620px){
  .phonly{display:block!important}
+ html.lift .total,html.lift main.band>.wrap{transform:translateY(calc(-1*var(--lift,0px)))}
+ html.settle .total,html.settle main.band>.wrap{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
  html{--pg:color-mix(in srgb,var(--p1) 16%,var(--bg));--panel:color-mix(in srgb,light-dark(#ffffff,#15183a) 80%,transparent);--line:color-mix(in srgb,var(--ink) 15%,transparent);--mute:color-mix(in srgb,var(--ink) 74%,transparent);background:var(--pg)}
  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--stars),linear-gradient(180deg,color-mix(in srgb,var(--p1) 62%,var(--bg)) 0,color-mix(in srgb,var(--p2) 42%,var(--bg)) 46%,var(--pg) 100%)}
  html[data-period=isha]{--pg:color-mix(in srgb,var(--p2) 22%,var(--bg))}
@@ -810,7 +812,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22w6';
+const BUILD='2026-12-22p8';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1469,7 +1471,28 @@ $('signout').addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&tokenOk())sync(false)});
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{apply(JSON.parse(e.newValue));render()}catch(x){}}});
 /* ---------- phones: Home screen and bottom tabs ---------- */
-const PH={edit:null,back:'home'};
+const PH={edit:null,back:'home',lift:0};
+// iPhone keyboard: Safari pushes the whole page up when a number box low on the screen gets focus, and on a page too short
+// to scroll it can stay pushed up (an empty gap at the bottom) after the keyboard closes. So before a count opens for typing,
+// slide its row into the top part of the screen, where the keyboard never covers it, and slide it back afterwards.
+function phLift(el){
+  const R=document.documentElement,b=el.getBoundingClientRect().bottom+PH.lift;
+  PH.lift=Math.max(0,Math.round(b-innerHeight*.4));R.style.setProperty('--lift',PH.lift+'px');R.classList.remove('settle');R.classList.toggle('lift',PH.lift>0);
+}
+function phSettle(){
+  const R=document.documentElement;
+  if(PH.lift){PH.lift=0;R.classList.add('settle');R.classList.remove('lift');setTimeout(()=>{if(!PH.lift)R.classList.remove('settle')},320)}
+  [60,400].forEach(ms=>setTimeout(phUnstick,ms));
+}
+const typing=()=>{const a=document.activeElement;return !!a&&a.matches('input:not([type=checkbox]),select,textarea')};
+// A tiny scroll there and back makes Safari put the page and the pinned bars where they belong.
+function phUnstick(){
+  if(!mqP.matches||typing())return;
+  const B=document.body,h=document.documentElement,y=Math.max(0,Math.min(scrollY,h.scrollHeight-innerHeight));
+  B.style.minHeight=h.scrollHeight+2+'px';scrollTo(0,y+1);void B.offsetHeight;B.style.minHeight='';scrollTo(0,y);
+}
+document.addEventListener('click',e=>{if(!mqP.matches)return;const b=e.target.closest('#ph [data-ph-act=edit],#grid [data-act=edit]');if(b&&!b.disabled)phLift(b.closest('.phrow,.card'))},true);
+document.addEventListener('focusout',e=>{if(mqP.matches&&e.target.matches('input:not([type=checkbox])'))setTimeout(()=>{if(!typing())phSettle()},180)});
 const tabNow=()=>document.documentElement.dataset.tab;
 const CK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // sun height (or the moon) for each prayer, drawn small behind the next prayer panel
@@ -1490,6 +1513,7 @@ function phRow(p,td,g){
   return `<form class="phrow" data-p="${p}"><em style="background:linear-gradient(135deg,${SKY[p][0]},${SKY[p][1]})"></em><span class="phname"><b>${t[p]}</b><small>${tm}</small></span>${num}${btn}</form>`;
 }
 function phRender(force){
+  if(PH.lift&&!PH.edit&&!editing)phSettle();
   if(!force&&PH.edit&&$('ph-in'))return; // don't lose a number being typed
   const t=L(),td=tdy().applied,g=goalN(),gp=goalProg(),tot=P.reduce((a,p)=>a+st[p].remaining,0),dn=P.reduce((a,p)=>a+st[p].done,0),raw=tot+dn?dn/(tot+dn)*100:0,pct=Math.floor(raw),was=PH.a,fresh=was&&was.day===todayStr();
   $('ph').innerHTML=`<div id="phNext">${phNextHtml()}</div>
