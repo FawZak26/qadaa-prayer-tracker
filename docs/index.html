@@ -662,6 +662,7 @@ main.band{padding-top:0}
 .num{font-size:clamp(36px,3.4vw,46px)}
 .card .pray,.card .missbtn{min-height:40px;padding-top:6px;padding-bottom:6px}
 footer.band{padding-top:16px}
+.footlinks{color:var(--mute)}.foot summary{cursor:pointer}
 }
 </style>
 <script>
@@ -749,12 +750,11 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 <footer class="band foot" style="padding-top:0">
   <div class="wrap">
     <details>
-      <summary data-t="howH">How it works</summary>
+      <summary><span data-t="howH">How it works</span><span class="footlinks"> · <a href="privacy.html" data-t="privacy">Privacy policy</a> · <a href="terms.html" data-t="terms">Terms of use</a></span></summary>
       <p data-t="how3">Set a daily goal of 1 or 2. When you finish it, press the goal button and every prayer goes down by that number. “Prayed one qadaa of all 5” lowers all five prayers by one.</p>
       <p data-t="how1">Each of the five daily prayers has its own counter. When you pray an extra prayer to make up a missed one, press “Prayed a qadaa” on that prayer and its count goes down by one. If you miss another, press “+1 missed”. Tap any number to type a new value. Use − and + beside “made up so far” to correct that tally.</p>
       <p data-t="how2">x</p>
     </details>
-    <p><a href="privacy.html" data-t="privacy">Privacy policy</a> · <a href="terms.html" data-t="terms">Terms of use</a></p>
   </div>
 </footer>
 
@@ -791,7 +791,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22p7';
+const BUILD='2026-12-22w4';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
