@@ -527,12 +527,12 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  .phgoal .seg button{min-width:42px;min-height:40px;padding:0;color:var(--ink)}.phgoal .seg button[aria-checked=true]{color:#fff}
  .phrow{position:relative;isolation:isolate;flex:1 1 46px;display:flex;align-items:center;gap:11px;min-height:46px;padding:0 9px 0 13px;border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);border-radius:14px}
  [dir=rtl] .phrow{padding:0 13px 0 9px}
- /* each row carries a very soft tint of its prayer's sky */
- .phsky{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:13px;opacity:.36}
+ /* each row carries a soft version of its prayer's sky */
+ .phsky{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:13px;opacity:.58}
  .phsky::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,30,.3),rgba(8,10,30,.12) 45%,rgba(8,10,30,.3))}
  .phsky.stars::after{content:"";position:absolute;inset:0;opacity:.6;background:radial-gradient(1.2px 1.2px at 32% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 38% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 58% 24%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 54% 74%,#fff 50%,transparent)}
- .phsky .phorb{z-index:0;inset-inline-start:43%;width:44px;height:44px;opacity:.24;filter:blur(1.2px)}
- :root[data-theme=light] .phsky{opacity:.24}:root[data-theme=light] .phsky.stars{opacity:.18}:root[data-theme=light] .phsky::before{display:none}:root[data-theme=light] .phsky .phorb{opacity:.6}
+ .phsky .phorb{z-index:0;inset-inline-start:43%;width:44px;height:44px;opacity:.42;filter:blur(1.2px)}
+ :root[data-theme=light] .phsky{opacity:.4}:root[data-theme=light] .phsky.stars{opacity:.3}:root[data-theme=light] .phsky::before{display:none}:root[data-theme=light] .phsky .phorb{opacity:.75}
 
  .phname{flex:1;display:grid;line-height:1.25}.phname b{font-size:16.5px;font-weight:600}.phname small{font-size:13px;color:color-mix(in srgb,var(--ink) 88%,transparent)}.phname small:empty{display:none}
  :root[data-theme=dark] .phname{text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -836,7 +836,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p1';
+const BUILD='2026-12-23p2';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
