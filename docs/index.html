@@ -475,46 +475,133 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  #phDate{order:-1;margin:0}
  html:not([data-tab=prayers]) .total,html:not([data-tab=prayers]) #today,html:not([data-tab=prayers]) #grid,html:not([data-tab=home]) #ph,html:not([data-tab=home]) .phact{display:none!important}
  body>.band:first-of-type{padding-bottom:0}
- .total{margin:12px 0 14px;gap:10px}.total .big{font-size:46px}
- .total .actrow .actbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+
+
  .today{background:none;border:0;padding:0}
  .allgrp{position:static;padding:0}.allgrp::before{display:none}
- #ph{padding-top:10px}
- .phnext{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;text-align:start;padding:15px 18px;border:0;border-radius:20px;color:#fff;background:linear-gradient(150deg,var(--c2,#1d2257),var(--c,#4048b0))}
- .phn1{display:grid;gap:3px;font-size:14.5px}.phn1 small{font-size:12.5px;font-weight:700}.phn1 b{font-size:26px;line-height:1.2}
- .phn1 b:only-child{font-size:16px}
- .phalt{font-size:25px;font-weight:700;line-height:1.3;white-space:nowrap}
- .phtot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 2px}
- .phtot>button{background:none;border:0;padding:0;text-align:start;white-space:nowrap}.phtot>button b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
- .phtot span,.phtot small{color:var(--mute);font-size:13.5px}.phtot>div{flex:0 1 120px;text-align:end}
- .phbar{height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--ink) 13%,transparent)}.phbar i{display:block;height:100%;background:light-dark(#1f9a55,#5fe0a6)}
- .phcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:0 14px}
- .phhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
- .phhead h2{margin:0;font-size:17px;line-height:1.3;font-family:inherit}.phhead small{font-size:13.5px;font-weight:600;color:light-dark(#17753f,#5fe0a6)}
+ #ph{padding:8px 0 0}
+ .phnext{flex:none;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;padding:9px 16px;border:0;border-radius:16px;color:#fff;background:linear-gradient(150deg,var(--c2,#1d2257),var(--c,#4048b0))}
+ .phn1{display:grid;gap:1px;line-height:1.35}.phn1 small{font-size:13px}.phn1 b{font-size:18px;white-space:nowrap}.phn1 b i{font-style:normal;font-weight:500;font-size:15px;margin-inline-start:5px}.phn2{text-align:end}.phn2 b{font-variant-numeric:tabular-nums}
+ .phn1 b:only-child{font-size:15px;white-space:normal}
+
+ .phtot{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 14px;padding:9px 2px 11px}
+ .phtot>button{background:none;border:0;padding:0;min-height:0;text-align:start;white-space:nowrap}.phtot>button b{font-size:23px;line-height:1.25;font-variant-numeric:tabular-nums}
+ .phtot span,.phtot small{color:var(--mute);font-size:13.5px}
+ .phbar{flex:1 1 100%;height:10px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--ink) 13%,transparent)}.phbar i{display:block;height:100%;min-width:4px;border-radius:5px;background:light-dark(#1f9a55,#5fe0a6);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+ .phcard{flex:1 1 auto;display:flex;flex-direction:column;max-height:410px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 12px}
+ .phhead{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+ .phhead h2{margin:0;font-size:16px;line-height:1.3;font-family:inherit}.phhead small{display:block;font-size:13px;line-height:1.3;font-weight:600;color:light-dark(#17753f,#5fe0a6)}
  .phgoal{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);white-space:nowrap}
  .phgoal .seg button{min-width:42px;min-height:40px;padding:0;color:var(--ink)}.phgoal .seg button[aria-checked=true]{color:#fff}
- .phrow{display:flex;align-items:center;gap:11px;min-height:59px;border-top:1px solid var(--line)}
- .phrow em{flex:none;width:32px;height:32px;border-radius:10px}
- .phname{flex:1;display:grid;line-height:1.3}.phname b{font-size:16px;font-weight:600}.phname small{font-size:13px;color:var(--mute)}.phname small:empty{display:none}
- .phnum,#ph-in{flex:none;font:inherit;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);min-height:44px;min-width:66px;border-radius:11px;padding:0 10px;text-align:center}
+ .phrow{flex:1 1 48px;display:flex;align-items:center;gap:11px;min-height:48px;border-top:1px solid var(--line)}
+ .phrow em{flex:none;width:28px;height:28px;border-radius:9px}
+ .phname{flex:1;display:grid;line-height:1.25}.phname b{font-size:15.5px;font-weight:600}.phname small{font-size:12.5px;color:var(--mute)}.phname small:empty{display:none}
+ .phnum,#ph-in{flex:none;font:inherit;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);min-height:40px;min-width:62px;border-radius:11px;padding:0 10px;text-align:center}
  .phnum{border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent)}
  #ph-in{width:96px;border:2px solid var(--pri);background:var(--bg);outline:none}
- .phck{flex:none;width:46px;height:44px;padding:0;border:0;border-radius:12px;display:grid;place-content:center;justify-items:center;background:light-dark(#d9f2e4,#1b3038);color:light-dark(#17753f,#5fe0a6)}
+ .phck{position:relative;flex:none;width:46px;height:40px;min-height:0;padding:0;border:0;border-radius:12px;display:grid;place-content:center;justify-items:center;background:light-dark(#d9f2e4,#1b3038);color:light-dark(#17753f,#5fe0a6)}
  .phck i{font-style:normal;font-size:11px;font-weight:700;line-height:1}.phck:has(i) svg{width:16px;height:16px}
  .phck.on{background:light-dark(#1f8a4c,#43c98d);color:light-dark(#fff,#08251a)}.phck.save{background:var(--pri);color:#fff}
  #phBar{position:fixed;inset-inline:0;bottom:0;z-index:24}
- html[data-tab=home] .foot{margin-top:26px}
- .phact{display:flex;gap:8px;padding:18px max(4vw,16px) 10px;background:linear-gradient(to top,var(--bg) 60%,transparent);pointer-events:none}.phact button{pointer-events:auto}
- #phGoal{flex:1;min-height:52px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;color:#fff;background:linear-gradient(100deg,#1b74d0,#3f5fe0)}
+ .foot{display:none}
+ .phact{display:flex;gap:8px;padding:10px max(4vw,16px)}
+ #phGoal{flex:1;min-height:48px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;color:#fff;background:linear-gradient(100deg,#1b74d0,#3f5fe0)}
  #phGoal span{display:grid;line-height:1.25;text-align:start}#phGoal b{font-weight:700}#phGoal small{font-size:12.5px}
  #phGoal.done{background:#1c7a45}#phGoal:disabled,#phUndo:disabled{opacity:1;background:var(--panel);color:var(--mute);border:1px solid var(--line)}
- #phUndo{flex:none;width:52px;min-height:52px;padding:0;display:grid;place-items:center;border-radius:16px}#phUndo:disabled svg{opacity:.5}
+ #phUndo{flex:none;width:50px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:16px}#phUndo:disabled svg{opacity:.5}
  [dir=rtl] #phUndo svg{transform:scaleX(-1)}
- .phtabs{display:flex;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);background:var(--panel);border-top:1px solid var(--line)}
- .phtabs button{flex:1;display:grid;justify-items:center;gap:2px;min-height:50px;padding:5px 2px;border:0;background:none;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mute)}
+ .phtabs{display:flex;padding:4px 6px calc(env(safe-area-inset-bottom) + 4px);background:var(--panel);border-top:1px solid var(--line)}
+ .phtabs button{flex:1;display:grid;justify-items:center;gap:1px;min-height:46px;padding:3px 2px;border:0;background:none;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mute)}
  .phtabs button[aria-current]{color:var(--acc)}
- .card.isnext:first-child{margin-top:40px}
+ 
+ /* every screen fits the space between the header and the bottom bar; it only scrolls when there is more to show */
+ html{--free:calc(100svh - var(--hdrH,66px) - var(--botH,120px))}
+ body{padding-bottom:var(--botH,120px)}
+ body>.band:first-of-type{padding-top:0}main.band{padding-bottom:0}
+ header.wrap{padding-top:calc(env(safe-area-inset-top) + 7px);padding-bottom:7px}
+ .menubtn{width:44px;height:44px}
+ h1{font-size:20px}
+ html[data-tab=home] #ph{display:flex!important;flex-direction:column;min-height:var(--free)}
+ /* Prayers: five compact cards */
+ html[data-tab=prayers] body>.band:first-of-type,html[data-tab=prayers] main.band{min-height:0}
+ .total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;height:58px}
+ .total>div:first-child{flex:1}.total>div:last-child{flex:none}
+ .total .big{font-size:23px;line-height:1.15;font-family:inherit}.total .lbl{font-size:12px;line-height:1.25}
+ .total .actrow{margin:0}.total .actrow .actbtns{display:flex;gap:7px;width:auto}
+ .total .actrow .actbtns button{margin:0;min-height:42px;padding:0 13px;font-size:13.5px;white-space:nowrap}
+ .today{margin:0;height:44px}.allgrp .allbtn,.allgrp .allundo{min-height:44px;font-size:14.5px}
+ .grid{padding:8px 0;gap:7px;grid-template-columns:1fr;height:calc(var(--free) - 102px);min-height:424px;max-height:560px;grid-auto-rows:1fr}
+ .card,.card.isnext,.card.isnext:first-child{flex-direction:row;margin:0;border-radius:15px;border-width:1px;filter:none;background:var(--panel);overflow:hidden}
+ .card.isnext{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+ .card .nextban{display:none}
+ .card .sky,.card.isnext .sky{flex:none;width:92px;min-height:0!important;height:auto;border-radius:0;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ .card .sky h2{font-size:17px;line-height:1.2}.card .sky small{display:none}.card .sky .skt{align-self:auto;margin:1px 0 0;font-size:13px}
+ .card .sky::after,.card.isnext .sky::after{background:rgba(8,10,30,.34)}
+ .card .pickcity{padding:2px 6px;font-size:11px}
+ .card .body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 106px;align-content:center;align-items:center;gap:4px 8px;padding:4px 8px 4px 10px}
+ [dir=rtl] .card .body{padding:4px 10px 4px 8px}
+ .card .body>.numrow,.card .body>.done{grid-column:1}
+ .card .numrow{min-height:0;grid-row:1}.card .numrow>.iconbtn{width:34px;height:34px;min-height:0;border:0}
+ .card .num{font-size:22px;min-height:34px;font-family:inherit}
+ .card .body .pray,.card .body .missbtn{min-height:34px;padding:0 4px;font-size:12.5px;border-radius:10px;line-height:1.15}
+ .card .body .pray{grid-column:2;grid-row:1}.card .body .missbtn{grid-column:2;grid-row:2}
+ .card .done .adj{flex:none;gap:3px}.card .done>span:first-child{flex:1 1 0}
+ .card .done{grid-row:2;flex-wrap:nowrap;font-size:12px;line-height:1.2;gap:4px}.card .done .hl{font-size:13px}
+ .card .mini{min-width:32px;min-height:34px;padding:0}
+ .card .body:has(.edit)>.numrow{grid-column:1/-1}.card .body:has(.edit)>.pray{display:none}
+ /* Set counts and Calculator panels */
+ html:has(#setup:not([hidden])) #grid,html:has(#setup:not([hidden])) #today,html:has(#setup:not([hidden])) .total{display:none!important}
+ .setup{margin:8px 0;padding:12px 14px;gap:9px;border-radius:18px}
+ .setup h3{font-size:17px}.setup p,.setup .hint{font-size:13px;line-height:1.4}
+ .sethead #closeSet{min-height:38px;padding:4px 12px;font-size:14px}
+ .calc>p{margin-top:-4px!important}
+ .ymd{gap:8px;margin-bottom:12px}.ymdf,.calrow,.pane label{gap:2px;font-size:13px}
+ .calrow{grid-template-columns:auto auto;align-items:center;justify-content:start;column-gap:10px}.calrow .seg,.calrow .seg button{min-height:38px}
+ .each{gap:8px}.each label{flex:1 1 30%}.setup .each input{min-height:42px;font-size:17px;padding:4px 10px}
+ .setup .acts button{min-height:44px}
+ .setup .rng{padding:10px 12px;gap:8px}
+ /* menu links */
+ .drawlegal{margin-top:auto;padding-top:14px;font-size:14.5px;border-top:1px solid light-dark(var(--line),rgba(255,255,255,.14))}
+ .drawlegal summary{padding:9px 0;font-weight:600;cursor:pointer}.drawlegal details p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+ .drawlegal>p{display:grid;margin:0}.drawlegal a{padding:10px 0;color:var(--acc)}
+ /* pop-ups: darker, blurred background */
+ .modal{background:rgba(3,4,12,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fadein .2s}
+ .modal .box{animation:phbox .28s cubic-bezier(.2,.9,.3,1.1)}
+ .menuback{background:rgba(3,4,12,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+ header.wrap>div:first-child,.menubtn{transition:opacity .2s}
+ html.menu-open header.wrap>div:first-child,html.menu-open .menubtn{opacity:.18}
+ .dpop{box-shadow:0 0 0 200vmax rgba(3,4,12,.78)}
+ /* undo message: slides down from under the header, with a line that shows the time left */
+ .toast{top:calc(var(--hdrH,66px) + 8px);bottom:auto;z-index:45;max-width:calc(100% - 24px);min-height:54px;padding:6px 7px 6px 14px;gap:10px;overflow:hidden;border-radius:17px;font-size:15px;font-weight:600;line-height:1.3;background:light-dark(#1b1f3d,#2b3161);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;transform:translateY(-22px) scale(.94);transition:transform .22s ease-in,opacity .2s,visibility 0s .22s}
+ [dir=rtl] .toast{padding:6px 14px 6px 7px}
+ html.lock .toast{top:calc(env(safe-area-inset-top) + 10px)}
+ .toast.on{opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.35,.4,1),opacity .18s}
+ .toast:has(#undo:not([hidden]))::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#43c98d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308251a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+ .toast.on:has(#undo:not([hidden]))::before{animation:phpop .45s .1s backwards}
+ .toast::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:#5fe0a6;transform-origin:left}
+ [dir=rtl] .toast::after{transform-origin:right}
+ .toast.on::after{animation:phtime 2s linear forwards}
+ .toast button{min-height:42px;padding:0 15px;border:0;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-weight:700}
+ /* checkmarks */
+ .phrow.just .phck{animation:phpop .5s calc(var(--i,0)*70ms) backwards}
+ .phrow.just .phck::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 2px #43c98d;opacity:0;animation:phring .6s calc(var(--i,0)*70ms)}
+ .phrow.just .phck path{stroke-dasharray:22;animation:phdraw .38s calc(var(--i,0)*70ms + 90ms) backwards}
+ .phrow.just .phnum,.phrow.back .phnum{animation:phnum .4s calc(var(--i,0)*70ms)}
+ .phrow.back .phck{animation:phback .3s}
+ #phGoal.just{animation:phgoal .5s .2s}#phGoal.just path{stroke-dasharray:22;animation:phdraw .4s .3s backwards}
+ .phck:not(:disabled):active{transform:scale(.86)}
 }
+@keyframes phpop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:none}}
+@keyframes phring{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(1.65)}}
+@keyframes phdraw{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@keyframes phnum{40%{transform:translateY(-3px);color:#43c98d}}
+@keyframes phback{40%{transform:scale(.84)}}
+@keyframes phgoal{45%{transform:scale(1.035)}}
+@keyframes phbox{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes phtime{from{transform:none}to{transform:scaleX(0)}}
+@media(max-width:400px){.card .sky,.card.isnext .sky{width:86px;padding-inline:8px}.card .sky h2{font-size:16px}.card .body{grid-template-columns:minmax(0,1fr) 98px;column-gap:7px}.card .mini{min-width:29px}.card .done{font-size:11.5px}.card .body .pray,.card .body .missbtn{font-size:12px}}
+@media(max-width:620px) and (max-height:600px){.phrow{min-height:39px;flex-basis:39px}.phck,.phnum{height:36px;min-height:36px}.phname{line-height:1.15}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal,.modal .box,.phbar i{animation:none!important;transition:none!important}}
 </style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
@@ -532,7 +619,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
       <p class="sub phonly" id="phDate"></p>
     </div>
     <button type="button" id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="acct" data-t-aria="menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <div class="acct" id="acct"><div class="drawhead"><b data-t="menu">Menu</b><button type="button" id="menuClose" class="iconbtn" data-t-aria="close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div><button type="button" id="locBtn" class="mini2 locbtn2" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.5-5.2 5.5-9.5a5.5 5.5 0 0 0-11 0C4.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="locTxt"></span></button><span id="sync" class="sync" hidden></span><span id="who" class="who"></span><button type="button" id="hdrIn" class="mini2"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17.2c.8-3.3 3.4-5 6.5-5s5.7 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="signInShort">Sign in</span></button><button type="button" id="signout" class="mini2" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 5 16.5h3M12.5 6.5L16 10l-3.5 3.5M16 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="signOut">Sign out</span></button><button type="button" id="themeBtn" class="mini2 themebtn"></button><button class="lang" id="lang" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.9 10h14.2M10 2.7c2 2.1 3 4.5 3 7.3s-1 5.2-3 7.3c-2-2.1-3-4.5-3-7.3s1-5.2 3-7.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span id="langTxt">العربية</span></button></div>
+    <div class="acct" id="acct"><div class="drawhead"><b data-t="menu">Menu</b><button type="button" id="menuClose" class="iconbtn" data-t-aria="close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div><button type="button" id="locBtn" class="mini2 locbtn2" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.5-5.2 5.5-9.5a5.5 5.5 0 0 0-11 0C4.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="locTxt"></span></button><span id="sync" class="sync" hidden></span><span id="who" class="who"></span><button type="button" id="hdrIn" class="mini2"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17.2c.8-3.3 3.4-5 6.5-5s5.7 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="signInShort">Sign in</span></button><button type="button" id="signout" class="mini2" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 5 16.5h3M12.5 6.5L16 10l-3.5 3.5M16 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="signOut">Sign out</span></button><button type="button" id="themeBtn" class="mini2 themebtn"></button><button class="lang" id="lang" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.9 10h14.2M10 2.7c2 2.1 3 4.5 3 7.3s-1 5.2-3 7.3c-2-2.1-3-4.5-3-7.3s1-5.2 3-7.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span id="langTxt">العربية</span></button><div class="phonly drawlegal"><details> <summary data-t="howH">How it works</summary> <p data-t="how3">Set a daily goal of 1 or 2. When you finish it, press the goal button and every prayer goes down by that number. “Prayed one qadaa of all 5” lowers all five prayers by one.</p> <p data-t="how1">Each of the five daily prayers has its own counter. When you pray an extra prayer to make up a missed one, press “Prayed a qadaa” on that prayer and its count goes down by one. If you miss another, press “+1 missed”. Tap any number to type a new value. Use − and + beside “made up so far” to correct that tally.</p> <p data-t="how2">x</p> </details><p><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="terms.html" data-t="terms">Terms of use</a></p></div></div>
   </header>
   <div class="menuback" id="menuBack" hidden></div>
 
@@ -643,7 +730,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22p2';
+const BUILD='2026-12-22p3';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -737,6 +824,7 @@ const histUi=()=>{$('phUndo').disabled=!hist.length};
 function toast(msg,undo){
   if(undo){hist.push(undo);if(hist.length>50)hist.shift()}histUi();
   $('toastMsg').textContent=msg;undoFn=undo||null;$('undo').hidden=!undo;
+  if(mqP.matches){$('toast').classList.remove('on');void $('toast').offsetWidth} // phones: replay the entrance for a new message
   $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),mqP.matches?2000:6000);
 }
 
@@ -1308,7 +1396,7 @@ function phNextHtml(){
   const t=L(),w=where();
   if(!w)return `<button type="button" class="phnext" data-ph-act="loc"><span class="phn1"><b>${loc?(locBusy?t.locating:t.timesErr):t.phPick}</b></span></button>`;
   const at=(nowIn().m+w.left)%1440;
-  return `<button type="button" class="phnext c-${w.next}" data-ph-act="loc"><span class="phn1"><small>${t.phNext}</small><b>${t[w.next]}</b><span>${t.phIn(t.hm(Math.floor(w.left/60),Math.floor(w.left%60)))} · ${hhmm(Math.round(at))}</span></span><span class="phalt" lang="${lang==='ar'?'en':'ar'}">${t.alt[w.next]}</span></button>`;
+  return `<button type="button" class="phnext c-${w.next}" data-ph-act="loc"><span class="phn1"><small>${t.phNext}</small><b>${t[w.next]} <i lang="${lang==='ar'?'en':'ar'}">${t.alt[w.next]}</i></b></span><span class="phn1 phn2"><b>${hhmm(Math.round(at))}</b><small>${t.phIn(t.hm(Math.floor(w.left/60),Math.floor(w.left%60)))}</small></span></button>`;
 }
 function phRow(p,td,g){
   const t=L(),s=st[p],a=+(td||{})[p]||0,on=a>=g||(a>0&&s.remaining<=0),w=where(),tm=w&&w.td[p]!=null?hhmm(w.td[p]):'',ed=PH.edit===p;
@@ -1320,14 +1408,19 @@ function phRow(p,td,g){
 }
 function phRender(force){
   if(!force&&PH.edit&&$('ph-in'))return; // don't lose a number being typed
-  const t=L(),td=tdy().applied,g=goalN(),gp=goalProg(),tot=P.reduce((a,p)=>a+st[p].remaining,0),dn=P.reduce((a,p)=>a+st[p].done,0),pct=tot+dn?Math.floor(dn/(tot+dn)*100):0;
+  const t=L(),td=tdy().applied,g=goalN(),gp=goalProg(),tot=P.reduce((a,p)=>a+st[p].remaining,0),dn=P.reduce((a,p)=>a+st[p].done,0),raw=tot+dn?dn/(tot+dn)*100:0,pct=Math.floor(raw),was=PH.a,fresh=was&&was.day===todayStr();
   $('ph').innerHTML=`<div id="phNext">${phNextHtml()}</div>
-   <div class="phtot"><button type="button" data-ph-act="set" aria-label="${t.setBtn}: ${fmt(tot)}"><b>${fmt(tot)}</b> <span>${t.phLeft}</span></button><div><div class="phbar"><i style="width:${pct}%"></i></div><small>${t.phPct(fmt(pct))}</small></div></div>
+   <div class="phtot"><button type="button" data-ph-act="set" aria-label="${t.setBtn}: ${fmt(tot)}"><b>${fmt(tot)}</b> <span>${t.phLeft}</span></button><small>${t.phPct(fmt(pct))}</small><div class="phbar"><i style="width:${PH.w??raw}%"></i></div></div>
    <div class="phcard"><div class="phhead"><div><h2>${t.phToday}</h2><small>${t.phOf(fmt(gp.x),fmt(gp.y))}</small></div><div class="phgoal"><span>${t.phGoalLbl}</span><span class="seg" role="radiogroup" aria-label="${t.goalLbl}">${[1,2].map(n=>`<button type="button" role="radio" aria-checked="${n===g}" data-ph-act="goal" data-n="${n}">${fmt(n)}</button>`).join('')}</span></div></div>${P.map(p=>phRow(p,td,g)).join('')}</div>`;
   const rest=P.filter(p=>(+td[p]||0)<g&&st[p].remaining>0).length,b=$('phGoal');
   b.className=gp.done?'done':'';b.disabled=!gp.done&&!rest;
   b.innerHTML=`${CK}<span><b>${gp.done?t.phDone:gp.any&&rest<5?t.phRest(rest):t.phMark}</b>${gp.done?`<small>${t.goalUndoHint}</small>`:''}</span>`;
   histUi();
+  // animate only what just changed: ticks (one after another), counts and the progress bar
+  let k=0;P.forEach(p=>{const row=document.querySelector(`.phrow[data-p=${p}]`),n=+td[p]||0;if(fresh&&n>was[p]){row.style.setProperty('--i',k++);row.classList.add('just')}else if(fresh&&n<was[p])row.classList.add('back')});
+  if(fresh&&gp.done&&!was.done)b.classList.add('just');
+  PH.a={day:todayStr(),done:gp.done};P.forEach(p=>PH.a[p]=+td[p]||0);
+  if(PH.w!=null&&PH.w!==raw){const i=document.querySelector('.phbar i');i.getBoundingClientRect();i.style.width=raw+'%'}PH.w=raw;
 }
 function phTab(){ // keep the open tab in step with the calculator and Set counts panels
   const R=document.documentElement;
