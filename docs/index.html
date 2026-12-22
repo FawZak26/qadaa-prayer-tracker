@@ -445,7 +445,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 /* iPhone round (phones only) */
 @media(max-width:620px){
  header.wrap{position:fixed;top:0;inset-inline:0;z-index:31;max-width:none;flex-wrap:wrap;row-gap:10px;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,16px) 10px}
- header.wrap::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 4px 18px rgba(0,0,0,.14)}
+ header.wrap::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 38%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:none}
  body{padding-top:var(--hdrH,128px)}
  body>.band:first-of-type{padding-top:6px}
  .setup{scroll-margin-top:calc(var(--hdrH,128px) + 12px)}
@@ -481,7 +481,9 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 .phonly{display:none!important}
 @media(max-width:620px){
  .phonly{display:block!important}
- html{background:var(--bg)}
+ html{--pg:color-mix(in srgb,var(--p1) 16%,var(--bg));--panel:color-mix(in srgb,light-dark(#ffffff,#15183a) 80%,transparent);--line:color-mix(in srgb,var(--ink) 15%,transparent);--mute:color-mix(in srgb,var(--ink) 74%,transparent);background:var(--pg)}
+ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--stars),linear-gradient(180deg,color-mix(in srgb,var(--p1) 62%,var(--bg)) 0,color-mix(in srgb,var(--p2) 42%,var(--bg)) 46%,var(--pg) 100%)}
+ html[data-period=isha]{--pg:color-mix(in srgb,var(--p2) 22%,var(--bg))}
  h1{font-size:22px}
  header .sub[data-t=tag],.total .strip,.total .legend,.total .nowline,#openCalc,#closeCalc,#today .goal,#today .goalgrp{display:none}
  header.wrap>div:first-child{display:flex;flex-direction:column}
@@ -493,13 +495,18 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  .today{background:none;border:0;padding:0}
  .allgrp{position:static;padding:0}.allgrp::before{display:none}
  #ph{padding:8px 0 0}
- .phnext{flex:none;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;padding:9px 16px;border:0;border-radius:16px;color:#fff;background:linear-gradient(150deg,var(--c2,#1d2257),var(--c,#4048b0))}
- .phn1{display:grid;gap:1px;line-height:1.35}.phn1 small{font-size:13px}.phn1 b{font-size:18px;white-space:nowrap}.phn1 b i{font-style:normal;font-weight:500;font-size:15px;margin-inline-start:5px}.phn2{text-align:end}.phn2 b{font-variant-numeric:tabular-nums}
+ .phnext{position:relative;isolation:isolate;overflow:hidden;flex:none;width:100%;min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;padding:10px 16px 14px;border:1px solid rgba(255,255,255,.22);border-radius:18px;color:#fff;background:linear-gradient(180deg,var(--s1,#151843),var(--s2,#3a3e8c));box-shadow:0 8px 22px rgba(0,0,0,.28);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+ .phnext::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,10,30,.56),rgba(8,10,30,.3) 55%,rgba(8,10,30,.56))}
+ .phnext.stars::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1.2px 1.2px at 38% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 47% 68%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 54% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 71% 34%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 76%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 88% 18%,#fff 50%,transparent);opacity:.75}
+ .phorb{position:absolute;z-index:-1;inset-inline-start:52%;width:58px;height:58px;transform:translateY(-50%)}
+ .phprog{position:absolute;inset-inline:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}.phprog i{display:block;height:100%;background:#fff;border-start-end-radius:2px;border-end-end-radius:2px}
+ .phn1{display:grid;gap:1px;line-height:1.3}.phn1 small{font-size:13px;font-weight:500}.phn1 b{font-size:21px;white-space:nowrap}.phn1 b i{font-style:normal;font-weight:500;font-size:16px;margin-inline-start:6px}.phn2{text-align:end}.phn2 b{font-variant-numeric:tabular-nums}.phn2 small{font-weight:700;font-variant-numeric:tabular-nums}
  .phn1 b:only-child{font-size:15px;white-space:normal}
 
  .phtot{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 14px;padding:9px 2px 11px}
  .phtot>button{background:none;border:0;padding:0;min-height:0;text-align:start;white-space:nowrap}.phtot>button b{font-size:23px;line-height:1.25;font-variant-numeric:tabular-nums}
- .phtot span,.phtot small{color:var(--mute);font-size:13.5px}
+ .total .lbl,#phDate{color:color-mix(in srgb,var(--ink) 88%,transparent)}
+ .phtot span,.phtot small{color:color-mix(in srgb,var(--ink) 88%,transparent);font-size:13.5px}
  .phbar{flex:1 1 100%;height:10px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--ink) 13%,transparent)}.phbar i{display:block;height:100%;min-width:4px;border-radius:5px;background:light-dark(#1f9a55,#5fe0a6);transition:width .7s cubic-bezier(.2,.8,.2,1)}
  .phcard{flex:1 1 auto;display:flex;flex-direction:column;max-height:410px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 12px}
  .phhead{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
@@ -523,7 +530,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  #phGoal.done{background:#1c7a45;opacity:1}#phGoal:disabled:not(.done),#phUndo:disabled{opacity:1;background:var(--panel);color:var(--mute);border:1px solid var(--line)}
  #phUndo{flex:none;width:50px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:16px}#phUndo:disabled svg{opacity:.5}
  [dir=rtl] #phUndo svg{transform:scaleX(-1)}
- .phtabs{display:flex;padding:4px 6px calc(env(safe-area-inset-bottom) + 4px);background:var(--panel);border-top:1px solid var(--line)}
+ .phtabs{display:flex;padding:4px 6px calc(env(safe-area-inset-bottom) + 4px);background:color-mix(in srgb,var(--p1) 14%,light-dark(#fff,#11142a));border-top:1px solid var(--line)}
  .phtabs button{flex:1;display:grid;justify-items:center;gap:1px;min-height:46px;padding:3px 2px;border:0;background:none;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mute)}
  .phtabs button[aria-current]{color:var(--acc)}
  
@@ -604,7 +611,21 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  .phrow.back .phck{animation:phback .3s}
  #phGoal.just{animation:phgoal .5s .2s}#phGoal.just path{stroke-dasharray:22;animation:phdraw .4s .3s backwards}
  .phck:not(:disabled):active{transform:scale(.86)}
+ /* Prayers: a wave runs down the cards whose count changed */
+ .card.hit{--hit:light-dark(#1f9a55,#5fe0a6);--d:calc(var(--i,0)*85ms);animation:phhit .55s var(--d)}
+ .card.hit.up{--hit:light-dark(#d93025,#ff8a80)}
+ .card.hit .num{transform-origin:0 50%;animation:phcount .5s var(--d)}[dir=rtl] .card.hit .num{transform-origin:100% 50%}
+ .card .numrow{position:relative}
+ .card.hit .numrow::after{content:attr(data-hit);position:absolute;inset-inline-end:44px;top:4px;font-size:16px;font-weight:700;color:var(--hit);opacity:0;pointer-events:none;animation:phfloat .95s var(--d)}
+ .allgrp button{position:relative;overflow:hidden}
+ .allgrp button.go{animation:phpress .42s}
+ .allgrp .allbtn.go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:phshine .75s ease-out both}
 }
+@keyframes phfloat{0%{opacity:0;transform:translateY(8px) scale(.7)}25%{opacity:1;transform:none}65%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes phhit{35%{transform:scale(1.022);box-shadow:0 0 0 2px var(--hit),0 0 20px var(--hit)}}
+@keyframes phcount{35%{transform:scale(1.22);color:var(--hit)}}
+@keyframes phshine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
+@keyframes phpress{30%{transform:scale(.95)}65%{transform:scale(1.02)}}
 @keyframes phpop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:none}}
 @keyframes phring{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(1.65)}}
 @keyframes phdraw{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
@@ -615,7 +636,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @keyframes phtime{from{transform:none}to{transform:scaleX(0)}}
 @media(max-width:400px){.card .sky,.card.isnext .sky{width:86px;padding-inline:8px}.card .sky h2{font-size:16px}.card .body{grid-template-columns:minmax(0,1fr) 98px;column-gap:7px}.card .mini{min-width:29px}.card .done{font-size:11.5px}.card .body .pray,.card .body .missbtn{font-size:12px}}
 @media(max-width:620px) and (max-height:600px){.phrow{min-height:39px;flex-basis:39px}.phck,.phnum{height:36px;min-height:36px}.phname{line-height:1.15}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
-@media(max-width:620px) and (prefers-reduced-motion:reduce){.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal,.modal .box,.phbar i{animation:none!important;transition:none!important}}
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal,.modal .box,.phbar i{animation:none!important;transition:none!important}}
 </style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
@@ -744,7 +765,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22p4';
+const BUILD='2026-12-22p5';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1406,11 +1427,14 @@ window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{apply(JSON
 const PH={edit:null,back:'home'};
 const tabNow=()=>document.documentElement.dataset.tab;
 const CK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// sun height (or the moon) for each prayer, drawn small behind the next prayer panel
+const ORB={fajr:78,dhuhr:26,asr:46,maghrib:80};
+const phOrb=p=>p==='isha'?'<svg class="phorb" viewBox="0 0 60 60" style="top:46%" aria-hidden="true"><path d="M37 14a17 17 0 1 0 10 25A14 14 0 0 1 37 14z" fill="#f4f1dc"/></svg>':`<svg class="phorb" viewBox="0 0 60 60" style="top:${ORB[p]}%" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#fff6d6" opacity=".16"/><circle cx="30" cy="30" r="21" fill="#fff6d6" opacity=".2"/><circle cx="30" cy="30" r="14" fill="#fff6d6" opacity=".95"/></svg>`;
 function phNextHtml(){
   const t=L(),w=where();
   if(!w)return `<button type="button" class="phnext" data-ph-act="loc"><span class="phn1"><b>${loc?(locBusy?t.locating:t.timesErr):t.phPick}</b></span></button>`;
-  const at=(nowIn().m+w.left)%1440;
-  return `<button type="button" class="phnext c-${w.next}" data-ph-act="loc"><span class="phn1"><small>${t.phNext}</small><b>${t[w.next]} <i lang="${lang==='ar'?'en':'ar'}">${t.alt[w.next]}</i></b></span><span class="phn1 phn2"><b>${hhmm(Math.round(at))}</b><small>${t.hm(Math.floor(w.left/60),Math.floor(w.left%60))}</small></span></button>`;
+  const m=nowIn().m,at=(m+w.left)%1440,gone=(m-w.td[w.cur]+1440)%1440,pc=Math.min(100,gone/(gone+w.left)*100); // how far we are from the current prayer to the next
+  return `<button type="button" class="phnext${w.next==='isha'||w.next==='fajr'?' stars':''}" style="--s1:${SKY[w.next][0]};--s2:${SKY[w.next][1]}" data-ph-act="loc">${phOrb(w.next)}<span class="phn1"><small>${t.phNext}</small><b>${t[w.next]} <i lang="${lang==='ar'?'en':'ar'}">${t.alt[w.next]}</i></b></span><span class="phn1 phn2"><b>${hhmm(Math.round(at))}</b><small>${t.hm(Math.floor(w.left/60),Math.floor(w.left%60))}</small></span><i class="phprog"><i style="width:${pc.toFixed(1)}%"></i></i></button>`;
 }
 function phRow(p,td,g){
   const t=L(),s=st[p],a=+(td||{})[p]||0,on=a>=g||(a>0&&s.remaining<=0),w=where(),tm=w&&w.td[p]!=null?hhmm(w.td[p]):'',ed=PH.edit===p;
@@ -1467,6 +1491,16 @@ $('ph').addEventListener('click',e=>{
     toast(t.phBack(t[p]),()=>{st[p]=before;settings=sb;save();render()});
   }
 });
+// Prayers tab: show which counts just changed
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#allBtn,#allUndo,#grid [data-act=pray],#grid [data-act=miss]');if(!b||b.disabled||!mqP.matches)return;
+  const was=P.map(p=>st[p].remaining);
+  setTimeout(()=>{let k=0;
+    const all=b.closest('.allgrp')&&b;if(all){all.classList.remove('go');void all.offsetWidth;all.classList.add('go');setTimeout(()=>all.classList.remove('go'),900)}
+    P.forEach((p,i)=>{const d=st[p].remaining-was[i],c=document.querySelector('.card.c-'+p);if(!c)return;c.classList.remove('hit','up');if(!d)return;
+      const nr=c.querySelector('.numrow');nr.dataset.hit=(d>0?'+':'−')+fmt(Math.abs(d));c.style.setProperty('--i',k++);void c.offsetWidth;c.classList.add('hit');if(d>0)c.classList.add('up');
+      clearTimeout(c._hit);c._hit=setTimeout(()=>c.classList.remove('hit','up'),1500)})},0);
+},true);
 function phSave(){
   const p=PH.edit,i=$('ph-in');if(!p||!i)return;const v=parseInt(toLat(i.value),10);PH.edit=null;
   if(!isNaN(v)&&v>=0&&v!==st[p].remaining){const before={...st[p]};st[p]={...before,remaining:v};save();render();toast(L().set(L()[p]),()=>{st[p]=before;save();render()})}
