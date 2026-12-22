@@ -211,8 +211,8 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 #today #goalBtn{padding:6px 18px;gap:10px;border-radius:12px}
 #today #goalBtn .gi{width:24px;height:24px}
 #today #goalBtn b{font-size:15px;text-wrap:nowrap}
-#today #goalBtn:not(.done) small{display:none}
-#today #goalBtn.done small{font-size:12px}
+#today #goalBtn small{display:none}
+#today #goalBtn{width:264px;height:44px;min-height:44px;padding-block:0}
 #today #allBtn{padding:6px 14px;border-radius:11px}
 #today #allBtn{background:light-dark(#eef1f8,rgba(255,255,255,.06));color:var(--ink);border:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));box-shadow:none;font-size:14.5px}
 #today #allBtn:not(:disabled):hover{background:light-dark(#e3e8f3,rgba(255,255,255,.1))}
@@ -662,8 +662,27 @@ main.band{padding-top:0}
 .num{font-size:clamp(36px,3.4vw,46px)}
 .card .pray,.card .missbtn{min-height:40px;padding-top:6px;padding-bottom:6px}
 footer.band{padding-top:16px}
+html{scrollbar-gutter:stable}
+.modal{background:rgba(3,4,12,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .footlinks{color:var(--mute)}.foot summary{cursor:pointer}
 }
+
+/* desktop: the same button animations as on phones */
+@media(min-width:621px){
+.card.hit{--hit:light-dark(#1f9a55,#5fe0a6);--d:calc(var(--i,0)*85ms);animation:phhit .55s var(--d)}
+.card.hit.up{--hit:light-dark(#d93025,#ff8a80)}
+.card.hit .num{transform-origin:0 50%;animation:phcount .5s var(--d)}[dir=rtl] .card.hit .num{transform-origin:100% 50%}
+.card .numrow{position:relative}
+.card.hit .numrow::after{content:attr(data-hit);position:absolute;inset-inline-end:62px;top:6px;font-size:18px;font-weight:700;color:var(--hit);opacity:0;pointer-events:none;animation:phfloat .95s var(--d)}
+#today .actgrid button{position:relative;overflow:hidden}
+#today button.go{animation:phpress .42s}
+#today #allBtn.go::after,#today #goalBtn.go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:phshine .75s ease-out both;pointer-events:none}
+#today #goalBtn.done.go .gi{animation:phpop .5s backwards}
+#today #goalBtn.done.go .gi svg path{stroke-dasharray:22;animation:phdraw .4s .12s backwards}
+.modal{animation:fadein .2s}
+.modal .box{animation:phbox .28s cubic-bezier(.2,.9,.3,1.1)}
+}
+@media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal,.modal .box{animation:none!important}}
 </style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
@@ -791,7 +810,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22w4';
+const BUILD='2026-12-22w6';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1519,10 +1538,10 @@ $('ph').addEventListener('click',e=>{
 });
 // Prayers tab: show which counts just changed
 document.addEventListener('click',e=>{
-  const b=e.target.closest('#allBtn,#allUndo,#grid [data-act=pray],#grid [data-act=miss]');if(!b||b.disabled||!mqP.matches)return;
+  const b=e.target.closest('#allBtn,#allUndo,#goalBtn,#grid [data-act=pray],#grid [data-act=miss]');if(!b||b.disabled)return;
   const was=P.map(p=>st[p].remaining);
   setTimeout(()=>{let k=0;
-    const all=b.closest('.allgrp')&&b;if(all){all.classList.remove('go');void all.offsetWidth;all.classList.add('go');setTimeout(()=>all.classList.remove('go'),900)}
+    const all=(b.closest('.allgrp')||b.id==='goalBtn')&&b;if(all){all.classList.remove('go');void all.offsetWidth;all.classList.add('go');setTimeout(()=>all.classList.remove('go'),900)}
     P.forEach((p,i)=>{const d=st[p].remaining-was[i],c=document.querySelector('.card.c-'+p);if(!c)return;c.classList.remove('hit','up');if(!d)return;
       const nr=c.querySelector('.numrow');nr.dataset.hit=(d>0?'+':'−')+fmt(Math.abs(d));c.style.setProperty('--i',k++);void c.offsetWidth;c.classList.add('hit');if(d>0)c.classList.add('up');
       clearTimeout(c._hit);c._hit=setTimeout(()=>c.classList.remove('hit','up'),1500)})},0);
