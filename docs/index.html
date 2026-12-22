@@ -520,17 +520,26 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  .total .lbl,#phDate{color:color-mix(in srgb,var(--ink) 88%,transparent)}
  .phtot span,.phtot small{color:color-mix(in srgb,var(--ink) 88%,transparent);font-size:13.5px}
  .phbar{flex:1 1 100%;height:10px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--ink) 13%,transparent)}.phbar i{display:block;height:100%;min-width:4px;border-radius:5px;background:light-dark(#1f9a55,#5fe0a6);transition:width .7s cubic-bezier(.2,.8,.2,1)}
- .phcard{flex:1 1 auto;display:flex;flex-direction:column;max-height:410px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 12px}
- .phhead{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+ .phcard{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;max-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 10px 10px}
+ .phhead{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 2px 0}
  .phhead h2{margin:0;font-size:16px;line-height:1.3;font-family:inherit}.phhead small{display:block;font-size:13px;line-height:1.3;font-weight:600;color:light-dark(#17753f,#5fe0a6)}
  .phgoal{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);white-space:nowrap}
  .phgoal .seg button{min-width:42px;min-height:40px;padding:0;color:var(--ink)}.phgoal .seg button[aria-checked=true]{color:#fff}
- .phrow{flex:1 1 48px;display:flex;align-items:center;gap:11px;min-height:48px;border-top:1px solid var(--line)}
- .phrow em{flex:none;width:28px;height:28px;border-radius:9px}
- .phname{flex:1;display:grid;line-height:1.25}.phname b{font-size:15.5px;font-weight:600}.phname small{font-size:12.5px;color:var(--mute)}.phname small:empty{display:none}
+ .phrow{position:relative;isolation:isolate;flex:1 1 46px;display:flex;align-items:center;gap:11px;min-height:46px;padding:0 9px 0 13px;border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);border-radius:14px}
+ [dir=rtl] .phrow{padding:0 13px 0 9px}
+ /* each row carries a soft version of its prayer's sky */
+ .phsky{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:13px;opacity:.58}
+ .phsky::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,30,.3),rgba(8,10,30,.12) 45%,rgba(8,10,30,.3))}
+ .phsky.stars::after{content:"";position:absolute;inset:0;opacity:.6;background:radial-gradient(1.2px 1.2px at 32% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 38% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 58% 24%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 54% 74%,#fff 50%,transparent)}
+ .phsky .phorb{z-index:0;inset-inline-start:43%;width:44px;height:44px;opacity:.42;filter:blur(1.2px)}
+ :root[data-theme=light] .phsky{opacity:.4}:root[data-theme=light] .phsky.stars{opacity:.3}:root[data-theme=light] .phsky::before{display:none}:root[data-theme=light] .phsky .phorb{opacity:.75}
+
+ .phname{flex:1;display:grid;line-height:1.25}.phname b{font-size:16.5px;font-weight:600}.phname small{font-size:13px;color:color-mix(in srgb,var(--ink) 88%,transparent)}.phname small:empty{display:none}
+ :root[data-theme=dark] .phname{text-shadow:0 1px 3px rgba(0,0,0,.6)}
  .phnum,#ph-in{flex:none;font:inherit;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);min-height:40px;min-width:62px;border-radius:11px;padding:0 10px;text-align:center}
- .phnum{border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ .phnum{border:1px solid light-dark(rgba(22,24,44,.14),rgba(255,255,255,.16));background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34))}
  #ph-in{width:96px;border:2px solid var(--pri);background:var(--bg);outline:none}
+ .phck:not(.on):not(.save){background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34));border:1px solid light-dark(rgba(22,24,44,.14),rgba(255,255,255,.16))}
  .phck{position:relative;flex:none;width:46px;height:40px;min-height:0;padding:0;border:0;border-radius:12px;display:grid;place-content:center;justify-items:center;background:light-dark(#d9f2e4,#1b3038);color:light-dark(#17753f,#5fe0a6)}
  .phck i{font-style:normal;font-size:11px;font-weight:700;line-height:1}.phck:has(i) svg{width:16px;height:16px}
  .phck.on{background:light-dark(#1f8a4c,#43c98d);color:light-dark(#fff,#08251a)}.phck.save{background:var(--pri);color:#fff}
@@ -646,7 +655,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @keyframes phbox{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @keyframes phtime{from{transform:none}to{transform:scaleX(0)}}
 @media(max-width:400px){.card .sky,.card.isnext .sky{width:86px;padding-inline:8px}.card .sky h2{font-size:16px}.card .body{grid-template-columns:minmax(0,1fr) 98px;column-gap:7px}.card .mini{min-width:29px}.card .done{font-size:11.5px}.card .body .pray,.card .body .missbtn{font-size:12px}}
-@media(max-width:620px) and (max-height:600px){.phrow{min-height:39px;flex-basis:39px}.phck,.phnum{height:36px;min-height:36px}.phname{line-height:1.15}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
+@media(max-width:620px) and (max-height:600px){.phcard{gap:3px;padding-bottom:3px}.phrow{min-height:36px;flex-basis:36px}.phck,.phnum{height:32px;min-height:32px}.phname{display:flex;align-items:baseline;gap:8px}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal,.modal .box,.phbar i{animation:none!important;transition:none!important}}
 
 /* desktop: fit the whole tracker on one screen */
@@ -827,7 +836,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-22w7';
+const BUILD='2026-12-22p9';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1525,7 +1534,7 @@ function phRow(p,td,g){
     :`<button type="button" class="phnum" data-ph-act="edit" data-p="${p}" aria-label="${t.edit} ${t[p]}: ${fmt(s.remaining)}">${fmt(s.remaining)}</button>`;
   const btn=ed?`<button type="submit" class="phck save" aria-label="${t.save}">${CK}</button>`
     :`<button type="button" class="phck${on?' on':''}" data-ph-act="tick" data-p="${p}" aria-pressed="${on}" ${!on&&s.remaining<=0?'disabled':''} aria-label="${on?t.phUntick(t[p]):t.phTick(t[p])}">${CK}${!on&&a>0?`<i>${fmt(a)}/${fmt(g)}</i>`:''}</button>`;
-  return `<form class="phrow" data-p="${p}"><em style="background:linear-gradient(135deg,${SKY[p][0]},${SKY[p][1]})"></em><span class="phname"><b>${t[p]}</b><small>${tm}</small></span>${num}${btn}</form>`;
+  return `<form class="phrow" data-p="${p}"><span class="phsky${p==='isha'?' stars':''}" style="background:linear-gradient(180deg,${SKY[p][0]},${SKY[p][1]})" aria-hidden="true">${phOrb(p)}</span><span class="phname"><b>${t[p]}</b><small>${tm}</small></span>${num}${btn}</form>`;
 }
 function phRender(force){
   if(PH.lift&&!PH.edit&&!editing)phSettle();
