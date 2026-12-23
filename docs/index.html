@@ -675,7 +675,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 /* desktop: fit the whole tracker on one screen */
 @media(min-width:621px){
 body>.band:first-of-type{padding-top:clamp(14px,2vw,22px);padding-bottom:12px}
-h1{font-size:clamp(28px,3vw,36px)}
+h1{font-size:clamp(24px,2.5vw,30px)}
 .total{margin-top:12px}
 .big{font-size:clamp(52px,6vw,76px)}
 .legend{margin-top:6px}
@@ -881,7 +881,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p7';
+const BUILD='2026-12-23w1';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
