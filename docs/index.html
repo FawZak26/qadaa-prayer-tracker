@@ -695,8 +695,7 @@ html{scrollbar-gutter:stable}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
 
-/* every size: the total left is blue, and finishing today's goal sets off a small burst */
-#total,.phtot>button b{color:light-dark(#1565c0,#7db8ff)}#total:hover{color:light-dark(#0d4a94,#a9d0ff)}
+/* every size: finishing today's goal sets off a small burst */
 .cheer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
 .cheer i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .cheer i:nth-child(3n){border-radius:2px;width:7px;height:11px}
@@ -857,7 +856,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p5';
+const BUILD='2026-12-23p6';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
