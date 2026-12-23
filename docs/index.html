@@ -640,7 +640,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  .phrow.just .phck path{stroke-dasharray:22;animation:phdraw .38s calc(var(--i,0)*70ms + 90ms) backwards}
  .phrow.just .phnum,.phrow.back .phnum{animation:phnum .4s calc(var(--i,0)*70ms)}
  .phrow.back .phck{animation:phback .3s}
- #phGoal.just{animation:phgoal .5s .2s}#phGoal.just path{stroke-dasharray:22;animation:phdraw .4s .3s backwards}
+ #phGoal.just{animation:phgoal .5s .2s}#phGoal.just svg{animation:phtick .75s .2s backwards}#phGoal.just path{stroke-dasharray:22;animation:phdraw .6s .25s backwards}
  .phck:not(:disabled):active{transform:scale(.86)}
  /* Prayers: a wave runs down the cards whose count changed */
  .card.hit{--hit:light-dark(#1f9a55,#5fe0a6);--d:calc(var(--i,0)*85ms);animation:phhit .55s var(--d)}
@@ -702,8 +702,8 @@ html{scrollbar-gutter:stable}
 #today .actgrid button{position:relative;overflow:hidden}
 #today button.go{animation:phpress .42s}
 #today #allBtn.go::after,#today #goalBtn.go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:phshine .75s ease-out both;pointer-events:none}
-#today #goalBtn.done.go .gi{animation:phpop .5s backwards}
-#today #goalBtn.done.go .gi svg path{stroke-dasharray:22;animation:phdraw .4s .12s backwards}
+#today #goalBtn.done.go .gi{animation:phtick .75s .1s backwards}
+#today #goalBtn.done.go .gi svg path{stroke-dasharray:22;animation:phdraw .55s .25s backwards}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
 
@@ -715,6 +715,7 @@ html{scrollbar-gutter:stable}
 @media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
 @media(min-width:380px) and (max-width:620px){.total .lbl{white-space:nowrap}}
 /* every size: finishing today's goal sets off a small burst */
+@keyframes phtick{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:none}}
 .cheer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
 .cheer i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .cheer i:nth-child(3n){border-radius:2px;width:7px;height:11px}
@@ -880,7 +881,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p8';
+const BUILD='2026-12-23p9';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1642,7 +1643,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('#allBtn,#allUndo,#goalBtn,#grid [data-act=pray],#grid [data-act=miss]');if(!b||b.disabled)return;
   const was=P.map(p=>st[p].remaining);
   setTimeout(()=>{let k=0;
-    const all=(b.closest('.allgrp')||b.id==='goalBtn')&&b;if(all){all.classList.remove('go');void all.offsetWidth;all.classList.add('go');setTimeout(()=>all.classList.remove('go'),900)}
+    const all=(b.closest('.allgrp')||b.id==='goalBtn')&&b;if(all){all.classList.remove('go');void all.offsetWidth;all.classList.add('go');setTimeout(()=>all.classList.remove('go'),1100)}
     P.forEach((p,i)=>{const d=st[p].remaining-was[i],c=document.querySelector('.card.c-'+p);if(!c)return;c.classList.remove('hit','up');if(!d)return;
       const nr=c.querySelector('.numrow');nr.dataset.hit=(d>0?'+':'−')+fmt(Math.abs(d));c.style.setProperty('--i',k++);void c.offsetWidth;c.classList.add('hit');if(d>0)c.classList.add('up');
       clearTimeout(c._hit);c._hit=setTimeout(()=>c.classList.remove('hit','up'),1500)})},0);
@@ -1670,7 +1671,7 @@ function cheerCheck(){
 }
 function cheer(){ // it comes from the total, so the goal button keeps its own animation
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  if($('goalBtn').offsetWidth){$('goalBtn').classList.add('go');setTimeout(()=>$('goalBtn').classList.remove('go'),900)}
+  if($('goalBtn').offsetWidth){$('goalBtn').classList.add('go');setTimeout(()=>$('goalBtn').classList.remove('go'),1100)}
   const el=[document.querySelector('.phtot>button b'),$('total')].find(e=>e&&e.offsetWidth);if(!el)return;
   const q=el.getBoundingClientRect(),box=document.createElement('div'),cols=['#7db8ff','#ffc94d','#5fe0a6','#ff8f8f','#b3a1ff'],N=40,big=q.height>50?1.35:1;
   if(q.bottom<0)return;
