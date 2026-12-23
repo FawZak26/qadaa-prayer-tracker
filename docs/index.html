@@ -695,6 +695,12 @@ html{scrollbar-gutter:stable}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
 
+/* every size: the total left is blue, and finishing today's goal sets off a small burst */
+#total,.phtot>button b{color:light-dark(#1565c0,#7db8ff)}#total:hover{color:light-dark(#0d4a94,#a9d0ff)}
+.cheer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
+.cheer i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.cheer i:nth-child(3n){border-radius:2px;width:7px;height:11px}
+.cheer b{position:absolute;border-radius:16px;opacity:0;box-shadow:0 0 0 3px #4fd08a,0 0 26px 6px rgba(79,208,138,.6)}
 /* every size: pop-ups rise in gently and fade out when closed */
 .modal,.menuback{animation:fadein .24s}
 .modal .box{animation:phbox .34s cubic-bezier(.22,1,.36,1)}
@@ -851,7 +857,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p4';
+const BUILD='2026-12-23p5';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1632,7 +1638,30 @@ mqP.addEventListener('change',()=>{if(mqP.matches)document.documentElement.datas
   $('phDate').textContent=[new Intl.DateTimeFormat(ar?'ar-EG':'en-US',{...o,weekday:'long'}).format(d),hj].filter(Boolean).join(' · ')}}
 {const _p=render;render=function(){_p();phTab();phRender()}}
 
-const _render=render;render=function(){_render();ui();const k=$('sync').dataset.k;if(k&&!$('sync').hidden)$('sync').textContent=L()[k]};
+// a small burst when today's goal is reached, by the goal button or prayer by prayer
+let cheerWas=null,cheerTap=-1e9;
+['click','submit'].forEach(k=>document.addEventListener(k,()=>cheerTap=performance.now(),true));
+function cheerCheck(){
+  const n=P.reduce((a,p)=>a+(+tdy().applied[p]||0),0),now={day:todayStr(),done:loaded&&goalProg().done,n},was=cheerWas;cheerWas=now;
+  if(was&&was.day===now.day&&!was.done&&now.done&&now.n>was.n&&performance.now()-cheerTap<800)requestAnimationFrame(cheer); // not on load, on sync or when only the goal changes
+}
+function cheer(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const el=[$('phGoal'),$('goalBtn'),$('today')].find(e=>e&&e.offsetWidth);if(!el)return;
+  const q=el.getBoundingClientRect(),box=document.createElement('div'),cols=['#7db8ff','#ffc94d','#5fe0a6','#ff8f8f','#b3a1ff'];
+  if(el.id==='goalBtn'){el.classList.add('go');setTimeout(()=>el.classList.remove('go'),900)}
+  box.className='cheer';box.setAttribute('aria-hidden','true');document.body.append(box);
+  const ring=document.createElement('b');ring.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`;box.append(ring);
+  ring.animate([{opacity:0,transform:'none'},{opacity:1,transform:'none',offset:.25},{opacity:0,transform:'scale(1.05,1.25)'}],{duration:900,delay:150,easing:'ease-out'});
+  const N=34,up=Math.min(170,q.top-10);
+  for(let i=0;i<N;i++){
+    const d=document.createElement('i'),f=(i+.5)/N,x=(f-.5)*Math.min(320,q.width)*.5+(f-.5)*150+(Math.random()-.5)*50,h=up*(.4+Math.random()*.6),spin=(Math.random()-.5)*540;
+    d.style.cssText=`left:${q.left+q.width*(.5+(f-.5)*.6)}px;top:${q.top+q.height/2}px;background:${cols[i%5]}`;box.append(d);
+    d.animate([{opacity:1,transform:'scale(.4)',easing:'cubic-bezier(.15,.7,.4,1)'},{opacity:1,transform:`translate(${x*.75}px,${-h}px) rotate(${spin*.6}deg)`,offset:.45,easing:'cubic-bezier(.5,0,.8,.6)'},{opacity:0,transform:`translate(${x}px,${-h*.35}px) rotate(${spin}deg) scale(.8)`}],{duration:1150+Math.random()*350,delay:180+Math.random()*90,fill:'backwards'});
+  }
+  setTimeout(()=>box.remove(),1900);
+}
+const _render=render;render=function(){_render();ui();cheerCheck();const k=$('sync').dataset.k;if(k&&!$('sync').hidden)$('sync').textContent=L()[k]};
 render();
 afterRedirect().then(done=>{if(!done&&G&&G.email){if(tokenOk())sync(true);else silent()}});
 }
