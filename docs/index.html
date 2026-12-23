@@ -717,7 +717,7 @@ html{scrollbar-gutter:stable}
 @keyframes phtick{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:none}}
 .cheer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
 .cheer>*{position:absolute}
-.cheer .sky{inset:0;background:linear-gradient(rgba(9,13,40,.72),rgba(14,19,58,.93) 40%,rgba(30,29,84,.8))}
+.cheer .sky{inset:0;background:linear-gradient(rgba(9,13,40,.9),rgba(14,19,58,.94) 40%,rgba(24,25,72,.9))}
 .cheer svg{display:block;width:100%;height:100%;overflow:visible}
 .cheer .moon{width:130px;height:130px;filter:drop-shadow(0 0 16px rgba(255,236,170,.75))}
 .cheer .doaa{inset-inline:0;direction:rtl;text-align:center;font:700 54px/1.6 'Reem Kufi','Noto Sans Arabic',sans-serif;color:transparent;background:linear-gradient(100deg,#ffc94d 40%,#fffbe8 50%,#ffc94d 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text}
@@ -1679,25 +1679,19 @@ function cheerCheck(){
   if(was&&was.day===now.day&&!was.done&&now.done&&now.n>was.n&&performance.now()-cheerTap<800)requestAnimationFrame(cheer); // not on load, on sync or when only the goal changes
   if(was&&was.done&&!now.done)document.querySelector('.cheer')?.remove(); // undone while it plays
 }
-function cheer(){ // the goal button is never covered, so its checkmark stays clear
+function cheer(){ // the whole screen dims, and the scene plays in the middle of it
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   if($('goalBtn').offsetWidth){$('goalBtn').classList.add('go');setTimeout(()=>$('goalBtn').classList.remove('go'),1100)}
-  const el=[$('phGoal'),$('goalBtn'),$('allBtn')].find(e=>e&&e.offsetWidth);if(!el)return;
   document.querySelector('.cheer')?.remove();
-  const q=el.getBoundingClientRect(),W=innerWidth,H=innerHeight,box=document.createElement('div');
+  const W=innerWidth,H=innerHeight,box=document.createElement('div');
   box.className='cheer';box.setAttribute('aria-hidden','true');
-  // over the screen above the button, or, when the button is high up, over the whole screen with a gap for it
-  let top=0,end=q.top-5;
-  if(end>=330){box.style.bottom=H-end+'px';box.style.webkitMaskImage=box.style.maskImage='linear-gradient(#000 calc(100% - 12px),transparent)'}
-  else{const g=5,l=q.left-g,r=q.right+g,t=q.top-g,b=q.bottom+g,c=15;top=b;end=H;
-    box.style.clipPath=`path(evenodd,"M0 0H${W}V${H}H0ZM${l+c} ${t}H${r-c}A${c} ${c} 0 0 1 ${r} ${t+c}V${b-c}A${c} ${c} 0 0 1 ${r-c} ${b}H${l+c}A${c} ${c} 0 0 1 ${l} ${b-c}V${t+c}A${c} ${c} 0 0 1 ${l+c} ${t}Z")`}
-  const x=W/2,h=end-top,y=top+h/2-46,ease='cubic-bezier(.2,.8,.2,1)',
-    add=(c,html,css)=>{const d=document.createElement('div');d.className=c;d.innerHTML=html;d.style.cssText=css;box.append(d);return d},
+  const x=W/2,y=H/2-(lang==='ar'?43:56), // y is the moon's middle; the words are below it
+    ease='cubic-bezier(.2,.8,.2,1)',add=(c,html,css)=>{const d=document.createElement('div');d.className=c;d.innerHTML=html;d.style.cssText=css;box.append(d);return d},
     go=(d,frames,duration,delay)=>d.animate(frames.map(f=>({easing:ease,...f})),{duration,delay,fill:'both'});
   document.body.append(box);
   go(add('sky','',''),[{opacity:0},{opacity:1,offset:.14},{opacity:1,offset:.86},{opacity:0}],3500,100);
   go(add('moon','<svg viewBox="0 0 60 60"><path d="M37 8a22 22 0 1 0 14 31A18.5 18.5 0 0 1 37 8z" fill="#fff0bd"/></svg>',`left:${x-65}px;top:${y-65}px`),
-    [{opacity:0,transform:`translateY(${Math.min(260,end-y)}px) rotate(-30deg)`},{opacity:1,offset:.12},{opacity:1,transform:'none',offset:.36},{opacity:1,transform:'none',offset:.87},{opacity:0,transform:'translateY(-14px)'}],3400,150);
+    [{opacity:0,transform:`translateY(${Math.min(260,H-y)}px) rotate(-30deg)`},{opacity:1,offset:.12},{opacity:1,transform:'none',offset:.36},{opacity:1,transform:'none',offset:.87},{opacity:0,transform:'translateY(-14px)'}],3400,150);
   const wide=Math.min(1.6,Math.max(1,W/620));
   [[-130,-70,20],[-85,-115,13],[-20,-98,16],[70,-110,22],[128,-50,14],[-140,20,13],[140,38,20],[-104,62,14],[104,82,13],[96,-8,12],[-78,-22,11],[-152,104,14],[150,130,16]].forEach(([a,b,s],i)=>{
     const d=add('','<svg viewBox="-10 -10 20 20"><path d="M0-10Q1.4-1.4 10 0Q1.4 1.4 0 10Q-1.4 1.4-10 0Q-1.4-1.4 0-10Z" fill="currentColor"/></svg>',`left:${x+a*wide-s/2}px;top:${y+b-s/2}px;width:${s}px;height:${s}px;color:${i%3?'#fff3cf':'#ffc94d'}`);
