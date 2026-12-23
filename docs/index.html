@@ -707,6 +707,7 @@ html{scrollbar-gutter:stable}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
 
+@media(max-width:620px){html{overflow-x:clip}} /* screens glide in from the side */
 /* every size: a gold line marks the total left */
 .total>div:first-child,.phtot>button{position:relative;padding-inline-start:18px}
 .total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:3px;background:light-dark(#f0a818,#ffc94d)}
@@ -881,7 +882,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p10';
+const BUILD='2026-12-23p11';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1607,6 +1608,14 @@ function phRender(force){
   PH.a={day:todayStr(),done:gp.done};P.forEach(p=>PH.a[p]=+td[p]||0);
   if(PH.w!=null&&PH.w!==raw){const i=document.querySelector('.phbar i');i.getBoundingClientRect();i.style.width=raw+'%'}PH.w=raw;
 }
+const PHO={home:0,prayers:2,calc:4};let phAt=null;
+function phSlide(){ // phones: a newly opened screen fades in and glides into place, from the side its tab is on
+  const at=PHO[tabNow()]+(setOpen?1:0),was=phAt;phAt=at;
+  if(was===null||was===at||!mqP.matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const x=(at>was?1:-1)*(document.documentElement.dir==='rtl'?-1:1)*36,o={duration:260,easing:'cubic-bezier(.2,.8,.2,1)'};
+  ['#ph','.total','#today','#grid','#setup','#calc'].forEach(q=>{const e=document.querySelector(q);if(e&&e.offsetWidth)e.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],o)});
+  const g=document.querySelector('.phact');if(g.offsetWidth)g.animate([{opacity:0},{opacity:1}],o);
+}
 function phTab(){ // keep the open tab in step with the calculator and Set counts panels
   const R=document.documentElement;
   if(mqP.matches){if(calcOpen)R.dataset.tab='calc';else if(setOpen)R.dataset.tab='prayers';else if(tabNow()==='calc')R.dataset.tab='home'}
@@ -1660,7 +1669,7 @@ mqP.addEventListener('change',()=>{if(mqP.matches)document.documentElement.datas
 {const _d=drawTimes;drawTimes=function(){_d();if($('phNext'))$('phNext').innerHTML=phNextHtml();P.forEach(p=>{const w=where(),el=document.querySelector(`.phrow[data-p=${p}] .phname small`);if(el)el.textContent=w&&w.td[p]!=null?hhmm(w.td[p]):''});
   let o={timeZone:tz()};try{new Intl.DateTimeFormat('en',o)}catch(e){o={}}const d=simNow(),ar=lang==='ar';let hj='';try{hj=new Intl.DateTimeFormat(ar?'ar-SA-u-ca-islamic-umalqura-nu-arab':'en-u-ca-islamic-umalqura',{...o,day:'numeric',month:'long'}).format(d)}catch(e){}
   $('phDate').textContent=[new Intl.DateTimeFormat(ar?'ar-EG':'en-US',{...o,weekday:'long'}).format(d),hj].filter(Boolean).join(' · ')}}
-{const _p=render;render=function(){_p();phTab();phRender()}}
+{const _p=render;render=function(){_p();phTab();phRender();phSlide()}}
 
 // a small burst when today's goal is reached, by the goal button or prayer by prayer
 let cheerWas=null,cheerTap=-1e9;
