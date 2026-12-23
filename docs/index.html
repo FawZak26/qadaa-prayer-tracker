@@ -710,7 +710,7 @@ html{scrollbar-gutter:stable}
 /* every size: a gold line marks the total left */
 .total>div:first-child,.phtot>button{position:relative;padding-inline-start:18px}
 .total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:3px;background:light-dark(#f0a818,#ffc94d)}
-#total,.phtot>button b{color:light-dark(#16182c,#fff)}#total:hover{color:var(--acc)}
+#total,.phtot>button b{color:light-dark(#16182c,#fff)}.phtot>button b{display:inline-block}#total:hover{color:var(--acc)}
 @media(min-width:621px){.total .lbl{margin-top:5px}}
 @media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
 @media(min-width:380px) and (max-width:620px){.total .lbl{white-space:nowrap}}
@@ -718,7 +718,6 @@ html{scrollbar-gutter:stable}
 .cheer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
 .cheer i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .cheer i:nth-child(3n){border-radius:2px;width:7px;height:11px}
-.cheer b{position:absolute;border-radius:16px;opacity:0;box-shadow:0 0 0 3px #4fd08a,0 0 26px 6px rgba(79,208,138,.6)}
 /* every size: pop-ups rise in gently and fade out when closed */
 .modal,.menuback{animation:fadein .24s}
 .modal .box{animation:phbox .34s cubic-bezier(.22,1,.36,1)}
@@ -881,7 +880,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23w1';
+const BUILD='2026-12-23p8';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1669,21 +1668,20 @@ function cheerCheck(){
   const n=P.reduce((a,p)=>a+(+tdy().applied[p]||0),0),now={day:todayStr(),done:loaded&&goalProg().done,n},was=cheerWas;cheerWas=now;
   if(was&&was.day===now.day&&!was.done&&now.done&&now.n>was.n&&performance.now()-cheerTap<800)requestAnimationFrame(cheer); // not on load, on sync or when only the goal changes
 }
-function cheer(){
+function cheer(){ // it comes from the total, so the goal button keeps its own animation
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const el=[$('phGoal'),$('goalBtn'),$('today')].find(e=>e&&e.offsetWidth);if(!el)return;
-  const q=el.getBoundingClientRect(),box=document.createElement('div'),cols=['#7db8ff','#ffc94d','#5fe0a6','#ff8f8f','#b3a1ff'];
-  if(el.id==='goalBtn'){el.classList.add('go');setTimeout(()=>el.classList.remove('go'),900)}
+  if($('goalBtn').offsetWidth){$('goalBtn').classList.add('go');setTimeout(()=>$('goalBtn').classList.remove('go'),900)}
+  const el=[document.querySelector('.phtot>button b'),$('total')].find(e=>e&&e.offsetWidth);if(!el)return;
+  const q=el.getBoundingClientRect(),box=document.createElement('div'),cols=['#7db8ff','#ffc94d','#5fe0a6','#ff8f8f','#b3a1ff'],N=40,big=q.height>50?1.35:1;
+  if(q.bottom<0)return;
   box.className='cheer';box.setAttribute('aria-hidden','true');document.body.append(box);
-  const ring=document.createElement('b');ring.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px`;box.append(ring);
-  ring.animate([{opacity:0,transform:'none'},{opacity:1,transform:'none',offset:.25},{opacity:0,transform:'scale(1.05,1.25)'}],{duration:900,delay:150,easing:'ease-out'});
-  const N=34,up=Math.min(170,q.top-10);
+  el.animate([{transform:'none'},{transform:'scale(1.14)',offset:.3},{transform:'none'}],{duration:520,delay:150,easing:'ease-out'});
   for(let i=0;i<N;i++){
-    const d=document.createElement('i'),f=(i+.5)/N,x=(f-.5)*Math.min(320,q.width)*.5+(f-.5)*150+(Math.random()-.5)*50,h=up*(.4+Math.random()*.6),spin=(Math.random()-.5)*540;
-    d.style.cssText=`left:${q.left+q.width*(.5+(f-.5)*.6)}px;top:${q.top+q.height/2}px;background:${cols[i%5]}`;box.append(d);
-    d.animate([{opacity:1,transform:'scale(.4)',easing:'cubic-bezier(.15,.7,.4,1)'},{opacity:1,transform:`translate(${x*.75}px,${-h}px) rotate(${spin*.6}deg)`,offset:.45,easing:'cubic-bezier(.5,0,.8,.6)'},{opacity:0,transform:`translate(${x}px,${-h*.35}px) rotate(${spin}deg) scale(.8)`}],{duration:1150+Math.random()*350,delay:180+Math.random()*90,fill:'backwards'});
+    const d=document.createElement('i'),a=(i+Math.random())/N*2*Math.PI,r=(55+Math.random()*95)*big,x=Math.cos(a)*r*1.25,y=Math.sin(a)*r*.75,fall=(50+Math.random()*50)*big,spin=(Math.random()-.5)*540;
+    d.style.cssText=`left:${q.left+q.width*(.5+Math.cos(a)*.35)}px;top:${q.top+q.height*(.5+Math.sin(a)*.25)}px;background:${cols[i%5]}`;box.append(d);
+    d.animate([{opacity:0,transform:'scale(.3)',easing:'cubic-bezier(.1,.75,.35,1)'},{opacity:1,offset:.08},{opacity:1,transform:`translate(${x}px,${y}px) rotate(${spin*.6}deg)`,offset:.5,easing:'cubic-bezier(.5,0,.9,.7)'},{opacity:0,transform:`translate(${x*1.12}px,${y+fall}px) rotate(${spin}deg) scale(.8)`}],{duration:1250+Math.random()*400,delay:180+Math.random()*90,fill:'backwards'});
   }
-  setTimeout(()=>box.remove(),1900);
+  setTimeout(()=>box.remove(),2000);
 }
 const _render=render;render=function(){_render();ui();cheerCheck();const k=$('sync').dataset.k;if(k&&!$('sync').hidden)$('sync').textContent=L()[k]};
 render();
