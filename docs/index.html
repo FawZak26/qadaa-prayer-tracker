@@ -669,7 +669,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @keyframes phdateout{to{opacity:0;transform:translateY(8px) scale(.98)}}
 @keyframes phtime{from{transform:none}to{transform:scaleX(0)}}
 @media(max-width:400px){.card .sky,.card.isnext .sky{width:86px;padding-inline:8px}.card .sky h2{font-size:16px}.card .body{grid-template-columns:minmax(0,1fr) 98px;column-gap:7px}.card .mini{min-width:29px}.card .done{font-size:11.5px}.card .body .pray,.card .body .missbtn{font-size:12px}}
-@media(max-width:620px) and (max-height:600px){.phcard{gap:3px;padding-bottom:3px}.phrow{min-height:36px;flex-basis:36px}.phck,.phnum{height:32px;min-height:32px}.phname{display:flex;align-items:baseline;gap:8px}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
+@media(max-width:620px) and (max-height:665px){.phnext{min-height:60px}.phnext:has(.phn1 b:only-child){min-height:48px}.phcard{gap:3px;padding-bottom:3px}.phrow{min-height:36px;flex-basis:36px}.phck,.phnum{height:32px;min-height:32px}.phname{display:flex;align-items:baseline;gap:8px}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal .box,.dpop,.cbpop,.phbar i{animation:none!important;transition:none!important}.modal .box{transform:none!important}}
 
 /* desktop: fit the whole tracker on one screen */
@@ -882,7 +882,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p11';
+const BUILD='2026-12-23p12';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
