@@ -695,6 +695,13 @@ html{scrollbar-gutter:stable}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
 
+/* every size: a gold line marks the total left */
+.total>div:first-child,.phtot>button{position:relative;padding-inline-start:18px}
+.total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:3px;background:light-dark(#f0a818,#ffc94d)}
+#total,.phtot>button b{color:light-dark(#16182c,#fff)}#total:hover{color:var(--acc)}
+@media(min-width:621px){.total .lbl{margin-top:5px}}
+@media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
+@media(min-width:380px) and (max-width:620px){.total .lbl{white-space:nowrap}}
 /* every size: finishing today's goal sets off a small burst */
 .cheer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
 .cheer i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
@@ -856,7 +863,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p6';
+const BUILD='2026-12-23p7';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
