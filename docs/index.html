@@ -884,7 +884,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-24p5';
+const BUILD='2026-12-24p6';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1687,7 +1687,7 @@ function cheer(){ // the whole screen dims, and the scene plays in the middle of
   document.querySelector('.cheer')?.remove();
   const W=innerWidth,H=innerHeight,box=document.createElement('div');
   box.className='cheer';box.setAttribute('aria-hidden','true');
-  const x=W/2,y=H/2-(lang==='ar'?43:56), // y is the moon's middle; the words are below it
+  const x=W/2,y=H/2-56, // y is the moon's middle; the words are below it
     ease='cubic-bezier(.2,.8,.2,1)',add=(c,html,css)=>{const d=document.createElement('div');d.className=c;d.innerHTML=html;d.style.cssText=css;box.append(d);return d},
     go=(d,frames,duration,delay)=>d.animate(frames.map(f=>({easing:ease,...f})),{duration,delay,fill:'both'});
   document.body.append(box);
@@ -1701,9 +1701,8 @@ function cheer(){ // the whole screen dims, and the scene plays in the middle of
   const say=add('doaa','تقبّل الله',`top:${y+66}px`);say.lang='ar';
   say.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0)'}],{duration:900,delay:950,easing:'ease-in-out',fill:'both'});
   say.animate([{backgroundPosition:'100% 0'},{backgroundPosition:'0 0'}],{duration:1100,delay:1650,easing:'ease-in-out',fill:'both'});
-  const all=[say];
-  if(lang!=='ar'){const m=add('means','May Allah accept',`top:${y+152}px`);go(m,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],450,1550);all.push(m)}
-  all.forEach(d=>d.animate([{opacity:1},{opacity:0}],{duration:400,delay:3150,fill:'forwards'}));
+  const means=add('means','May Allah accept',`top:${y+152}px`);means.lang='en';go(means,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],450,1550);
+  [say,means].forEach(d=>d.animate([{opacity:1},{opacity:0}],{duration:400,delay:3150,fill:'forwards'}));
   setTimeout(()=>box.remove(),3700);
 }
 const _render=render;render=function(){_render();ui();cheerCheck();const k=$('sync').dataset.k;if(k&&!$('sync').hidden)$('sync').textContent=L()[k]};
