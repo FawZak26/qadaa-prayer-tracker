@@ -607,20 +607,8 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  .drawlegal summary{padding:9px 0;font-weight:600;cursor:pointer}.drawlegal details p{margin:0 0 10px;font-size:14px;color:var(--mute)}
  .drawlegal>p{display:grid;margin:0}.drawlegal a{padding:10px 0;color:var(--acc)}
  /* pop-ups: dark background. No blur, because fading it is what makes phones stutter */
- .modal{background:rgba(3,4,12,.86);animation:fadein .24s}
- .modal .box{animation:phbox .34s cubic-bezier(.22,1,.36,1)}
+ .modal{background:rgba(3,4,12,.86)}
  .menuback{background:rgba(3,4,12,.82)}
- .cbpop:not([hidden]){animation:phdrop .2s cubic-bezier(.22,1,.36,1)}
- .dpop{animation:phdate .3s cubic-bezier(.22,1,.36,1)}
- .dpop.out{pointer-events:none;animation:phdateout .2s ease-in forwards}
- /* closing: keep them on screen while they fade out. Older browsers close at once, as before */
- @supports (transition-behavior:allow-discrete){
-  .modal,.menuback{animation:none;transition:opacity .22s ease-out,display .22s allow-discrete}
-  .modal .box{animation:none;transition:transform .34s cubic-bezier(.22,1,.36,1)}
-  .modal[hidden],.menuback[hidden]{opacity:0;pointer-events:none}
-  .modal[hidden] .box{transform:translateY(14px) scale(.97);transition:transform .22s ease-in}
-  @starting-style{.modal:not([hidden]),.menuback:not([hidden]){opacity:0}.modal:not([hidden]) .box{transform:translateY(28px) scale(.95)}}
- }
  header.wrap>div:first-child,.menubtn{transition:opacity .2s}
  html.menu-open header.wrap>div:first-child,html.menu-open .menubtn{opacity:.18}
  .dpop{box-shadow:0 0 0 200vmax rgba(3,4,12,.78)}
@@ -670,7 +658,7 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @keyframes phtime{from{transform:none}to{transform:scaleX(0)}}
 @media(max-width:400px){.card .sky,.card.isnext .sky{width:86px;padding-inline:8px}.card .sky h2{font-size:16px}.card .body{grid-template-columns:minmax(0,1fr) 98px;column-gap:7px}.card .mini{min-width:29px}.card .done{font-size:11.5px}.card .body .pray,.card .body .missbtn{font-size:12px}}
 @media(max-width:620px) and (max-height:600px){.phcard{gap:3px;padding-bottom:3px}.phrow{min-height:36px;flex-basis:36px}.phck,.phnum{height:32px;min-height:32px}.phname{display:flex;align-items:baseline;gap:8px}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
-@media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal,.modal .box,.menuback,.dpop,.cbpop,.phbar i{animation:none!important;transition:none!important}}
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal .box,.dpop,.cbpop,.phbar i{animation:none!important;transition:none!important}.modal .box{transform:none!important}}
 
 /* desktop: fit the whole tracker on one screen */
 @media(min-width:621px){
@@ -688,7 +676,7 @@ main.band{padding-top:0}
 .card .pray,.card .missbtn{min-height:40px;padding-top:6px;padding-bottom:6px}
 footer.band{padding-top:16px}
 html{scrollbar-gutter:stable}
-.modal{background:rgba(3,4,12,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal{background:rgba(3,4,12,.84)}
 .footlinks{color:var(--mute)}.foot summary{cursor:pointer}
 }
 
@@ -704,10 +692,23 @@ html{scrollbar-gutter:stable}
 #today #allBtn.go::after,#today #goalBtn.go::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:phshine .75s ease-out both;pointer-events:none}
 #today #goalBtn.done.go .gi{animation:phpop .5s backwards}
 #today #goalBtn.done.go .gi svg path{stroke-dasharray:22;animation:phdraw .4s .12s backwards}
-.modal{animation:fadein .2s}
-.modal .box{animation:phbox .28s cubic-bezier(.2,.9,.3,1.1)}
 }
-@media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal,.modal .box{animation:none!important}}
+@media(min-width:621px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,#today button.go,#today button.go::after,#today #goalBtn .gi,#today #goalBtn path,.modal .box,.dpop,.cbpop{animation:none!important;transition:none!important;transform:none!important}}
+
+/* every size: pop-ups rise in gently and fade out when closed */
+.modal,.menuback{animation:fadein .24s}
+.modal .box{animation:phbox .34s cubic-bezier(.22,1,.36,1)}
+.cbpop:not([hidden]){animation:phdrop .2s cubic-bezier(.22,1,.36,1)}
+.dpop{animation:phdate .3s cubic-bezier(.22,1,.36,1)}
+.dpop.out{pointer-events:none;animation:phdateout .2s ease-in forwards}
+/* closing: keep them on screen while they fade out. Older browsers close at once */
+@supports (transition-behavior:allow-discrete){
+ .modal,.menuback{animation:none;transition:opacity .22s ease-out,display .22s allow-discrete}
+ .modal .box{animation:none;transition:transform .34s cubic-bezier(.22,1,.36,1)}
+ .modal[hidden],.menuback[hidden]{opacity:0;pointer-events:none}
+ .modal[hidden] .box{transform:translateY(14px) scale(.97);transition:transform .22s ease-in}
+ @starting-style{.modal:not([hidden]),.menuback:not([hidden]){opacity:0}.modal:not([hidden]) .box{transform:translateY(28px) scale(.95)}}
+}
 
 /* desktop: the undo message gets the phone's look and 2-second timer line, rising from the bottom */
 @media(min-width:621px){
@@ -850,7 +851,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-23p3';
+const BUILD='2026-12-23p4';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1182,7 +1183,7 @@ const monthDays=(y,m)=>isH()?hMonth(y,m):[...Array(new Date(y,m+1,0).getDate())]
 const kOf=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 // date picker popover: month and year dropdowns for jumping years back, then a day grid
 let dp=null;
-function dpClose(back){const el=$('dpop');if(el){if(matchMedia('(max-width:620px) and (prefers-reduced-motion:no-preference)').matches){el.id='';el.classList.add('out');setTimeout(()=>el.remove(),200)}else el.remove()}if(dp&&dp.btn){dp.btn.setAttribute('aria-expanded','false');if(back)dp.btn.focus({preventScroll:true})}dp=null;removeEventListener('scroll',dpPlace,true);removeEventListener('resize',dpPlace)}
+function dpClose(back){const el=$('dpop');if(el){if(matchMedia('(prefers-reduced-motion:no-preference)').matches){el.id='';el.classList.add('out');setTimeout(()=>el.remove(),200)}else el.remove()}if(dp&&dp.btn){dp.btn.setAttribute('aria-expanded','false');if(back)dp.btn.focus({preventScroll:true})}dp=null;removeEventListener('scroll',dpPlace,true);removeEventListener('resize',dpPlace)}
 function dpPlace(){if(!dp)return;const el=$('dpop'),b=dp.btn.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,vw=innerWidth,vh=innerHeight;let top=b.bottom+6;if(top+h>vh-8&&b.top-h-6>8)top=b.top-h-6;let left=lang==='ar'?b.right-w:b.left;left=Math.max(12,Math.min(left,vw-w-12));el.style.top=top+'px';el.style.left=left+'px'}
 function dpOpen(btn){const row=btn.closest('.rng'),i=+row.dataset.i,k=btn.dataset.k,r=ranges[i];if(dp&&dp.btn===btn){dpClose(true);return}dpClose();
   const cur=k==='f'?r.f:rEnd(r),other=k==='f'?rEnd(r):r.f,base=cur||other||todayStr(),[y,m]=ymOf(base);
