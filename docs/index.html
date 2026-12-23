@@ -884,7 +884,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 // The old GitHub Pages copy is retired: show nothing there, so it can't become a second, separate copy of someone's counts.
 if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='<body style="font:16px system-ui;padding:40px">This page is no longer available.</body>';throw 0}
 /* auto-update: GitHub Pages lets browsers cache for 10 minutes, so check for a newer copy */
-const BUILD='2026-12-24p2';
+const BUILD='2026-12-24p3';
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -1327,9 +1327,10 @@ function combo(id,o){
     ul.innerHTML=items.length?items.map((i,k)=>`<li role="option" id="${id}-o${k}" data-k="${k}" aria-selected="${i.v===o.sel()}" class="${k===act?'act':''}">${i.label}${i.sub?`<small>${i.sub}</small>`:''}</li>`).join(''):`<li class="none">${L().noMatch}</li>`;
     if(items.length)inp.setAttribute('aria-activedescendant',`${id}-o${act}`);
     const a=ul.querySelector('.act');if(a)a.scrollIntoView({block:'nearest'})}
-  function show(v){c.open=v;pop.hidden=!v;btn.setAttribute('aria-expanded',v);if(v){inp.value='';act=Math.max(0,o.items().findIndex(i=>i.v===o.sel()));list();inp.focus()}}
+  function show(v){c.open=v;pop.hidden=!v;btn.setAttribute('aria-expanded',v);if(v){inp.value='';act=Math.max(0,o.items().findIndex(i=>i.v===o.sel()));list()}} // the search box is never selected by itself, so no keyboard opens until it's tapped
   function pick(k){const i=items[k];if(!i)return;show(false);o.pick(i.v,i.free);}
   btn.addEventListener('click',()=>show(!c.open));
+  btn.addEventListener('keydown',e=>{if(e.key==='Escape'&&c.open){e.stopPropagation();show(false)}else if(e.key==='ArrowDown'){e.preventDefault();if(!c.open)show(true);inp.focus()}});
   inp.addEventListener('input',()=>{act=0;list()});
   inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(items.length-1,act+1);list();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(0,act-1);list();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();pick(act)}else if(e.key==='Escape'){e.stopPropagation();show(false);btn.focus()}else if(e.key==='Tab')show(false)});
   ul.addEventListener('mousedown',e=>e.preventDefault());
@@ -1341,7 +1342,7 @@ function combo(id,o){
 const cbC=combo('cbCountry',{
   items:()=>Object.keys(window.__cities||{}).map(k=>{const n=regName(k);return {v:k,label:n,s:norm(`${n} ${enReg(k)} ${k}`)}}).sort((a,b)=>a.label.localeCompare(b.label,lang)),
   sel:()=>selC,ph:()=>L().pickCountry,
-  pick:v=>{if(v!==selC){selC=v;selCity=''}cbC.label();cbT.label();cbT.btn.disabled=false;cbT.show(true)}});
+  pick:v=>{if(v!==selC){selC=v;selCity=''}cbC.label();cbT.label();cbT.btn.disabled=false;setTimeout(()=>{cbT.btn.focus({preventScroll:true});cbT.show(true)})}});
 const enReg=c=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c)}catch(e){return c}};
 const cbT=combo('cbCity',{
   items:()=>((window.__cities||{})[selC]||[]).map(c=>({v:c[0],label:cityName(c),sub:lang==='ar'&&c[1]?c[0]:'',s:norm(c.join(' '))})),
