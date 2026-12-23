@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="" width="72">
+
 # Qadaa Prayer Tracker
 
 Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic.
@@ -12,6 +14,7 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, from the `
 
 ## Files
 - `docs/index.html` – the whole app (HTML, CSS, JS)
+- `docs/logo.svg`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og.png` – the logo (also used by the phone app), in the sizes browsers and phones ask for
 - `docs/privacy.html` – privacy policy (EN + AR), linked from the Google consent screen
 - `public/`, `firebase.json` – the old Firebase addresses (qadaa-prayer-tracker.web.app, missed-prayers-5d639.web.app), unused
 - `claude-artifact-version.html` – an older copy that runs as a claude.ai artifact

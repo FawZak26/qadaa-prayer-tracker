@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qadaa Prayer Tracker">
+<meta property="og:description" content="Make up what was missed, one prayer at a time.">
+<meta property="og:url" content="https://qadaa-prayer-tracker.pages.dev/">
+<meta property="og:image" content="https://qadaa-prayer-tracker.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@600;700&family=Noto+Sans+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -736,6 +748,11 @@ html{scrollbar-gutter:stable}
 .toast button:hover{background:rgba(255,255,255,.24)}
 }
 @media(min-width:621px) and (prefers-reduced-motion:reduce){.toast,.toast::before,.toast::after{animation:none!important;transition:none!important}}
+/* The logo sits beside the title without adding to the header's height */
+header.wrap>div:first-child{position:relative;padding-inline-start:70px}
+.logo{position:absolute;inset-inline-start:0;top:50%;width:56px;height:56px;transform:translateY(-50%);border-radius:13px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+@media(max-width:620px){header.wrap>div:first-child{padding-inline-start:50px}.logo{width:40px;height:40px;border-radius:10px}}
+@media(max-width:350px){header.wrap>div:first-child{padding-inline-start:0}.logo{display:none}}
 </style>
 <script>
 // Before first paint: saved light/dark choice (else the browser's setting), and a background for the upcoming prayer (refined once prayer times load).
@@ -748,6 +765,7 @@ try{let t=localStorage.getItem('qadaa-theme');if(t!=='light'&&t!=='dark')t=match
 <div class="band">
   <header class="wrap">
     <div>
+      <img class="logo" src="logo.svg" alt="" width="56" height="56">
       <h1 data-t="title">Missed prayers</h1>
       <p class="sub" data-t="tag">Make up what was missed, one prayer at a time.</p>
       <p class="sub phonly" id="phDate"></p>
