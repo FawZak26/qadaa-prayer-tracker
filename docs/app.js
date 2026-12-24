@@ -4,6 +4,8 @@ if(location.hostname.endsWith('github.io')){document.documentElement.innerHTML='
 const BUILD=document.querySelector('meta[name=build]').content;
 (()=>{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(!m||m[1]===BUILD)return;const q=new URLSearchParams(location.search);if(q.get('v')===m[1])return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 {
+// Anonymous usage counter (docs/_worker.js): adds 1 to a daily total for this action. Sends only the action's name, "web" and the language.
+const hit=event=>{try{navigator.sendBeacon('/count',JSON.stringify({event,source:'web',lang}))}catch(e){}};
 // text that a person typed, or that came from outside, before it goes into HTML
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const P=['fajr','dhuhr','asr','maghrib','isha'];
@@ -103,7 +105,7 @@ var render=function(){
 // They live in memory only, so a reload starts with nothing to undo.
 const hist=[];
 const histUi=()=>{$('phUndo').disabled=$('allUndo').disabled=!(loaded&&col)||!hist.length};
-function undoLast(){const f=hist.pop();editing=null;undoFn=null;$('toast').classList.remove('on');if(f)f();histUi()}
+function undoLast(){const f=hist.pop();if(f)hit('undo');editing=null;undoFn=null;$('toast').classList.remove('on');if(f)f();histUi()}
 // big: true for changes to all counts at once, false for small confirmations, left out for notices such as a failed sync.
 // Only the big ones and the notices show; every change still goes into hist, for the Undo buttons.
 function toast(msg,undo,big){
@@ -142,7 +144,7 @@ function rounds(k,msg){
   settings={...settings,today:td};save();render();
   toast(msg,()=>{P.forEach(p=>st[p]=before[p]);settings=sb;save();render()});
 }
-$('allBtn').addEventListener('click',()=>rounds(1,L().allDone));
+$('allBtn').addEventListener('click',()=>{hit('pray_all');rounds(1,L().allDone)});
 $('allUndo').addEventListener('click',undoLast);
 $('goalBtn').addEventListener('click',()=>{const g=goalN();if(goalProg().done)setDay(todayStr(),0,{msg:L().goalUndone});else setDay(todayStr(),g,{up:true,msg:L().goalMarked(fmt(g))})});
 document.querySelectorAll('.seg[data-t-aria=goalLbl]').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button[data-goal]');if(!b||!col)return;const g=+b.dataset.goal,g0=goalN();if(g===g0)return;hist.push(()=>{settings={...settings,goal:g0};saveSettings();render()});settings={...settings,goal:g};saveSettings();render();toast(L().goalSet(fmt(g)),null,false)}));
@@ -183,7 +185,7 @@ function clearDays(){
   settings={...settings,days:{},today:{date:todayStr(),n:0,applied:{}}};save();render();
   toast(L().calCleared,()=>{P.forEach(p=>st[p]=before[p]);settings=sb;save();render()},true);
 }
-function openCal(){const n=new Date();calM=new Date(n.getFullYear(),n.getMonth(),1);calSel=todayStr();$('calModal').hidden=false;drawCal();$('calClose').focus()}
+function openCal(){hit('screen_past');const n=new Date();calM=new Date(n.getFullYear(),n.getMonth(),1);calSel=todayStr();$('calModal').hidden=false;drawCal();$('calClose').focus()}
 const closeCal=()=>{$('calModal').hidden=true;$('calBtn').focus()};
 $('calBtn').addEventListener('click',openCal);
 $('calClose').addEventListener('click',closeCal);
@@ -191,7 +193,7 @@ $('calModal').addEventListener('click',e=>{if(e.target.id==='calModal')closeCal(
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('crModal').hidden){$('crModal').hidden=true;$('calReset').focus()}else if(!$('calModal').hidden)closeCal()});
 $('calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()});
 $('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()});
-$('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b||b.disabled)return;const k=b.dataset.day;{const r=dayRec(k);setDay(k,r.n>0||anyA(r.applied)?0:goalN())};const nb=$('calGrid').querySelector(`[data-day="${k}"]`);if(nb)nb.focus()});
+$('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b||b.disabled)return;const k=b.dataset.day;{const r=dayRec(k),off=r.n>0||anyA(r.applied);if(!off)hit('day_marked');setDay(k,off?0:goalN())};const nb=$('calGrid').querySelector(`[data-day="${k}"]`);if(nb)nb.focus()});
 $('calReset').addEventListener('click',()=>{$('crModal').hidden=false;$('crNo').focus()});
 $('crNo').addEventListener('click',()=>{$('crModal').hidden=true;$('calReset').focus()});
 $('crModal').addEventListener('click',e=>{if(e.target.id==='crModal')$('crModal').hidden=true});
@@ -200,7 +202,7 @@ $('crYes').addEventListener('click',()=>{$('crModal').hidden=true;clearDays();$(
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
   const p=b.dataset.p,t=L(),act=b.dataset.act;
-  if(act==='pray'&&st[p].remaining>0)change(p,-1,1,t.prayed(t[p]),1);
+  if(act==='pray'&&st[p].remaining>0){hit('pray_one');change(p,-1,1,t.prayed(t[p]),1)}
   else if(act==='miss')change(p,1,0,t.missed(t[p]));
   else if(act==='dplus')change(p,0,1,t.dAdded(t[p]));
   else if(act==='dminus'&&st[p].done>0)change(p,0,-1,t.dRemoved(t[p]),+tdy().applied[p]>0?-1:0);
@@ -291,7 +293,7 @@ $('setForm').addEventListener('input',e=>{
   preview();
 });
 $('setForm').addEventListener('submit',e=>{
-  e.preventDefault();const o=counts();if(!o||!col)return;
+  e.preventDefault();const o=counts();if(!o||!col)return;hit('counts_set');
   const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:o[p],done:st[p].done};save(p)});
   const sy=scrollY;setOpen=false;eachVals={};render();toTop(sy);
   toast(L().setAllDone,()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()},true);
@@ -382,17 +384,17 @@ function calcResult(){const t=L(),d=calcDays();$('ranges').querySelectorAll('.rn
 $('ranges').addEventListener('change',e=>{const el=e.target,row=el.closest('.rng');if(!row)return;const r=ranges[+row.dataset.i];if(el.dataset.k==='now'){r.now=el.checked;if(!r.now&&!r.t)r.t=todayStr();keepRanges();drawRanges();$('ranges').querySelector(`.rng[data-i="${row.dataset.i}"] [data-k=now]`)?.focus();return}r[el.dataset.k]=el.value;keepRanges();calcResult()});
 $('ranges').addEventListener('click',e=>{const d=e.target.closest('.dbtn');if(d){dpOpen(d);return}const b=e.target.closest('[data-rm]');if(!b)return;dpClose();if(ranges.length>1)ranges.splice(+b.dataset.rm,1);else ranges=[{f:'',t:'',now:false}];keepRanges();drawRanges()});
 $('addRng').addEventListener('click',()=>{ranges.push({f:'',t:'',now:false});keepRanges();drawRanges();$('ranges').querySelector('.rng:last-child .dbtn')?.focus()});
-const toggleCalc=v=>{calcOpen=v===undefined?!calcOpen:v;dpClose();if(calcOpen)setOpen=false;render();if(calcOpen)toPanel('calc')};
+const toggleCalc=v=>{calcOpen=v===undefined?!calcOpen:v;dpClose();if(calcOpen){setOpen=false;hit('screen_calc')}render();if(calcOpen)toPanel('calc')};
 $('openCalc').addEventListener('click',()=>toggleCalc());
 $('calcCal').addEventListener('click',e=>{const b=e.target.closest('button[data-cal]');if(!b||b.dataset.cal===cal)return;dpClose();cal=b.dataset.cal;try{localStorage.setItem('qadaa-cal',cal)}catch(x){}render()});
 $('closeCalc').addEventListener('click',()=>{toggleCalc(false);$('openCalc').focus({preventScroll:true})});
-$('calcUse').addEventListener('click',()=>{const d=calcDays();if(!d||!col)return;dpClose();const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:d,done:st[p].done};save(p)});const sy=scrollY;calcOpen=false;render();$('openCalc').focus({preventScroll:true});toTop(sy);toast(L().calcSaved(fmt(d)),()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()},true)});
+$('calcUse').addEventListener('click',()=>{const d=calcDays();if(!d||!col)return;hit('calc_use');dpClose();const before={};P.forEach(p=>{before[p]={...st[p]};st[p]={remaining:d,done:st[p].done};save(p)});const sy=scrollY;calcOpen=false;render();$('openCalc').focus({preventScroll:true});toTop(sy);toast(L().calcSaved(fmt(d)),()=>{P.forEach(p=>{st[p]=before[p];save(p)});render()},true)});
 {const _r1=render;render=function(){_r1();$('calc').hidden=!calcOpen;$('openCalc').setAttribute('aria-expanded',calcOpen);if(setOpen)calcOpen=false,$('calc').hidden=true;if(calcOpen)drawRanges()}}
 
 // typed digits follow the page language (Arabic-Indic in Arabic)
 document.addEventListener('input',e=>{const i=e.target;if(!i.matches||!i.matches('input[inputmode=numeric]'))return;const v=dig(i.value.replace(/[^0-9٠-٩۰-۹]/g,''));if(v!==i.value){const c=i.selectionStart;i.value=v;try{i.setSelectionRange(c,c)}catch(x){}}},true);
-$('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;if(f&&hist.at(-1)===f)hist.pop();histUi();$('toast').classList.remove('on');if(f)f()});
-$('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('qada-lang',lang)}catch(e){}render()});
+$('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;if(f)hit('undo');if(f&&hist.at(-1)===f)hist.pop();histUi();$('toast').classList.remove('on');if(f)f()});
+$('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';hit('language');try{localStorage.setItem('qada-lang',lang)}catch(e){}render()});
 
 /* ---------- prayer times (aladhan.com), live clock, period background, light/dark ---------- */
 var PT=['fajr','sunrise','dhuhr','asr','maghrib','isha'],PK={fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
@@ -476,7 +478,7 @@ const enReg=c=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c)}c
 const cbT=combo('cbCity',{
   items:()=>((window.__cities||{})[selC]||[]).map(c=>({v:c[0],label:cityName(c),sub:lang==='ar'&&c[1]?c[0]:'',s:norm(c.join(' '))})),
   sel:()=>selCity,ph:()=>L().pickCity,free:true,
-  pick:v=>{selCity=v;cbT.label();locErrK='';setLoc({country:selC,city:v});closeLoc()}});
+  pick:v=>{selCity=v;hit('city_picked');cbT.label();locErrK='';setLoc({country:selC,city:v});closeLoc()}});
 loadCities().then(j=>{window.__cities=j||{};
   if(loc&&loc.country){selC=loc.country;selCity=loc.city}
   drawTimes()});
@@ -535,7 +537,7 @@ var theme=null;try{theme=localStorage.getItem('qadaa-theme')}catch(e){}if(theme!
 const curTheme=()=>theme||(darkMQ.matches?'dark':'light');
 const TICON={light:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',dark:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'};
 function drawTheme(){const t=L(),c=curTheme(),n=c==='dark'?t.thDark:t.thLight;document.documentElement.dataset.theme=c;const b=$('themeBtn');b.innerHTML=TICON[c]+`<span>${n}</span>`;b.setAttribute('aria-label',t.thAria(n));b.title=t.thAria(n)}
-$('themeBtn').addEventListener('click',()=>{theme=curTheme()==='dark'?'light':'dark';try{localStorage.setItem('qadaa-theme',theme)}catch(e){}drawTheme()});
+$('themeBtn').addEventListener('click',()=>{theme=curTheme()==='dark'?'light':'dark';hit('theme');try{localStorage.setItem('qadaa-theme',theme)}catch(e){}drawTheme()});
 darkMQ.addEventListener('change',()=>{if(!theme)drawTheme()});
 {const _r0=render;render=function(){_r0();drawTimes();drawTheme();$('openSet').setAttribute('aria-expanded',!!setOpen);$('total').setAttribute('aria-expanded',!!setOpen)}}
 loadTimes();
@@ -568,7 +570,7 @@ function authUrl(prompt,hint){
   if(hint)u.set('login_hint',hint);
   return 'https://accounts.google.com/o/oauth2/v2/auth?'+u;
 }
-function signIn(){persist(false);location.assign(authUrl('select_account'))}
+function signIn(){if(!(G&&G.email))hit('signin_start');persist(false);location.assign(authUrl('select_account'))}
 function silent(){
   let tried='';try{tried=sessionStorage.getItem('qadaa-silent')}catch(e){}
   if(tried){needReconnect=true;ui();return false}
@@ -663,6 +665,7 @@ async function afterRedirect(){
   let email=G&&G.email||'';
   try{const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+tok}});if(r.ok)email=(await r.json()).email||email}catch(e){}
   if(!email)email='Google';
+  if(!(G&&G.email))hit('signin_done');
   const sameAcct=G&&G.email===email;
   G={email,token:tok,exp,fileId:sameAcct?G.fileId:''};saveG();
   try{sessionStorage.removeItem('qadaa-silent')}catch(e){}
@@ -754,6 +757,7 @@ function phTab(){ // keep the open tab in step with the calculator and Set count
 }
 function phGo(k){
   if(k==='past'){openCal();return}
+  if(k!=='calc'&&k!==tabNow())hit('screen_'+k);
   if(editing)editing=null;PH.edit=null;
   document.documentElement.dataset.tab=k;
   if(k!=='prayers')setOpen=false;
@@ -772,7 +776,7 @@ $('ph').addEventListener('click',e=>{
   else if(k==='goal')document.querySelector(`#today [data-goal="${b.dataset.n}"]`).click();
   else if(k==='edit'){PH.edit=p;phRender(true);const i=$('ph-in');i.focus({preventScroll:true});i.select()}
   else if(k==='tick'){
-    if(!b.classList.contains('on')){change(p,-1,1,t.prayed(t[p]),1);return}
+    if(!b.classList.contains('on')){hit('pray_one');change(p,-1,1,t.prayed(t[p]),1);return}
     const before={...st[p]},sb={...settings},td=tdy(),d=Math.min(+td.applied[p]||0,before.done);
     st[p]={remaining:before.remaining+d,done:before.done-d};delete td.applied[p];settings={...settings,today:td};save();render();
     toast(t.phBack(t[p]),()=>{st[p]=before;settings=sb;save();render()});
@@ -807,7 +811,7 @@ let cheerWas=null,cheerTap=-1e9;
 ['click','submit'].forEach(k=>document.addEventListener(k,()=>cheerTap=performance.now(),true));
 function cheerCheck(){
   const n=P.reduce((a,p)=>a+(+tdy().applied[p]||0),0),now={day:todayStr(),done:loaded&&goalProg().done,n},was=cheerWas;cheerWas=now;
-  if(was&&was.day===now.day&&!was.done&&now.done&&now.n>was.n&&performance.now()-cheerTap<800)requestAnimationFrame(cheer); // not on load, on sync or when only the goal changes
+  if(was&&was.day===now.day&&!was.done&&now.done&&now.n>was.n&&performance.now()-cheerTap<800){hit('goal_done');requestAnimationFrame(cheer)} // not on load, on sync or when only the goal changes
   if(was&&was.done&&!now.done)document.querySelector('.cheer')?.remove(); // undone while it plays
 }
 // no buttons by keyboard either while it plays
@@ -838,5 +842,6 @@ function cheer(){ // the whole screen dims, and the scene plays in the middle of
 }
 const _render=render;render=function(){_render();ui();cheerCheck();const k=$('sync').dataset.k;if(k&&!$('sync').hidden)$('sync').textContent=L()[k]};
 render();
+if(performance.getEntriesByType('navigation')[0]?.type!=='reload'&&!/access_token|error/.test(location.hash))hit('open'); // a new visit, not a reload or the way back from Google
 afterRedirect().then(done=>{if(!done&&G&&G.email){if(tokenOk())sync(true);else silent()}});
 }
