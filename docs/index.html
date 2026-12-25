@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Qadaa">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=2">
+  <!-- Browsers keep tab icons for a long time. Raise v when the icon changes. -->
+  <link rel="icon" type="image/png" href="favicon.png?v=2">
+  <link rel="manifest" href="manifest.json?v=2">
+  <title>Qadaa app preview</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e1022; overflow: hidden; }
+    #app, #loading { position: fixed; inset: 0; }
+    /* The same still logo as on the phone, where lib/ui/splash.dart takes over. */
+    #loading { display: grid; place-items: center; background: #0f1d39; }
+    #loading svg { width: 288px; }
+    #loading .part { animation: wave 1.5s calc(var(--i) * .15s) ease-in-out infinite; }
+    @keyframes wave { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { #loading .part { animation: none; } }
+    /* On computers the preview is shown at phone size. */
+    @media (min-width: 700px) {
+      #app, #loading { inset: auto; left: 50%; top: 50%; width: 412px; height: min(892px, 96vh);
+        transform: translate(-50%, -50%); border-radius: 28px; overflow: hidden;
+        box-shadow: 0 0 0 1px #3a3e70, 0 20px 60px #000; }
+      #published { position: fixed; left: 16px; bottom: 12px; color: #a3a7c4;
+        font: 13px system-ui, sans-serif; }
+    }
+    @media (max-width: 899px) { #published { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="loading"><svg role="img" aria-label="Loading" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate(89.6 89.6) scale(0.65)"><mask id="door" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><path d="M206 346V310.36C206 295.84 219.2 291.22 228 280C236.8 291.22 250 295.84 250 310.36V346Z" fill="#000"/></mask><path d="M284.71828341975794 84.38630533252174A174 174 0 0 1 410.3398849730106 175.6557412971041" fill="none" stroke="#5fe0a6" stroke-width="38" class="part" style="--i:0" stroke-linecap="round" stroke-linejoin="round"/><path d="M428.0887602249735 230.28116246344774A174 174 0 0 1 380.1055781528276 377.95821198817407" fill="none" stroke="#5fe0a6" stroke-width="38" class="part" style="--i:1" stroke-linecap="round" stroke-linejoin="round"/><path d="M333.6384194811067 411.71857891875237A174 174 0 0 1 178.36158051889328 411.7185789187523" fill="none" stroke="#5fe0a6" stroke-width="38" class="part" style="--i:2" stroke-linecap="round" stroke-linejoin="round"/><path d="M131.89442184717242 377.95821198817407A174 174 0 0 1 83.91123977502647 230.28116246344774" fill="none" stroke="#5fe0a6" stroke-width="38" class="part" style="--i:3" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.66011502698942 175.65574129710413A174 174 0 0 1 227.281716580242 84.38630533252174" fill="none" stroke="#3a4a70" stroke-width="38" class="part" style="--i:4" stroke-linecap="round" stroke-linejoin="round"/><g mask="url(#door)"><rect x="148" y="292" width="216" height="54" rx="7" fill="#f5f1dc"/><path d="M176.4 296C148.8 254 184.8 230.9 228 191C271.2 230.9 307.2 254 279.6 296Z" fill="#f5f1dc" stroke="#f5f1dc" stroke-width="6" stroke-linejoin="round"/><path d="M228 195V179" fill="none" stroke="#ffd27a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(230 162) scale(0.17)" d="M22 -98A100 100 0 1 0 98 22A82 82 0 1 1 22 -98Z" fill="#ffd27a"/><rect x="321" y="204" width="30" height="96" fill="#f5f1dc"/><rect x="313" y="228" width="46" height="13" rx="4" fill="#f5f1dc"/><path d="M318 206L336 170L354 206Z" fill="#f5f1dc" stroke="#f5f1dc" stroke-width="6" stroke-linejoin="round"/></g></g></svg></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('loading').remove();
+    });
+  </script>
+  <div id="published"></div>
+  <script>
+    // tool/preview.sh fills this in with the time it published, in ms.
+    const PUBLISHED = '1798272571000';
+    if (PUBLISHED !== '0') {
+      document.getElementById('published').textContent = 'Preview updated ' +
+        new Date(+PUBLISHED).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      // An open tab moves to a newer version by itself: when it opens, when you
+      // come back to it, and every minute while you are somewhere else.
+      const check = async () => {
+        try {
+          const r = await fetch('published.txt?_=' + Date.now(), { cache: 'no-store' });
+          const now = (await r.text()).trim();
+          if (r.ok && /^\d+$/.test(now) && +now > +PUBLISHED && sessionStorage.tried !== now) {
+            sessionStorage.tried = now; // once per version, so it can't loop
+            location.reload();
+          }
+        } catch (e) { /* offline: try again later */ }
+      };
+      check();
+      window.addEventListener('focus', check);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      setInterval(() => { if (!document.hasFocus()) check(); }, 60000);
+    }
+  </script>
+  <script src="flutter_bootstrap.js?v=1798272571000" async></script>
+</body>
+</html>
