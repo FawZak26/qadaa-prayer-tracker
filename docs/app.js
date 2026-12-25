@@ -830,6 +830,12 @@ mqP.addEventListener('change',()=>{if(mqP.matches)document.documentElement.datas
   $('phDate').textContent=[new Intl.DateTimeFormat(ar?'ar-EG':'en-US',{...o,weekday:'long'}).format(d),hj].filter(Boolean).join(' · ')}}
 {const _p=render;render=function(){_p();phTab();phRender();phSlide()}}
 
+// a page left open past midnight starts the new day by itself: the goal goes back to not done
+let dayShown=todayStr();
+function newDay(){if(!loaded||editing||PH.edit||todayStr()===dayShown)return;dayShown=todayStr();render()} // a number being typed is kept; the day changes right after
+setInterval(newDay,1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')newDay()});
+
 // a crescent, stars and a doaa when today's goal is reached, by the goal button or prayer by prayer
 let cheerWas=null,cheerTap=-1e9;
 ['click','submit'].forEach(k=>document.addEventListener(k,()=>cheerTap=performance.now(),true));
