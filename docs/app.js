@@ -727,6 +727,8 @@ function phUnstick(){
 document.addEventListener('click',e=>{if(!mqP.matches)return;const b=e.target.closest('#ph [data-ph-act=edit],#grid [data-act=edit]');if(b&&!b.disabled)phLift(b.closest('.phrow,.card'))},true);
 document.addEventListener('focusout',e=>{if(mqP.matches&&e.target.matches('input:not([type=checkbox])'))setTimeout(()=>{if(!typing())phSettle()},180)});
 const RING='<svg class="ring" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'; // not done yet
+// under the start card, in Arabic in both languages: Sahih al-Bukhari 597
+const HADITH='<div class="phhad" lang="ar" dir="rtl"><p>«مَن نَسِيَ صلاةً فليُصَلِّ إذا ذكرها، لا كفّارةَ لها إلا ذلك»</p><small>رواه البخاري</small></div>';
 const tabNow=()=>document.documentElement.dataset.tab;
 const CK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // sun height (or the moon) for each prayer, drawn small behind the next prayer panel
@@ -752,7 +754,7 @@ function phRender(force){
   const t=L(),td=tdy().applied,g=goalN(),gp=goalProg(),tot=P.reduce((a,p)=>a+st[p].remaining,0),dn=P.reduce((a,p)=>a+st[p].done,0),raw=tot+dn?dn/(tot+dn)*100:0,pct=Math.floor(raw),was=PH.a,fresh=was&&was.day===todayStr();
   $('ph').innerHTML=`<div id="phNext">${phNextHtml()}</div>
    <div class="phtot"><button type="button" data-ph-act="set" aria-label="${fmt(tot)} ${lang==='ar'?arLeft(tot):t.phLeft}. ${t.setBtn}"><b>${fmt(tot)}</b> <span>${lang==='ar'?arLeft(tot):t.phLeft}</span></button><small>${t.phPct(fmt(pct))}</small><div class="phbar"><i style="width:${PH.w??raw}%"></i></div></div>
-   ${isFresh()?`<div class="phcard phstart"><h2>${t.startH}</h2><p>${t.startP}</p><button type="button" class="go" data-ph-act="set">${t.setBtn}</button><button type="button" data-ph-act="calc">${t.startCalc}</button></div>`:`<div class="phcard"><div class="phhead"><div><h2>${t.phToday}</h2><small>${t.phOf(fmt(gp.x),fmt(gp.y))}</small></div><div class="phgoal"><span>${t.phGoalLbl}</span><span class="seg" role="radiogroup" aria-label="${t.goalLbl}">${[1,2].map(n=>`<button type="button" role="radio" aria-checked="${n===g}" data-ph-act="goal" data-n="${n}">${fmt(n)}</button>`).join('')}</span></div></div>${P.map(p=>phRow(p,td,g)).join('')}</div>`}`;
+   ${isFresh()?`<div class="phcard phstart"><h2>${t.startH}</h2><p>${t.startP}</p><button type="button" class="go" data-ph-act="set">${t.setBtn}</button><button type="button" data-ph-act="calc">${t.startCalc}</button></div>${HADITH}`:`<div class="phcard"><div class="phhead"><div><h2>${t.phToday}</h2><small>${t.phOf(fmt(gp.x),fmt(gp.y))}</small></div><div class="phgoal"><span>${t.phGoalLbl}</span><span class="seg" role="radiogroup" aria-label="${t.goalLbl}">${[1,2].map(n=>`<button type="button" role="radio" aria-checked="${n===g}" data-ph-act="goal" data-n="${n}">${fmt(n)}</button>`).join('')}</span></div></div>${P.map(p=>phRow(p,td,g)).join('')}</div>`}`;
   const rest=P.filter(p=>(+td[p]||0)<g&&st[p].remaining>0).length,b=$('phGoal');
   b.className=gp.done?'done':'';b.disabled=gp.done||!rest; // once done it's a status; the Undo button beside it takes it back
   b.innerHTML=`${CK}<span><b>${gp.done?t.phDone:gp.any&&rest<5?t.phRest(rest):t.phMark}</b></span>`;
