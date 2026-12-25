@@ -893,15 +893,15 @@ function fDo(next,msg,big){
   const was=fast;fast=next;persist(true);render();
   toast(msg||'',()=>{fast=was;fSet=null;persist(true);render()},!!big,fHist);
 }
-function fUndo(){const f=fHist.pop();if(!f)return;hit('undo');undoFn=null;$('toast').classList.remove('on');f()}
-function fMark(k){
+function fUndo(){const f=fHist.pop();if(!f)return;document.querySelectorAll('.ffly').forEach(x=>x.remove());hit('undo');undoFn=null;$('toast').classList.remove('on');f()}
+function fMark(k,late=0){
   const days={...fast.days},on=days[k]!==undefined,list=fast.list.map(r=>({...r}));
   if(on){const y=days[k];delete days[k];const r=list.find(r=>r.y===y);if(r)r.n++;else list.push({y,n:1})}
   else{if(k>todayStr()||noFast(k))return;const r=list.filter(r=>r.n>0).sort((a,b)=>a.y-b.y)[0];if(!r)return;r.n--;days[k]=r.y;hit('fast_day')} // the oldest Ramadan first
   const w=fWeek(),y=days[k];fDo({...fast,list,days});if(on)return;
   // a Ramadan finished, all of them finished, or the week's goal reached
   const t=L(),fin=!fLeftN()?t.fFinAll:!list.find(r=>r.y===y).n?t.fFin(ramName(y)):'';
-  if(fin||(w<fast.goal&&fWeek()>=fast.goal))requestAnimationFrame(()=>cheer(fin))
+  if(fin||(w<fast.goal&&fWeek()>=fast.goal))setTimeout(()=>{if(fast.days[k]!==undefined)cheer(fin)},late)
 }
 function fMiss(){fDo({...fast,list:fSpread(fast.list,Math.min(F_MAX,fLeftN()+1))})}
 
@@ -1014,14 +1014,36 @@ function fMove(){
   document.querySelectorAll('.fcal [data-k]').forEach(b=>{const k=b.dataset.k,a=was.days[k]!==undefined,c=now.days[k]!==undefined;if(a!==c)b.classList.add(c?'just':'back')});
   if(was.left!==now.left){const b=Q('.fhero>div>b,.ftotal .big');b.classList.add(now.left<was.left?'down':'up');b.dataset.hit=(now.left>was.left?'+':'−')+fmt(Math.abs(now.left-was.left))}
   if(was.done!==now.done){const m=Q('.fhero .m b');if(m)m.classList.add('bump')}
-  if(was.pc!==now.pc)fAn(Q('.fhero .phbar i,.ftotal .strip i'),[{width:was.pc+'%'},{width:now.pc+'%'}],700);
-  Object.keys(part).forEach(y=>{const a=was.part[y],c=part[y],row=Q(`.fl[data-y="${y}"]`);if(!a||!row)return;if(a[1]!==c[1])fAn(row.querySelector('.phbar i'),[{width:a[1]+'%'},{width:c[1]+'%'}],700);if(a[0]&&!c[0])row.classList.add('just')});
+  if(was.pc!==now.pc)fAn(Q('.fhero .phbar i,.ftotal .strip i'),[{width:was.pc+'%'},{width:now.pc+'%'}],700,fLate);
+  Object.keys(part).forEach(y=>{const a=was.part[y],c=part[y],row=Q(`.fl[data-y="${y}"]`);if(!a||!row)return;if(a[1]!==c[1])fAn(row.querySelector('.phbar i'),[{width:a[1]+'%'},{width:c[1]+'%'}],700,fLate);if(a[0]&&!c[0])row.classList.add('just')});
   const k=todayStr(),t0=was.days[k]!==undefined,t1=now.days[k]!==undefined;if(!t0&&t1)$('fGo').classList.add('just');
   if(now.left>was.left&&now.done===was.done){const b=Q('#fast [data-f=miss]');if(b)b.classList.add('go')}
 }
+// "I fasted a qadaa today": a crescent rises from the button and lands on today in the calendar.
+// The day is saved at once; the calendar and the numbers show it when the crescent lands
+let fLate=0;
+const F_FLY=930;
+function fFly(k){
+  if(fCalm()){fMark(k);return}
+  fM=null;const Q=x=>document.querySelector(x),texts=['.fhero>div>b','.ftotal .big','.fhero .m b','.fcl','.fchead small','.fgoal small','.ftxt b','.ftotal .legend'],old=texts.map(x=>Q(x)&&Q(x).innerHTML);
+  const a=$('fGo').getBoundingClientRect();
+  fLate=F_FLY;try{fMark(k,F_FLY+350)}finally{fLate=0}
+  const day=Q(`.fcal [data-k="${k}"]`);if(!day||fast.days[k]===undefined)return;
+  const held=texts.map((x,i)=>{const el=Q(x);if(!el||old[i]===null||el.innerHTML===old[i])return null;const html=el.innerHTML,cls=['down','bump'].filter(c=>el.classList.contains(c));el.classList.remove(...cls);el.innerHTML=old[i];return ()=>{el.innerHTML=html;el.classList.add(...cls)}}).filter(Boolean);
+  day.classList.remove('on','just');
+  const b=day.getBoundingClientRect(),x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height/2,cx=(x0+x1)/2,cy=Math.max(10,Math.min(y0,y1)-110),at=p=>[(1-p)**2*x0+2*(1-p)*p*cx+p*p*x1,(1-p)**2*y0+2*(1-p)*p*cy+p*p*y1];
+  const box=document.createElement('div');box.className='ffly';box.setAttribute('aria-hidden','true');
+  const add=(html,css)=>{const d=document.createElement('i');d.innerHTML=html;d.style.cssText=css;box.append(d);return d};
+  for(let i=1;i<9;i++){const [x,y]=at(i/9),z=8+i%3*3;add(`<svg viewBox="0 0 24 24" width="${z}" height="${z}"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#f0a818"/></svg>`,`left:${x-z/2}px;top:${y-z/2}px`).animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'none',offset:.35},{opacity:0,transform:'translateY(12px) scale(.3)'}],{duration:750,delay:i*100,fill:'both'})}
+  const moon=add('<svg viewBox="0 0 24 24" width="44" height="44"><path d="M15.5 3a9.3 9.3 0 1 0 6 14.2A7.8 7.8 0 0 1 15.5 3z" fill="#f6d98a" stroke="#c98d1c" stroke-width=".8"/></svg>','left:-22px;top:-22px');
+  moon.animate(Array.from({length:25},(_,i)=>{const p=i/24,[x,y]=at(p);return {transform:`translate(${x}px,${y}px) rotate(${-50+p*50}deg) scale(${p<.35?.3+p*2.3:1.1-(p-.35)*.7})`,opacity:Math.min(1,p*6)}}),{duration:F_FLY,easing:'cubic-bezier(.45,.05,.55,1)',fill:'both'});
+  document.body.append(box);
+  setTimeout(()=>{moon.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});if(day.isConnected){day.classList.add('on','just');held.forEach(f=>f())}},F_FLY);
+  setTimeout(()=>box.remove(),F_FLY+800);
+}
 function fClick(e){
   const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const f=b.dataset.f,k=todayStr();
-  if(f==='today'){if(fast.days[k]===undefined)fMark(k)}
+  if(f==='today'){if(fast.days[k]===undefined)fFly(k)}
   else if(f==='day')fMark(b.dataset.k);
   else if(f==='undo')fUndo();
   else if(f==='miss')fMiss();
