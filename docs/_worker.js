@@ -8,7 +8,8 @@ const EVENTS={
   counts_set:'Counts set',calc_use:'"Use these counts" in the calculator',city_picked:'City picked',
   signin_start:'Google sign-in started',signin_done:'Google sign-in finished',
   language:'Language changed',theme:'Light or dark changed',
-  screen_home:'Home tab opened',screen_prayers:'Prayers tab opened',screen_calc:'Calculator opened',screen_past:'Past days opened'};
+  fast_day:'Fasting day logged',fast_set:'Fasting days set',
+  screen_home:'Home tab opened',screen_prayers:'Prayers tab opened',screen_calc:'Calculator opened',screen_past:'Past days opened',screen_fast:'Fasting opened'};
 const TABLE='CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, event TEXT NOT NULL, source TEXT NOT NULL, lang TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, event, source, lang)) WITHOUT ROWID';
 const cairoDay=(back=0)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date(Date.now()-back*864e5));
 const answer=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
