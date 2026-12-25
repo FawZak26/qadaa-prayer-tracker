@@ -67,7 +67,7 @@ function cardHtml(p){
    :`<button class="num" id="n-${p}" data-act="edit" data-p="${p}" ${dis?'disabled':''} aria-label="${t[p]} ${fmt(s.remaining)} ${t.left}">${loaded?fmt(s.remaining):'–'}</button>`;
   const icon=`<button type="button" class="iconbtn" data-act="${ed?'cancel':'edit'}" data-p="${p}" ${dis?'disabled':''} aria-label="${ed?t.cancel:t.edit+' '+t[p]}" title="${ed?t.cancel:t.edit}">${ed?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3.2a2 2 0 0 1 2.8 2.8l-9.2 9.2-3.7.9.9-3.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'}</button>`;
   const main2=ed?main.replace('ICON',icon):main;
-  return `<article class="card c-${p}"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><small>${t.alt[p]}</small><span class="skt"></span></div><div class="body"><div class="numrow">${ed?main2:main+icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
+  return `<article class="card c-${p}"><div class="sky">${skySvg(p)}<h2>${t[p]}</h2><small>${t.alt[p]}</small><span class="skt"></span></div><div class="body"><div class="numrow">${ed?main2:main+icon}</div><div class="done"><span>${t.madeUp(fmt(s.done))}</span><span class="adj"><button type="button" class="mini" data-act="dminus" data-p="${p}" ${dis||s.done<=0?'disabled':''} aria-label="${t.dMinus(t[p])}">−</button><button type="button" class="mini" data-act="dplus" data-p="${p}" ${dis||isFresh()?'disabled':''} aria-label="${t.dPlus(t[p])}">+</button></span></div><button class="pray" data-act="pray" data-p="${p}" ${dis||s.remaining<=0?'disabled':''}>${t.pray}</button><button type="button" class="missbtn" data-act="miss" data-p="${p}" ${dis?'disabled':''}>${t.miss}</button></div></article>`;
 }
 
 var render=function(){
@@ -502,6 +502,17 @@ if(TEST.on){const bar=document.createElement('div');bar.className='testbar';bar.
   bar.innerHTML=`<button type="button" class="tbmin" aria-label="Minimise test bar" title="Minimise">–</button><b class="tbt">Test mode</b><span class="tbh">Jump to 10 min after:</span>${P.map(p=>`<button type="button" data-sim="${p}" class="c-${p}">${PK[p]}</button>`).join('')}<button type="button" data-sim="+60">+1 h</button><button type="button" data-sim="live">Live</button><span class="tbh">Clock: <b id="testNow">live</b></span>`;
   document.body.appendChild(bar);
   const tmin=v=>{bar.classList.toggle('min',v);bar.querySelector('.tbmin').textContent=v?'Test ▸':'–';try{localStorage.setItem('qadaa-testmin',v?'1':'')}catch(x){}};tmin(localStorage.getItem('qadaa-testmin')==='1');
+  // Drag it anywhere. The place is kept as a share of the free space, so it stays on screen at any size, open or minimised.
+  let at=null,grab=null,dragged=false;try{at=JSON.parse(localStorage.getItem('qadaa-testpos'))}catch(x){}
+  const room=()=>[Math.max(1,innerWidth-bar.offsetWidth-8),Math.max(1,innerHeight-bar.offsetHeight-8)],in01=v=>Math.min(1,Math.max(0,v));
+  const place=()=>{if(!at)return;bar.classList.add('put');const [w,h]=room();bar.style.left=4+at[0]*w+'px';bar.style.top=4+at[1]*h+'px'};place();
+  addEventListener('resize',place);new ResizeObserver(place).observe(bar);
+  bar.addEventListener('pointerdown',e=>{if(e.button)return;const r=bar.getBoundingClientRect();dragged=false;grab={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top}});
+  addEventListener('pointermove',e=>{if(!grab)return;if(!dragged){if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<6)return;dragged=true;bar.setPointerCapture(e.pointerId)}
+    const [w,h]=room();at=[in01((e.clientX-grab.dx-4)/w),in01((e.clientY-grab.dy-4)/h)];place()});
+  const drop=()=>{if(grab&&dragged){try{localStorage.setItem('qadaa-testpos',JSON.stringify(at))}catch(x){}setTimeout(()=>{dragged=false})}grab=null};
+  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+  addEventListener('click',e=>{if(dragged){e.stopPropagation();e.preventDefault()}},true); // letting go isn't a press
   bar.querySelector('.tbmin').addEventListener('click',()=>tmin(!bar.classList.contains('min')));
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;const v=b.dataset.sim;if(v==='live')TEST.off=0;else if(v==='+60')TEST.off+=60;else return simTo(v);simRedraw()});}
 
