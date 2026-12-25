@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-24p9">
+<meta name="build" content="2026-12-25p1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
@@ -108,8 +108,8 @@ header h1,header .sub,.total .big,.total .lbl,.legend{text-shadow:0 1px 2px colo
 .done{font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .adj{display:inline-flex;gap:4px}
 .mini{min-height:32px;min-width:32px;padding:0 8px;border-radius:8px;font-size:18px;line-height:1;font-weight:600}
-.resetbtn{margin-top:12px;margin-inline-start:8px;background:linear-gradient(180deg,#d93a2e,#b8281f);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 3px 10px rgba(185,40,31,.3)}
-.resetbtn:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 6px 16px rgba(185,40,31,.4)}
+.resetbtn{margin-top:12px;margin-inline-start:8px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:light-dark(#b8281f,#ff8a80);border-color:color-mix(in srgb,#d93a2e 55%,transparent);font-weight:600}
+.resetbtn:not(:disabled):hover{background:color-mix(in srgb,#d93a2e 12%,var(--bg));border-color:#d93a2e}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;padding:16px;z-index:10}
 .modal .box{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .modal h3{margin:0;font-size:20px}
@@ -196,11 +196,11 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 .goalbtn b{font-size:16px;text-wrap:balance}.goalbtn small{text-wrap:balance}
 .goalbtn small{font-weight:400;opacity:.85;font-size:13px}
 .goalbtn:not(:disabled):not(.done):hover{box-shadow:0 6px 18px color-mix(in srgb,var(--pri) 45%,transparent)}
-.goalbtn.done{background:linear-gradient(135deg,light-dark(#1f8a4c,#1c7a45),light-dark(#2fb36a,#2a9d5c));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(31,138,76,.28)}
-.goalbtn.done .gi{background:#fff;border-color:#fff;color:#1f8a4c;opacity:1}
+/* done is a status, not a button: pale, flat, no hand cursor */
+.goalbtn.done,.goalbtn.done:hover{background:light-dark(#d9f2e4,#1b3038);color:light-dark(#17753f,#5fe0a6);border-color:transparent;box-shadow:none!important;filter:none;cursor:default}
+.goalbtn.done:active{transform:none!important}
+.goalbtn.done .gi{background:light-dark(#1f8a4c,#43c98d);border-color:transparent;color:light-dark(#fff,#08251a);opacity:1}
 .goalbtn.done .gi svg{opacity:1}
-.goalbtn.done small{opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.goalbtn.done:hover{filter:brightness(1.06)}
 
 .allbtn{flex:1 1 auto;font-weight:600;background:linear-gradient(180deg,var(--pri),var(--pri2));border:1px solid transparent;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 3px 10px rgba(21,101,192,.3)}
 .allbtn:disabled{background:var(--panel);color:var(--mute);box-shadow:none;border-color:var(--line)}
@@ -211,7 +211,7 @@ button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 @media(prefers-reduced-motion:reduce){.goalbtn{transition:none}}
 .lw{display:none}
 @media(min-width:621px){
-#today .lw{display:inline}#today .lp{display:none}
+#today .lw{display:inline}#goalProg{font-weight:600;color:light-dark(#17753f,#5fe0a6);white-space:nowrap}#today .lp{display:none}
 #today{flex-wrap:wrap;gap:10px 12px;padding:10px 14px;align-items:center}
 #today .goal{flex:1 1 300px;max-width:none;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"l s u" "l s n";align-items:center;gap:1px 10px}
 #today .goal>span:first-child{grid-area:l;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
@@ -552,7 +552,9 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
  #ph-in{width:96px;border:2px solid var(--pri);background:var(--bg);outline:none}
  .phck:not(.on):not(.save){background:light-dark(rgba(255,255,255,.72),rgba(8,10,30,.34));border:1px solid light-dark(rgba(22,24,44,.14),rgba(255,255,255,.16))}
  .phck{position:relative;flex:none;width:46px;height:40px;min-height:0;padding:0;border:0;border-radius:12px;display:grid;place-content:center;justify-items:center;background:light-dark(#d9f2e4,#1b3038);color:light-dark(#17753f,#5fe0a6)}
- .phck i{font-style:normal;font-size:11px;font-weight:700;line-height:1}.phck:has(i) svg{width:16px;height:16px}
+ .phck i{font-style:normal;font-size:11px;font-weight:700;line-height:1}.phck:has(i){font-size:14px}.phck i{font-size:14px!important}.phck .ring{color:light-dark(#5b5f78,#b6bad4)}
+ .phstart{flex:none!important;display:grid;gap:12px;padding:18px 16px 16px}.phstart h2{margin:0;font-size:19px;line-height:1.3;font-family:inherit}.phstart p{margin:-6px 0 2px;font-size:15px;color:var(--mute)}.phstart button{min-height:48px;border-radius:14px;font-weight:600;background:var(--bg)}.phstart .go{background:linear-gradient(180deg,var(--pri),var(--pri2));border-color:transparent;color:#fff;font-weight:700}
+ html.fresh .phact{display:none!important}
  .phck.on{background:light-dark(#1f8a4c,#43c98d);color:light-dark(#fff,#08251a)}.phck.save{background:var(--pri);color:#fff}
  #phBar{position:fixed;inset-inline:0;bottom:0;z-index:24}
  .foot{display:none}
@@ -668,8 +670,21 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @keyframes phdateout{to{opacity:0;transform:translateY(8px) scale(.98)}}
 @keyframes phtime{from{transform:none}to{transform:scaleX(0)}}
 @media(max-width:400px){.card .sky,.card.isnext .sky{width:86px;padding-inline:8px}.card .sky h2{font-size:16px}.card .body{grid-template-columns:minmax(0,1fr) 98px;column-gap:7px}.card .mini{min-width:29px}.card .done{font-size:11.5px}.card .body .pray,.card .body .missbtn{font-size:12px}}
-@media(max-width:620px) and (max-height:665px){.phnext{min-height:60px}.phnext:has(.phn1 b:only-child){min-height:48px}.phcard{gap:3px;padding-bottom:3px}.phrow{min-height:36px;flex-basis:36px}.phck,.phnum{height:32px;min-height:32px}.phname{display:flex;align-items:baseline;gap:8px}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.total .lbl{white-space:nowrap}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
+@media(max-width:620px) and (max-height:665px){.phnext{min-height:60px}.phnext:has(.phn1 b:only-child){min-height:48px}.phcard{gap:3px;padding-bottom:3px}.phrow{min-height:36px;flex-basis:36px}.phck,.phnum{height:32px;min-height:32px}.phname{display:flex;align-items:baseline;gap:8px}.phgoal .seg button{min-height:34px}.menubtn{width:40px;height:40px}.phhead{padding:3px 0}.phtot{padding:6px 2px 8px}.phact{padding-block:7px}.phnext{padding-block:6px}}
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal .box,.dpop,.cbpop,.phbar i{animation:none!important;transition:none!important}.modal .box{transform:none!important}}
+
+/* very narrow phones: the Prayers cards grow instead of cutting off their text */
+@media(max-width:379px){.total .lbl{text-wrap:balance}}
+@media(max-width:359px){
+ .total{height:auto;min-height:58px;padding:5px 0}.total .actrow .actbtns button{padding-inline:8px}
+ .grid{height:auto;min-height:0;max-height:none}
+ .card,.card.isnext,.card.isnext:first-child{flex:none}
+ .card .sky,.card.isnext .sky{width:76px}.card.isnext .sky,.card.isnext .body{height:auto}.card.isnext .body{width:0}
+ .card .body{padding-block:8px;row-gap:7px}
+ .card .num{font-size:19px}.card .numrow>.iconbtn{width:30px}
+ .card .done{display:grid;justify-items:start;gap:4px}.card .done>span:first-child{white-space:nowrap}
+ .card .body .missbtn{align-self:end}
+}
 
 /* desktop: fit the whole tracker on one screen */
 @media(min-width:621px){
@@ -712,6 +727,7 @@ html{scrollbar-gutter:stable}
 .total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:3px;background:light-dark(#f0a818,#ffc94d)}
 #total,.phtot>button b{color:light-dark(#16182c,#fff)}#total:hover{color:var(--acc)}
 @media(min-width:621px){.total .lbl{margin-top:5px}}
+@media(min-width:1000px) and (max-width:1220px){.nextban .nl{display:none}.nextban{padding:0 8px}} /* narrow cards: keep the whole countdown */
 @media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
 @media(min-width:380px) and (max-width:620px){.total .lbl{white-space:nowrap}}
 /* every size: finishing today's goal brings up a crescent, stars and a doaa */
@@ -820,7 +836,7 @@ header.wrap>div:first-child{position:relative;padding-inline-start:70px}
     </div>
 
     <div class="today" id="today">
-      <div class="goal"><span data-t="goalLbl">Daily goal</span><span class="seg" role="radiogroup" data-t-aria="goalLbl"><button type="button" role="radio" data-goal="1">1</button><button type="button" role="radio" data-goal="2">2</button></span><span class="unit" data-t="goalUnit">of each prayer a day</span><small class="gnote" data-t="goalNote">x</small></div>
+      <div class="goal"><span data-t="goalLbl">Daily goal</span><span class="seg" role="radiogroup" data-t-aria="goalLbl"><button type="button" role="radio" data-goal="1">1</button><button type="button" role="radio" data-goal="2">2</button></span><span class="unit" ><span data-t="goalUnit">of each prayer a day</span><b id="goalProg" class="lw"></b></span><small class="gnote" data-t="goalNote">x</small></div>
       <div class="actgrid"><span class="goalgrp"><button type="button" id="goalBtn" class="pray goalbtn">Mark today's goal</button><button type="button" id="calBtn" class="allundo"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lp" data-t="calBtn">Calendar</span><span class="lw" data-t="calBtnW">Add past days</span></button></span>
       <span class="allgrp"><button type="button" id="allBtn" class="allbtn"><span class="lp" data-t="allBtn">Prayed one qadaa of all 5</span><span class="lw" data-t="allBtnW">+1 of each prayer</span></button><button type="button" id="allUndo" class="allundo" data-t-aria="undo"><svg class="ua" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 5L3 9l4 4M3.5 9H12a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="undo">Undo</span></button></span></div>
     </div>
