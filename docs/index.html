@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-25p8">
+<meta name="build" content="2026-12-26p1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qadaa Prayer Tracker</title>
 <meta name="description" content="Count and make up missed (qadaa) prayers. Works without an account; sign in with Google to sync through your own Google Drive.">
@@ -90,7 +90,7 @@ button:disabled{opacity:.45;cursor:default}
 .legend em{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 40%,transparent)}
 /* text that sits on the prayer-coloured page sky */
 header .sub,.total .lbl,.legend{color:color-mix(in srgb,var(--ink) 92%,transparent)}
-header h1,header .sub,.total .big,.total .lbl,.legend{text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 70%,transparent)}
+header h1,header .sub,.total .big,.total .tcnt>b,.total .lbl,.legend{text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 70%,transparent)}
 .meta{margin-top:8px;font-size:14px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
@@ -678,9 +678,8 @@ body:has(.testbar:not(.min)){padding-bottom:90px}
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.card.hit,.card.hit .num,.card.hit .numrow::after,.allgrp button,.allgrp .allbtn.go::after,.phrow *,.phrow .phck::after,#phGoal,#phGoal *,.toast,.toast::before,.modal .box,.dpop,.cbpop,.phbar i{animation:none!important;transition:none!important}.modal .box{transform:none!important}}
 
 /* very narrow phones: the Prayers cards grow instead of cutting off their text */
-@media(max-width:379px){.total .lbl{text-wrap:balance}}
 @media(max-width:359px){
- .total{height:auto;min-height:58px;padding:5px 0}.total .actrow .actbtns button{padding-inline:8px}
+ .total{height:auto;flex-wrap:wrap;padding:6px 0 8px}.total>div{flex:1 0 100%!important}.total .actrow .actbtns{flex:1 0 100%;width:100%}.total .actrow .actbtns button{flex:1}.total .big{font-size:24px}.tcnt>b{font-size:14px} /* the count gets its own row */
  .grid{height:auto;min-height:0;max-height:none}
  .card,.card.isnext,.card.isnext:first-child{flex:none}
  .card .sky,.card.isnext .sky{width:76px}.card.isnext .sky,.card.isnext .body{height:auto}.card.isnext .body{width:0}
@@ -730,10 +729,17 @@ html{scrollbar-gutter:stable}
 .total>div:first-child,.phtot>button{position:relative;padding-inline-start:18px}
 .total>div:first-child::before,.phtot>button::before{content:"";position:absolute;inset-block:2px;inset-inline-start:0;width:6px;border-radius:999px;background:light-dark(#f0a818,#ffc94d)}
 #total,.phtot>button b{color:light-dark(#16182c,#fff)}#total:hover{color:var(--acc)}
+/* "6,062 Prayers", then "left to make up" under it; on the phone's Home screen both lines sit beside the number */
+.tcnt{display:flex;align-items:baseline;gap:10px}.tcnt>b{font-size:20px;white-space:nowrap}
+.phtot>button{display:flex;align-items:center;gap:9px}.phtot .u{display:grid;line-height:1.25}.phtot>button .u b{font-size:16px;line-height:1.25}
+@media(min-width:621px) and (max-width:1180px){.total{column-gap:16px}.tcnt{gap:7px}.tcnt>b{font-size:16px}}
+@media(max-width:620px){.tcnt{gap:5px}.tcnt>b{font-size:14px}}
+@media(max-width:379px){.tcnt{gap:4px}.tcnt>b{font-size:12px}.total .big{font-size:20px}}
 @media(min-width:621px){.total .lbl{margin-top:5px}}
 @media(min-width:1000px) and (max-width:1220px){.nextban .nl{display:none}.nextban{padding:0 8px}} /* narrow cards: keep the whole countdown */
 @media(max-width:620px){.total>div:first-child,.phtot>button{padding-inline-start:12px}.total>div:first-child::before,.phtot>button::before{width:4px;inset-block:4px}.total .actrow .actbtns button{padding-inline:10px}}
-@media(min-width:380px) and (max-width:620px){.total .lbl{white-space:nowrap}}
+@media(min-width:360px) and (max-width:379px){.total .actrow .actbtns button{padding-inline:7px}}
+@media(max-width:620px){.total .lbl{white-space:nowrap}}
 /* every size: finishing today's goal brings up a crescent, stars and a doaa */
 @keyframes phtick{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:none}}
 .cheer{position:fixed;inset:0;overflow:hidden;z-index:90;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none} /* it takes every tap, so nothing under it can be pressed */
@@ -813,8 +819,8 @@ header.wrap>div:first-child{position:relative;padding-inline-start:70px}
 
   <section class="wrap total" aria-live="polite">
     <div>
-      <button type="button" class="big" id="total">–</button>
-      <div class="lbl" data-t="totalLbl">Prayers left to make up</div>
+      <div class="tcnt"><button type="button" class="big" id="total">–</button><b id="totalU">Prayers</b></div>
+      <div class="lbl" data-t="totalLbl">left to make up</div>
     </div>
     <div>
       <div class="strip" id="strip"></div>
