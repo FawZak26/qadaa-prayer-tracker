@@ -1,7 +1,7 @@
 {
   "hosting": [
-    {"site": "qadaa-prayer-tracker", "public": "public", "redirects": [{"source": "**", "destination": "https://lozacode.github.io/qadaa-prayer-tracker/", "type": 301}]},
-    {"site": "missed-prayers-5d639", "public": "public", "redirects": [{"source": "**", "destination": "https://lozacode.github.io/qadaa-prayer-tracker/", "type": 301}]}
+    {"site": "qadaa-prayer-tracker", "public": "public", "redirects": [{"source": "**", "destination": "https://qadaa-prayer-tracker.pages.dev/", "type": 301}]},
+    {"site": "missed-prayers-5d639", "public": "public", "redirects": [{"source": "**", "destination": "https://qadaa-prayer-tracker.pages.dev/", "type": 301}]}
   ],
   "firestore": {"rules": "firestore.rules"}
 }
