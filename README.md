@@ -25,7 +25,6 @@ Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected 
 - `docs/_headers` – security headers. Scripts written inside a page are blocked, so code goes in the `.js` files; a new outside address has to be added to `connect-src`
 - `docs/logo.svg`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og.png` – the logo (also used by the phone app), in the sizes browsers and phones ask for
 - `docs/privacy.html` – privacy policy (EN + AR), linked from the Google consent screen
-- `public/`, `firebase.json` – the old Firebase addresses (qadaa-prayer-tracker.web.app, missed-prayers-5d639.web.app), unused
 - `claude-artifact-version.html` – an older copy that runs as a claude.ai artifact
 
 ## Deploy
