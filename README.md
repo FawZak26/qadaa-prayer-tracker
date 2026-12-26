@@ -4,7 +4,7 @@
 
 Tracks missed (qadaa) prayers: separate counters for Fajr, Dhuhr, Asr, Maghrib and Isha plus a total, a daily goal (1 or 2), and English/Arabic.
 
-Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, from the `docs/` folder of `main`).
+Live site: https://qadaa-prayer-tracker.pages.dev/ (Cloudflare Pages, connected to `LozaCode/qadaa-prayer-tracker`, from the `docs/` folder of `main`).
 
 ## Where data lives
 - **No sign-in needed.** Counts are always saved in the browser (localStorage key `qadaa-data`).
