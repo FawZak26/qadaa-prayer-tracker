@@ -47,8 +47,9 @@ async function signedIn(request){
 // How the totals page looks: the same design as Ghadeeny's (counter/worker.js in LozaCode/ghadeeny).
 const GROUPS={
   'Prayers and goal':['open','pray_one','pray_all','goal_done','day_marked','undo'],
+  'Fasting':['fast_day','fast_set'],
   'Setting up':['counts_set','calc_use','city_picked','signin_start','signin_done','language','theme'],
-  'Screens':['screen_home','screen_prayers','screen_calc','screen_past']};
+  'Screens':['screen_home','screen_prayers','screen_calc','screen_past','screen_fast']};
 const STEPS={'Opened':['open'],'Qadaa logged':['pray_one','pray_all'],'Goal completed':['goal_done']};
 const VIEWS={all:['Both',"source IN ('web','app')"],web:['Website',"source='web'"],app:['App',"source='app'"],test:['Dev tests',"source='test'"]};
 const LANGS={en:'English',ar:'Arabic'};
