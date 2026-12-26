@@ -1,7 +1,7 @@
 // Anonymous usage counter, run by Cloudflare Pages for /count and /stats only (see _routes.json).
 // It keeps one number per day, action, source and language. No IP address, ID, cookie, city or prayer count is read or saved.
 // Needs a D1 database bound to the Pages project as DB. Without it the site works as usual and nothing is counted.
-const LIVE='qadaa-prayer-tracker.pages.dev',DEV='dev.'+LIVE,TEAM='https://qadaa-prayer-tracker-pages.cloudflareaccess.com';
+const LIVE='qadaa-prayer-tracker.pages.dev',DEV='dev.'+LIVE,TEAM='https://lozacode-pages.cloudflareaccess.com';
 const EVENTS={
   open:'Opened the site or app',
   goal_done:"Today's goal completed",pray_one:'One prayer logged',pray_all:'+1 of each prayer',day_marked:'Past day added',undo:'Undo',
